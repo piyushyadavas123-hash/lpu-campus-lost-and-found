@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lpu-returnloop.netlify.app/sitemap.xml
