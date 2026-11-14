@@ -8,19 +8,19 @@
   'use strict';
 
   // =========================================================================
-  // Initial Seed Data (Realistic LPU Campus Scenarios)
+  // Initial Seed Data (Authentic LPU 600-Acre Campus Scenarios)
   // =========================================================================
   const INITIAL_ITEMS = [
     {
       id: 'LPU-8821',
-      title: 'LPU Student ID Card (B.Tech CSE)',
+      title: 'LPU Student ID Card (B.Tech CSE - 2nd Year)',
       category: 'id-card',
       status: 'found-desk', // 'found-desk' | 'found-finder' | 'lost' | 'returned'
-      location: 'Block 34 · CSE Security Guard Desk',
+      location: 'Block 34 · CSE Main Security Desk',
       zone: 'Block 34',
       date: 'Today, 11:20 AM',
-      description: 'Found near Lab 204 staircase. Blue lanyard with LPU crest.',
-      finderName: 'Subhash Kumar (Desk Guard)',
+      description: 'Found near Lab 204 staircase. Orange & blue lanyard with official LPU crest.',
+      finderName: 'Subhash Kumar (Security Desk Officer)',
       finderType: 'security',
       regNoMasked: '1220**** (Reg: 12204918)',
       rawRegNo: '12204918',
@@ -39,7 +39,7 @@
       zone: 'Hostels (BH)',
       date: 'Today, 09:45 AM',
       description: 'Found in Block 36 Room 302 after INT335 lecture. Has a white sticker on the back lid.',
-      finderName: 'Rohan Mehra',
+      finderName: 'Rohan Mehra (CSE 3rd Year)',
       finderType: 'student',
       regNoMasked: null,
       rawRegNo: null,
@@ -58,7 +58,7 @@
       zone: 'Central Library',
       date: 'Yesterday, 04:30 PM',
       description: 'Left plugged into study desk cubicle #48 on 2nd floor silent reading zone.',
-      finderName: 'Library Helpdesk',
+      finderName: 'Mrs. Rekha Devi (Library Staff)',
       finderType: 'security',
       regNoMasked: null,
       rawRegNo: null,
@@ -77,7 +77,7 @@
       zone: 'UniMall',
       date: 'Yesterday, 02:15 PM',
       description: 'Left on table at UniMall 1st floor food court near Nescafe.',
-      finderName: 'UniMall Floor Staff',
+      finderName: 'Harpreet Singh (UniMall Info Kiosk)',
       finderType: 'security',
       regNoMasked: null,
       rawRegNo: null,
@@ -92,11 +92,11 @@
       title: 'HP Pavilion 14" Laptop Charger & Mouse in Pouch',
       category: 'electronics',
       status: 'lost',
-      location: 'Block 34 (CSE)',
+      location: 'Block 34 (Full Stack Dev & CSE)',
       zone: 'Block 34',
       date: 'Yesterday, 06:00 PM',
       description: 'Grey zippered pouch with HP barrel charger and wireless Logitech pebble mouse.',
-      finderName: 'Reported by Priya Patel',
+      finderName: 'Reported Missing by Priya Patel',
       finderType: 'student',
       regNoMasked: '1210****',
       rawRegNo: '12108842',
@@ -143,16 +143,58 @@
       securityAns: '2 silver Godrej keys and 1 small brass padlock key',
       claimStatus: 'open',
       handoverOtp: '7104'
+    },
+    {
+      id: 'LPU-8828',
+      title: 'Arduino Uno & Robotics Component Kit in Clear Box',
+      category: 'electronics',
+      status: 'found-desk',
+      location: 'Block 32-33 · Engineering & Robotics Lobby Desk',
+      zone: 'Block 32-33',
+      date: 'Today, 01:10 PM',
+      description: 'Found on 3rd floor robotics bench. Contains Uno board, breadboard and jumper wires.',
+      finderName: 'Gurpreet Singh (Lobby Guard)',
+      finderType: 'security',
+      regNoMasked: null,
+      rawRegNo: null,
+      binTag: 'Bin E-02',
+      securityQ: 'What name or roll number is marked on the battery snap?',
+      securityAns: 'Written in permanent marker: Section K22',
+      claimStatus: 'open',
+      handoverOtp: '6291'
+    },
+    {
+      id: 'LPU-8829',
+      title: 'Sports Gym Shaker Bottle (Black & Neon)',
+      category: 'bottles',
+      status: 'found-desk',
+      location: 'Indoor Sports Arena · Front Desk',
+      zone: 'Sports / Hospital',
+      date: 'Yesterday, 07:45 PM',
+      description: 'Left on the bench near the Olympic Swimming Pool gallery.',
+      finderName: 'Sports Arena Staff',
+      finderType: 'security',
+      regNoMasked: null,
+      rawRegNo: null,
+      binTag: 'Bin S-01',
+      securityQ: 'What brand logo is printed on the shaker lid?',
+      securityAns: 'MuscleBlaze logo on cap',
+      claimStatus: 'open',
+      handoverOtp: '1945'
     }
   ];
 
   const DESK_LOCATIONS = [
-    { id: 'desk-b34', name: 'Block 34 (CSE Main Desk)', officer: 'Subhash Kumar', count: 5, zone: 'Block 34' },
-    { id: 'desk-lib', name: 'Central Library Helpdesk', officer: 'Rekha Devi (Counter 2)', count: 8, zone: 'Central Library' },
-    { id: 'desk-mall', name: 'UniMall Information Kiosk', officer: 'Harpreet Singh', count: 6, zone: 'UniMall' },
-    { id: 'desk-b36', name: 'Block 36 Lobby Kiosk', officer: 'Surjit Lal', count: 3, zone: 'Block 36' },
-    { id: 'desk-bh', name: 'BH-1 to BH-7 Security Cabins', officer: 'Hostel Wardens & Guards', count: 4, zone: 'Hostels (BH)' },
-    { id: 'desk-gh', name: 'GH Complex Main Security', officer: 'Sister Sunita & Gate Guards', count: 2, zone: 'Hostels (GH)' }
+    { id: 'desk-b34', name: 'Block 34 (School of CSE Helpdesk)', officer: 'Subhash Kumar (Officer)', count: 5, zone: 'Block 34' },
+    { id: 'desk-lib', name: 'Central Library Helpdesk (Level 1)', officer: 'Mrs. Rekha Devi (In-charge)', count: 8, zone: 'Central Library' },
+    { id: 'desk-mall', name: 'UniMall Customer Service Kiosk', officer: 'Harpreet Singh (Floor Lead)', count: 6, zone: 'UniMall' },
+    { id: 'desk-b32', name: 'Block 32 & 33 (Engineering Lobby Desk)', officer: 'Gurpreet Singh', count: 3, zone: 'Block 32-33' },
+    { id: 'desk-b36', name: 'Block 36 (Mittal School of Business)', officer: 'Surjit Lal (Security Desk)', count: 3, zone: 'Block 36' },
+    { id: 'desk-b38', name: 'Block 38 (Law & Architecture Cabin)', officer: 'Balwinder Kaur', count: 2, zone: 'Block 38' },
+    { id: 'desk-unipolis', name: 'Unipolis & Mittal Auditorium Command', officer: 'Rajinder Pal (Gate 1 Post)', count: 2, zone: 'Unipolis / Auditorium' },
+    { id: 'desk-bh', name: 'BH-1 to BH-8 Hostels & Mess Cabins', officer: 'Hostel Wardens & Desk Officers', count: 4, zone: 'Hostels (BH)' },
+    { id: 'desk-gh', name: 'GH-1 to GH-6 Girls Hostels Main Gate', officer: 'Sister Sunita & Gate Officers', count: 2, zone: 'Hostels (GH)' },
+    { id: 'desk-sports', name: 'Indoor Sports Arena & UniHospital Desk', officer: 'Sports Front Desk & Emergency', count: 1, zone: 'Sports / Hospital' }
   ];
 
   const LEADERBOARD_USERS = [
@@ -195,11 +237,11 @@
   ];
 
   // =========================================================================
-  // Storage Helpers
+  // Storage Helpers (Versioned for Authentic LPU 600-Acre Map & Locations)
   // =========================================================================
   function loadState() {
     try {
-      const stored = localStorage.getItem('lpu_returnloop_items');
+      const stored = localStorage.getItem('lpu_returnloop_items_v3');
       if (stored) {
         items = JSON.parse(stored);
       } else {
@@ -213,7 +255,7 @@
 
   function saveState() {
     try {
-      localStorage.setItem('lpu_returnloop_items', JSON.stringify(items));
+      localStorage.setItem('lpu_returnloop_items_v3', JSON.stringify(items));
     } catch (e) {
       console.warn('LocalStorage save failed:', e);
     }
@@ -361,20 +403,28 @@
     if (cLost) cLost.innerText = items.filter(i => i.status === 'lost').length;
     if (cReturned) cReturned.innerText = items.filter(i => i.status === 'returned').length;
 
-    // Pin badges on map
+    // Pin badges on map (Authentic LPU 600-Acre Nodes)
     const pUni = document.getElementById('pinCountUniMall');
     const pLib = document.getElementById('pinCountLibrary');
     const pB34 = document.getElementById('pinCountBlock34');
+    const pB32 = document.getElementById('pinCountBlock32');
     const pB36 = document.getElementById('pinCountBlock36');
+    const pB38 = document.getElementById('pinCountBlock38');
     const pBH = document.getElementById('pinCountBH');
     const pGH = document.getElementById('pinCountGH');
+    const pUnipolis = document.getElementById('pinCountUnipolis');
+    const pSports = document.getElementById('pinCountSports');
 
     if (pUni) pUni.textContent = items.filter(i => i.zone === 'UniMall' && i.status !== 'returned').length;
     if (pLib) pLib.textContent = items.filter(i => i.zone === 'Central Library' && i.status !== 'returned').length;
     if (pB34) pB34.textContent = items.filter(i => i.zone === 'Block 34' && i.status !== 'returned').length;
+    if (pB32) pB32.textContent = items.filter(i => i.zone === 'Block 32-33' && i.status !== 'returned').length;
     if (pB36) pB36.textContent = items.filter(i => i.zone === 'Block 36' && i.status !== 'returned').length;
+    if (pB38) pB38.textContent = items.filter(i => i.zone === 'Block 38' && i.status !== 'returned').length;
     if (pBH) pBH.textContent = items.filter(i => i.zone === 'Hostels (BH)' && i.status !== 'returned').length;
     if (pGH) pGH.textContent = items.filter(i => i.zone === 'Hostels (GH)' && i.status !== 'returned').length;
+    if (pUnipolis) pUnipolis.textContent = items.filter(i => i.zone === 'Unipolis / Auditorium' && i.status !== 'returned').length;
+    if (pSports) pSports.textContent = items.filter(i => i.zone === 'Sports / Hospital' && i.status !== 'returned').length;
   }
 
   // =========================================================================
@@ -532,9 +582,13 @@
     let zone = 'Block 34';
     if (location.includes('Library')) zone = 'Central Library';
     else if (location.includes('UniMall')) zone = 'UniMall';
+    else if (location.includes('32-33')) zone = 'Block 32-33';
     else if (location.includes('Block 36')) zone = 'Block 36';
-    else if (location.includes('BH')) zone = 'Hostels (BH)';
-    else if (location.includes('GH')) zone = 'Hostels (GH)';
+    else if (location.includes('Block 38')) zone = 'Block 38';
+    else if (location.includes('Unipolis') || location.includes('Auditorium')) zone = 'Unipolis / Auditorium';
+    else if (location.includes('Sports') || location.includes('Hospital')) zone = 'Sports / Hospital';
+    else if (location.includes('BH') || location.includes('Boys')) zone = 'Hostels (BH)';
+    else if (location.includes('GH') || location.includes('Girls')) zone = 'Hostels (GH)';
 
     const isDesk = !location.includes('Holding with Finder');
     const newItemId = 'LPU-' + Math.floor(1000 + Math.random() * 9000);
