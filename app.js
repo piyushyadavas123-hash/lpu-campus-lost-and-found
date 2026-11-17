@@ -1367,7 +1367,7 @@
     if (modal) modal.classList.add('show');
     setTimeout(() => {
       const el = document.getElementById('lostTitle');
-      if (el) el.focus();
+      if (el && el.focus) el.focus();
     }, 150);
   };
 
@@ -1383,7 +1383,7 @@
       if (!title) {
         showToast('⚠️ Please enter the item name first');
         const el = document.getElementById('lostTitle');
-        if (el) el.focus();
+        if (el && el.focus) el.focus();
         return;
       }
     }
@@ -1402,7 +1402,7 @@
       if (!title) {
         showToast('⚠️ Please enter the item name');
         const el = document.getElementById('lostTitle');
-        if (el) el.focus();
+        if (el && el.focus) el.focus();
         return;
       }
       window.lostFormStep = 2;
@@ -1466,7 +1466,7 @@
     if (!title) {
       showToast('⚠️ Please enter what you lost');
       window.goToLostStep(1);
-      if (titleInput) titleInput.focus();
+      if (titleInput && titleInput.focus) titleInput.focus();
       return;
     }
 
@@ -1497,6 +1497,17 @@
     };
 
     items.unshift(newItem);
+
+    if (activeMatchedLostItemId) {
+      const lostItem = items.find(it => it.id === activeMatchedLostItemId);
+      if (lostItem) {
+        lostItem.claimStatus = 'matched';
+        lostItem.matchedFoundId = newId;
+        logActivity(`🤝 Match confirmed: ${lostItem.title} found by student at ${bld.name}!`);
+      }
+      activeMatchedLostItemId = null;
+    }
+
     saveItems();
 
     // Reset form fields
@@ -1533,7 +1544,42 @@
   };
 
   // Report Found Item Modal
+  let activeMatchedLostItemId = null;
+
+  window.openFinderForLost = function (lostItemId) {
+    playChime('click');
+    const lostItem = items.find(it => it.id === lostItemId);
+    if (!lostItem) {
+      showToast('⚠️ Item not found');
+      return;
+    }
+
+    activeMatchedLostItemId = lostItemId;
+    window.foundFormStep = 1;
+    foundUploadedImage = null;
+
+    populateLocationDropdown('foundBlockSelect', lostItem.buildingId);
+
+    // Pre-fill form values with the lost item's details
+    const titleInput = document.getElementById('foundTitle');
+    if (titleInput) titleInput.value = lostItem.title;
+
+    const catSelect = document.getElementById('foundCategory');
+    if (catSelect) catSelect.value = lostItem.category;
+
+    const descInput = document.getElementById('foundDesc');
+    if (descInput) descInput.value = `Found item matching missing report ${lostItem.id} (${lostItem.title}).`;
+
+    updateFoundStepUI();
+
+    const modal = document.getElementById('reportFoundModal');
+    if (modal) modal.classList.add('show');
+
+    showToast(`🎯 Pre-filled for "${lostItem.title}". Complete custody details to earn +50 Karma!`);
+  };
+
   window.openFoundModal = function (preselectedBuildingId) {
+    activeMatchedLostItemId = null;
     playChime('click');
     window.foundFormStep = 1;
     foundUploadedImage = null;
@@ -1543,11 +1589,12 @@
     if (modal) modal.classList.add('show');
     setTimeout(() => {
       const el = document.getElementById('foundTitle');
-      if (el) el.focus();
+      if (el && el.focus) el.focus();
     }, 150);
   };
 
   window.closeFoundModal = function () {
+    activeMatchedLostItemId = null;
     const modal = document.getElementById('reportFoundModal');
     if (modal) modal.classList.remove('show');
   };
@@ -1559,7 +1606,7 @@
       if (!title) {
         showToast('⚠️ Please enter the item name first');
         const el = document.getElementById('foundTitle');
-        if (el) el.focus();
+        if (el && el.focus) el.focus();
         return;
       }
     }
@@ -1578,7 +1625,7 @@
       if (!title) {
         showToast('⚠️ Please enter the item name');
         const el = document.getElementById('foundTitle');
-        if (el) el.focus();
+        if (el && el.focus) el.focus();
         return;
       }
       window.foundFormStep = 2;
@@ -1644,7 +1691,7 @@
     if (!title) {
       showToast('⚠️ Please enter what item was found');
       window.goToFoundStep(1);
-      if (titleInput) titleInput.focus();
+      if (titleInput && titleInput.focus) titleInput.focus();
       return;
     }
 
@@ -1682,6 +1729,17 @@
     };
 
     items.unshift(newItem);
+
+    if (activeMatchedLostItemId) {
+      const lostItem = items.find(it => it.id === activeMatchedLostItemId);
+      if (lostItem) {
+        lostItem.claimStatus = 'matched';
+        lostItem.matchedFoundId = newId;
+        logActivity(`🤝 Match confirmed: ${lostItem.title} found by student at ${bld.name}!`);
+      }
+      activeMatchedLostItemId = null;
+    }
+
     saveItems();
 
     // Reset form fields
@@ -1812,11 +1870,15 @@
         ` : ''}
 
         <div style="display:flex; gap:10px; margin-top:8px;">
-          ${item.status !== 'returned' && item.status !== 'lost' ? `
+          ${item.status === 'lost' ? `
+            <button class="btn btn-success-gradient" style="flex:1;" onclick="window.closeItemDetailModal(); window.openFinderForLost('${item.id}');">
+              🎁 I Found This!
+            </button>
+          ` : (item.status !== 'returned' ? `
             <button class="btn btn-report-gradient" style="flex:1;" onclick="window.closeItemDetailModal(); window.openClaimModal('${item.id}');">
               Claim This Item
             </button>
-          ` : ''}
+          ` : '')}
           <button class="btn-card-action btn-card-view" style="flex:1;" onclick="window.closeItemDetailModal()">
             Close
           </button>
