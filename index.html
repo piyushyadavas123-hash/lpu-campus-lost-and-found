@@ -3,42 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LPU ReturnLoop · Campus Lost & Found Platform | Lovely Professional University</title>
-  <meta name="description" content="LPU ReturnLoop is a campus lost and found platform for Lovely Professional University (600-acre campus). Rapid 30-second return flow, verified claim OTPs, and physical drop desks. Built for INT335 Design Thinking P04.">
-  <meta name="keywords" content="LPU lost and found, Lovely Professional University lost items, LPU ID card lost, INT335 design thinking, LPU ReturnLoop, campus recovery, Block 34, Central Library LPU">
+  <title>LPU CAMPUS CONNECT · Smart Lost & Found & Interactive Campus Navigation</title>
+  <meta name="description" content="LPU Campus Connect is an interactive smart Lost & Found and campus navigation platform for Lovely Professional University, Phagwara. Built for INT335 Design Thinking.">
+  <meta name="keywords" content="LPU lost and found, Lovely Professional University lost items, LPU Campus Connect, LPU ID card lost, INT335 design thinking, campus navigation, Block 34, Central Library LPU">
   <meta name="author" content="Piyush Kumar & Team - LPU CSE">
   <meta name="robots" content="index, follow">
 
-  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <!-- Open Graph / Social Media Preview -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LPU ReturnLoop · Campus Lost & Found Platform">
-  <meta property="og:description" content="Rethinking lost and found across LPU's 600-acre campus. 30-second drop points, verified claim OTPs, and INT335 Design Thinking showcase.">
-  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/en/thumb/0/02/Lovely_Professional_University_logo.png/220px-Lovely_Professional_University_logo.png">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LPU ReturnLoop · Campus Lost & Found Platform">
-  <meta name="twitter:description" content="Rethinking lost and found across LPU's 600-acre campus with human-centred design.">
+  <meta property="og:title" content="LPU CAMPUS CONNECT · Smart Lost & Found Platform">
+  <meta property="og:description" content="Lost Something? Let's Find It. Smart campus recovery, real Leaflet.js interactive map, and INT335 Design Thinking showcase across LPU's 600-acre campus.">
+  <meta property="og:image" content="favicon.ico">
 
   <link rel="icon" type="image/svg+xml" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet.js CSS & JS for Real OpenStreetMap Campus Navigation -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Top Global Announcement & Course Header -->
+
+  <!-- Top Global Announcement & Academic Rubric Bar -->
   <div class="top-academic-bar">
     <div class="academic-bar-inner">
       <div class="bar-left">
         <span class="badge-tag">LPU INT335 · Design Thinking</span>
-        <span class="academic-sub">Lovely Faculty of Technology and Sciences · School of Computer Science & Engineering</span>
+        <span class="academic-sub">Department of Full Stack Application Development · School of Computer Science & Engineering</span>
       </div>
       <div class="bar-right">
-        <span class="checkpoint-indicator">Checkpoint: <strong id="currentCheckpointLabel">CP-6 Live Testing</strong></span>
+        <span class="checkpoint-indicator">Evaluation Checkpoint: <strong>CP-6 Live Testing</strong></span>
         <a href="https://forms.gle/3whaWAWZ3s6otVJ3A" target="_blank" rel="noopener" class="form-btn">
           <span>Submit on Google Form</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
       </div>
     </div>
@@ -52,7 +53,7 @@
         <span>Campus Pulse</span>
       </span>
       <div class="ticker-content" id="liveTickerText">
-        <span>⚡ <strong>Just now:</strong> Aman Sharma verified claim for LPU ID Card at Block 34 Helpdesk · 📦 <strong>15m ago:</strong> Casio Calculator deposited at BH-2 Room 314 · ☕ <strong>32m ago:</strong> Rohan Mehra redeemed 60 Karma points at UniMall Nescafe</span>
+        <span>⚡ <strong>Just now:</strong> Subhash Kumar confirmed Handover OTP for LPU ID Card at Block 34 Helpdesk · 📦 <strong>15m ago:</strong> Casio Calculator deposited at BH-2 Room 314 · ☕ <strong>1h ago:</strong> Rohan Mehra redeemed 50 Karma points at UniMall Nescafe</span>
       </div>
       <button class="sound-toggle-btn" id="soundToggleBtn" onclick="window.toggleAudio()" title="Toggle UI sound effects">
         <span id="soundIcon">🔊</span>
@@ -61,65 +62,107 @@
     </div>
   </div>
 
-  <!-- Main Navigation Header (Official LPU Brand Header) -->
+  <!-- Main Navigation Header (Clean, Light & Authoritative University Identity) -->
   <header class="app-header">
     <div class="header-container">
+      <!-- Brand Logo -->
       <div class="brand-group">
-        <div class="lpu-logo-badge">
-          <div class="lpu-crest">LPU</div>
-          <div class="brand-text">
-            <div class="brand-title">LPU <span class="lpu-highlight">ReturnLoop</span> <span class="badge-campus">600-Acre Campus</span></div>
-            <div class="brand-subtitle">Lovely Professional University · Transforming Education Transforming India · Project P04</div>
+        <a href="#home" class="lpu-logo-link" onclick="window.switchTab('board')">
+          <div class="lpu-crest-icon" title="Lovely Professional University">
+            <span>LPU</span>
           </div>
-        </div>
+          <div class="brand-title-wrap">
+            <span class="brand-main-title">LPU CAMPUS <span class="brand-gradient-text">CONNECT</span></span>
+            <span class="brand-tagline">"Lost Something? Let's Find It."</span>
+          </div>
+        </a>
       </div>
 
-      <!-- Quick Metrics Strip -->
-      <div class="live-metrics">
-        <div class="metric-pill">
-          <span class="dot-live"></span>
-          <span class="metric-val" id="metricReturnRate">87.4%</span>
-          <span class="metric-lbl">Return Rate</span>
-        </div>
-        <div class="metric-pill">
-          <span class="metric-val" id="metricDropPoints">14</span>
-          <span class="metric-lbl">Campus Desks</span>
-        </div>
-        <div class="metric-pill">
-          <span class="metric-val" id="metricRecoveredCount">428</span>
-          <span class="metric-lbl">Items Returned</span>
-        </div>
-      </div>
+      <!-- Desktop Navigation Menu -->
+      <nav class="desktop-nav-links">
+        <button class="nav-link-btn" onclick="window.switchTab('board')">
+          <span>Explore Items</span>
+        </button>
+        <button class="nav-link-btn" onclick="window.switchTab('map')">
+          <span>Campus Map</span>
+        </button>
+        <button class="nav-link-btn" onclick="window.switchTab('matches')">
+          <span>Match Center</span>
+          <span class="nav-badge-pill">Smart AI</span>
+        </button>
+        <button class="nav-link-btn" onclick="window.switchTab('how-it-works')">
+          <span>How It Works</span>
+        </button>
+        <button class="nav-link-btn" onclick="window.switchTab('case-study')">
+          <span>Design Thinking</span>
+        </button>
+        <button class="nav-link-btn" onclick="window.switchTab('student-dashboard')">
+          <span>Student Portal</span>
+        </button>
+        <button class="nav-link-btn" onclick="window.switchTab('admin-dashboard')">
+          <span>Admin & Security</span>
+        </button>
+      </nav>
 
-      <!-- Right Header Actions: User Role Switcher & Notifications -->
+      <!-- Right Header Actions -->
       <div class="header-actions">
-        <div class="role-selector-wrapper">
-          <label for="roleSelect" class="role-label">Active Persona:</label>
+        <!-- Persona Quick Switcher -->
+        <div class="role-switcher-pill">
+          <label for="roleSelect" style="color:var(--text-muted); font-size:0.75rem;">Role:</label>
           <select id="roleSelect" class="role-select" onchange="window.switchRole(this.value)">
-            <option value="student">🎓 Student (Aman Sharma - Loser/Finder)</option>
-            <option value="finder">🤝 Good Samaritan Finder (30s Drop Mode)</option>
-            <option value="security">🛡️ Security Desk Officer (Block 34 Desk)</option>
-            <option value="faculty">👨‍🏫 INT335 Evaluator / Faculty View</option>
+            <option value="student">🎓 Student (Aman Sharma)</option>
+            <option value="security">🛡️ Security Desk Officer (Subhash Kumar)</option>
+            <option value="faculty">👨‍🏫 Evaluator / Faculty View</option>
           </select>
         </div>
 
-        <button class="icon-btn" id="notifBtn" onclick="window.toggleNotifications()" title="Notifications">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <!-- Dark/Light Theme Toggle -->
+        <button class="icon-action-btn" id="themeBtn" onclick="window.toggleTheme()" title="Toggle Dark/Light Mode">
+          <span id="themeIcon">🌓</span>
+        </button>
+
+        <!-- Notification Bell -->
+        <button class="icon-action-btn" id="notifBtn" onclick="window.toggleNotifications()" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span class="badge-count" id="notifCount">2</span>
         </button>
 
-        <button class="btn btn-primary" onclick="window.openFinderModal()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Found Something</span>
+        <!-- Prominent + Report Item Dropdown CTA -->
+        <div class="report-item-dropdown">
+          <button class="btn-report-gradient" onclick="window.toggleReportDropdown()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>+ Report Item</span>
+          </button>
+          <div class="report-menu-popover" id="reportMenuPopover">
+            <button class="report-menu-item lost-btn" onclick="window.toggleReportDropdown(); window.openLostModal();">
+              <div class="report-menu-icon">🔴</div>
+              <div>
+                <span class="report-menu-title">I Lost Something</span>
+                <span class="report-menu-desc">File a campus missing item report</span>
+              </div>
+            </button>
+            <button class="report-menu-item found-btn" onclick="window.toggleReportDropdown(); window.openFoundModal();">
+              <div class="report-menu-icon">🟢</div>
+              <div>
+                <span class="report-menu-title">I Found Something</span>
+                <span class="report-menu-desc">Hand over or hold & earn +50 Karma</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-hamburger-btn" onclick="window.openMobileDrawer()" aria-label="Open Navigation Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Notification Dropdown -->
+    <!-- Notification Dropdown Panel -->
     <div class="notif-dropdown" id="notifDropdown">
       <div class="notif-header">
-        <h4>Campus Alerts & Matches</h4>
-        <button class="text-btn" onclick="window.clearNotifications()">Mark all read</button>
+        <h4>Campus Alerts & Updates</h4>
+        <button style="font-size:0.75rem; color:var(--lpu-orange); font-weight:700;" onclick="window.clearNotifications()">Mark all read</button>
       </div>
       <div class="notif-list" id="notifList">
         <!-- Rendered by app.js -->
@@ -127,1435 +170,1332 @@
     </div>
   </header>
 
-  <!-- Navigation Tabs -->
+  <!-- Mobile Slide-In Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="window.closeMobileDrawer()"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="drawer-header">
+      <div style="font-weight:800; font-size:1.1rem; color:var(--navy-heading);">Navigation Menu</div>
+      <button onclick="window.closeMobileDrawer()" style="font-size:1.4rem; color:var(--text-muted);">&times;</button>
+    </div>
+    <div class="drawer-links">
+      <button class="drawer-link-btn active" onclick="window.switchTab('board')">
+        <span>🔍 Explore Items</span>
+        <span>➔</span>
+      </button>
+      <button class="drawer-link-btn" onclick="window.switchTab('map')">
+        <span>🗺️ Campus Map</span>
+        <span>➔</span>
+      </button>
+      <button class="drawer-link-btn" onclick="window.switchTab('matches')">
+        <span>⚡ Match Center</span>
+        <span class="nav-badge-pill">AI</span>
+      </button>
+      <button class="drawer-link-btn" onclick="window.switchTab('student-dashboard')">
+        <span>🎓 Student Dashboard</span>
+        <span>➔</span>
+      </button>
+      <button class="drawer-link-btn" onclick="window.switchTab('admin-dashboard')">
+        <span>🛡️ Admin & Security</span>
+        <span>➔</span>
+      </button>
+      <button class="drawer-link-btn" onclick="window.switchTab('how-it-works')">
+        <span>💡 How It Works</span>
+        <span>➔</span>
+      </button>
+      <button class="drawer-link-btn" onclick="window.switchTab('case-study')">
+        <span>🏆 Design Thinking (INT335)</span>
+        <span>➔</span>
+      </button>
+    </div>
+    <div style="margin-top:auto; padding-top:20px; display:flex; flex-direction:column; gap:10px;">
+      <button class="btn-cta-lost" style="width:100%; justify-content:center;" onclick="window.closeMobileDrawer(); window.openLostModal();">
+        <span>🔴 Report Lost Item</span>
+      </button>
+      <button class="btn-cta-found" style="width:100%; justify-content:center;" onclick="window.closeMobileDrawer(); window.openFoundModal();">
+        <span>🟢 Report Found Item</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- HOMEPAGE – IMPRESSIVE HERO SECTION (LPUEVENTS.LIVE ENERGY + LPU.IN IDENTITY) -->
+  <section class="hero-section" id="home">
+    <div class="hero-particles-overlay"></div>
+    <div class="hero-container">
+      <div class="hero-left-content">
+        <div class="hero-campus-badge">
+          <span>📍</span>
+          <span>LOVELY PROFESSIONAL UNIVERSITY · 600-ACRE CAMPUS RECOVERY</span>
+        </div>
+        <h1 class="hero-main-title">
+          Lost Something <br>on <span class="highlight">Campus?</span>
+        </h1>
+        <p class="hero-subtitle">
+          Your smart campus recovery assistant. Discover found items, report missing belongings, locate 24/7 security drop desks and reconnect with what matters.
+        </p>
+        <div class="hero-cta-group">
+          <button class="btn-cta-lost" onclick="window.openLostModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>REPORT LOST ITEM</span>
+          </button>
+          <button class="btn-cta-found" onclick="window.openFoundModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><circle cx="16" cy="14" r="2"/></svg>
+            <span>REPORT FOUND ITEM</span>
+          </button>
+          <button class="btn-cta-map" onclick="window.switchTab('map')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span>EXPLORE CAMPUS MAP</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Visual Stack: Floating Example Cards -->
+      <div class="hero-right-visual">
+        <div class="floating-campus-card">
+          <div class="card-icon-pill id-pill">🆔</div>
+          <div class="card-info">
+            <span class="card-tag found-tag">Just Deposited at Helpdesk</span>
+            <div class="card-title">LPU Student ID Card (B.Tech CSE)</div>
+            <div class="card-meta">📍 Block 34 Main Desk · Safe Bin B-02 · 11:20 AM</div>
+          </div>
+        </div>
+        <div class="floating-campus-card">
+          <div class="card-icon-pill calc-pill">📚</div>
+          <div class="card-info">
+            <span class="card-tag lost-tag">Reported Missing by Student</span>
+            <div class="card-title">Casio fx-991CW ClassWiz Calculator</div>
+            <div class="card-meta">📍 Block 36 Room 302 · White sticker on back cover</div>
+          </div>
+        </div>
+        <div class="floating-campus-card">
+          <div class="card-icon-pill charger-pill">🔌</div>
+          <div class="card-info">
+            <span class="card-tag returned-tag">Successfully Reconnected</span>
+            <div class="card-title">Dell 65W Type-C Laptop Charger</div>
+            <div class="card-meta">📍 Central Library Level 1 · Reclaimed with OTP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC STATISTICS CARDS BAR (LIVE FROM STORAGE WITH DEMO TAG) -->
+  <section class="stats-banner-section">
+    <div class="stats-container">
+      <div class="stat-metric-card card-total">
+        <div class="stat-icon-wrapper">📊</div>
+        <div class="stat-number-box">
+          <span class="stat-value" id="statTotalReports">10</span>
+          <span class="stat-label">Total Reports</span>
+        </div>
+      </div>
+      <div class="stat-metric-card card-found">
+        <div class="stat-icon-wrapper">🎁</div>
+        <div class="stat-number-box">
+          <span class="stat-value" id="statItemsFound">7</span>
+          <span class="stat-label">Items Found</span>
+        </div>
+      </div>
+      <div class="stat-metric-card card-returned">
+        <div class="stat-icon-wrapper">🤝</div>
+        <div class="stat-number-box">
+          <span class="stat-value" id="statItemsReturned">2</span>
+          <span class="stat-label">Items Returned</span>
+        </div>
+      </div>
+      <div class="stat-metric-card card-active">
+        <div class="stat-icon-wrapper">⏳</div>
+        <div class="stat-number-box">
+          <span class="stat-value" id="statActiveReports">8</span>
+          <span class="stat-label">Active Reports</span>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1440px; margin:8px auto 0; padding:0 20px; font-size:0.74rem; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+      <span>● Real-time Application Engine · Demonstration Prototype Data</span>
+      <span>INT335 Continuous Assessment Innovation Project</span>
+    </div>
+  </section>
+
+  <!-- MAIN NAVIGATION TABS STRIP -->
   <nav class="main-tabs-nav">
     <div class="tabs-container">
       <button class="tab-link active" onclick="window.switchTab('board')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>Campus Recovery Board</span>
+        <span>Campus Lost & Found Board</span>
       </button>
       <button class="tab-link" onclick="window.switchTab('map')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        <span>600-Acre Drop Point Map</span>
+        <span>Interactive Campus Map</span>
       </button>
-      <button class="tab-link" onclick="window.switchTab('kiosk')">
+      <button class="tab-link" onclick="window.switchTab('matches')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Smart Match Center</span>
+      </button>
+      <button class="tab-link" onclick="window.switchTab('student-dashboard')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Student Dashboard</span>
+      </button>
+      <button class="tab-link" onclick="window.switchTab('admin-dashboard')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>Security Desk Kiosk</span>
+        <span>Admin & Security Station</span>
       </button>
-      <button class="tab-link" onclick="window.switchTab('karma')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Finder Karma & Rewards</span>
+      <button class="tab-link" onclick="window.switchTab('how-it-works')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>How It Works</span>
       </button>
-      <button class="tab-link highlight-tab" onclick="window.switchTab('case-study')">
+      <button class="tab-link highlight-dt" onclick="window.switchTab('case-study')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>INT335 Design Thinking Showcase</span>
-        <span class="pill-badge">Evaluator Ready</span>
+        <span>Design Thinking Journey</span>
+        <span class="nav-badge-pill">INT335</span>
       </button>
     </div>
   </nav>
 
-  <!-- Main Body Content Area -->
+  <!-- MAIN BODY CONTENT AREA -->
   <main class="app-main">
-    <!-- TAB 1: CAMPUS RECOVERY BOARD -->
+
+    <!-- ====================================================================
+         TAB 1: CAMPUS LOST & FOUND BOARD & SEARCH
+         ==================================================================== -->
     <section id="tab-board" class="tab-panel active">
-      <!-- Search & Filters Toolbar -->
+      <!-- Search & Filters Hero Card -->
       <div class="search-hero">
-        <div class="search-bar-wrapper">
+        <div class="search-bar-row">
           <div class="search-input-box">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="searchInput" placeholder="Search by item name, registration #, brand, or location (e.g. 'ID card', 'Block 34', 'Milton bottle', 'Dell charger')..." oninput="window.filterItems()">
-            <button class="clear-btn" id="clearSearchBtn" onclick="window.clearSearch()">✕</button>
+            <input type="text" placeholder="Search by item name, block, category, or keyword..." oninput="window.handleSearchInput(this.value)">
           </div>
-          <div class="hero-actions">
-            <button class="btn btn-outline" onclick="window.openLostModal()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span>Report Lost Item</span>
-            </button>
-            <button class="btn btn-primary" onclick="window.openFinderModal()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <span>I Found An Item</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Filter Chips Row -->
-        <div class="filter-chips-row">
-          <div class="filter-group">
-            <span class="filter-title">Status:</span>
-            <button class="chip active" data-filter="status" data-val="all" onclick="window.setFilter('status', 'all', this)">All Items (<span id="countAll">0</span>)</button>
-            <button class="chip" data-filter="status" data-val="found-desk" onclick="window.setFilter('status', 'found-desk', this)">At Security Desk (<span id="countDesk">0</span>)</button>
-            <button class="chip" data-filter="status" data-val="found-finder" onclick="window.setFilter('status', 'found-finder', this)">With Finder (<span id="countFinder">0</span>)</button>
-            <button class="chip" data-filter="status" data-val="lost" onclick="window.setFilter('status', 'lost', this)">Reported Lost (<span id="countLost">0</span>)</button>
-            <button class="chip" data-filter="status" data-val="returned" onclick="window.setFilter('status', 'returned', this)">Returned / Resolved (<span id="countReturned">0</span>)</button>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-title">Category:</span>
-            <select id="categorySelect" class="filter-select" onchange="window.filterItems()">
-              <option value="all">All Categories</option>
-              <option value="id-card">🪪 LPU Student ID Cards</option>
-              <option value="electronics">💻 Laptops, Chargers & Earbuds</option>
-              <option value="bottles">🍶 Bottles & Flasks</option>
-              <option value="books">📚 Books, Files & Calculators</option>
-              <option value="keys">🔑 Keys, Wallets & Bags</option>
-              <option value="clothing">🧥 Jackets, Umbrellas & Misc</option>
-            </select>
-
-            <span class="filter-title">Campus Zone:</span>
-            <select id="zoneSelect" class="filter-select" onchange="window.filterItems()">
-              <option value="all">All 600-Acre Campus Zones</option>
-              <option value="Block 34">Block 34 (Full Stack Dev & CSE)</option>
-              <option value="Block 32-33">Block 32 & 33 (Engineering / Robotics)</option>
-              <option value="Block 36">Block 36 (Mittal School of Business)</option>
-              <option value="Block 38">Block 38 (Law, Humanities & Design)</option>
-              <option value="Central Library">Central Library (Levels 1–4)</option>
-              <option value="UniMall">UniMall & Food Plaza</option>
-              <option value="Unipolis / Auditorium">Unipolis & Mittal Auditorium</option>
-              <option value="Hostels (BH)">Boys Hostels (BH-1 to BH-8 & Messes)</option>
-              <option value="Hostels (GH)">Girls Hostels (GH-1 to GH-6 Enclave)</option>
-              <option value="Sports / Hospital">Indoor Sports Arena & UniHospital</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Live Items Grid -->
-      <div class="items-grid-section">
-        <div class="section-subhead">
-          <h3 id="gridSummaryText">Showing all campus items</h3>
-          <div class="sort-by">
-            <span>Sort by:</span>
-            <select id="sortSelect" onchange="window.filterItems()">
-              <option value="newest">Most Recent</option>
-              <option value="urgent">Urgent / High Priority (ID Cards & Laptops)</option>
-              <option value="location">Location / Block</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="items-grid" id="itemsGrid">
-          <!-- Populated dynamically by app.js -->
-        </div>
-
-        <!-- Empty state placeholder -->
-        <div class="empty-state hidden" id="emptyState">
-          <div class="empty-icon">🔍</div>
-          <h3>No items match your criteria</h3>
-          <p>Try searching for a different keyword or resetting your location and category filters.</p>
-          <button class="btn btn-outline" onclick="window.resetFilters()">Reset All Filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: INTERACTIVE 600-ACRE CAMPUS DROP-POINT MAP -->
-    <section id="tab-map" class="tab-panel">
-      <div class="map-layout">
-        <div class="map-sidebar">
-          <div class="sidebar-header">
-            <h3>Verified Campus Drop Desks</h3>
-            <p>14 secure drop-off desks across LPU's 600-acre campus where finders can instantly hand over items.</p>
-          </div>
-
-          <div class="drop-desk-list" id="dropDeskList">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <div class="map-canvas-container">
-          <div class="map-header-bar">
-            <div class="map-title-strip">
-              <span class="live-pulse"></span>
-              <strong>LPU 600-Acre Geographic Recovery Heatmap</strong>
-              <span class="map-hint">Click on any hub or drop-point pin to view items deposited there</span>
-            </div>
-
-            <!-- Interactive Map Navigation Tools -->
-            <div class="map-tools-strip">
-              <button class="map-tool-btn" onclick="window.zoomMap(0.15)" title="Zoom in map">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                <span>Zoom In</span>
-              </button>
-              <button class="map-tool-btn" onclick="window.zoomMap(-0.15)" title="Zoom out map">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                <span>Zoom Out</span>
-              </button>
-              <button class="map-tool-btn" onclick="window.resetMapZoom()" title="Reset map view">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-                <span>Reset</span>
-              </button>
-              <button class="map-tool-btn" style="color:var(--lpu-orange); border-color:var(--lpu-orange);" onclick="window.toggleWalkingRoute()" title="Show campus walking route">
-                <span>🚶 Walking Route</span>
-              </button>
-            </div>
-
-            <div class="map-legend">
-              <span class="legend-item"><span class="legend-color high"></span> High Traffic Hub</span>
-              <span class="legend-item"><span class="legend-color medium"></span> Academic Block</span>
-              <span class="legend-item"><span class="legend-color hostel"></span> Residential / Mess</span>
-            </div>
-          </div>
-
-          <!-- Floating Map Tooltip -->
-          <div class="map-floating-tooltip" id="mapFloatingTooltip"></div>
-
-          <!-- Interactive SVG Campus Map (Authentic LPU 600-Acre Geography & GT Road Axis) -->
-          <div class="interactive-map-wrapper">
-            <svg id="campusMapSvg" viewBox="0 0 1100 700" class="campus-svg">
-              <defs>
-                <linearGradient id="grassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#f4fbf7"/>
-                  <stop offset="100%" stop-color="#eef2f6"/>
-                </linearGradient>
-                <linearGradient id="lpuOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#f37021"/>
-                  <stop offset="100%" stop-color="#d9531e"/>
-                </linearGradient>
-                <pattern id="gridPattern" width="50" height="50" patternUnits="userSpaceOnUse">
-                  <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
-                </pattern>
-                <filter id="shadow" x="-8%" y="-8%" width="116%" height="116%">
-                  <feDropShadow dx="2" dy="4" stdDeviation="3.5" flood-opacity="0.12"/>
-                </filter>
-                <filter id="glowOrange" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#f37021" flood-opacity="0.4"/>
-                </filter>
-              </defs>
-
-              <!-- Campus Grounds Background -->
-              <rect width="1100" height="700" fill="url(#grassGrad)"/>
-              <rect width="1100" height="700" fill="url(#gridPattern)"/>
-
-              <!-- Campus Boundary Perimeter -->
-              <rect x="25" y="25" width="1050" height="585" rx="16" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="8 6"/>
-
-              <!-- Main Roads & Boulevards -->
-              <!-- Internal Campus Ring Road -->
-              <path d="M 70 80 C 350 40, 750 40, 1030 80 C 1050 240, 1050 420, 1030 560 L 70 560 C 50 420, 50 240, 70 80 Z" fill="none" stroke="#e2e8f0" stroke-width="26" stroke-linejoin="round"/>
-              <path d="M 70 80 C 350 40, 750 40, 1030 80 C 1050 240, 1050 420, 1030 560 L 70 560 C 50 420, 50 240, 70 80 Z" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="10 8"/>
-
-              <!-- Central University Boulevard (North-South Spine) -->
-              <path d="M 550 560 L 550 70" stroke="#e2e8f0" stroke-width="24"/>
-              <path d="M 550 560 L 550 70" stroke="#f37021" stroke-width="2" stroke-dasharray="8 6" opacity="0.6"/>
-
-              <!-- Academic Cross Arterials (East-West) -->
-              <path d="M 100 240 L 1000 240" stroke="#e2e8f0" stroke-width="16"/>
-              <path d="M 100 400 L 1000 400" stroke="#e2e8f0" stroke-width="16"/>
-
-              <!-- =============================================================
-                   GRAND TRUNK ROAD (GT ROAD / NH-1) - RUNS HORIZONTALLY AT FRONT
-                   ============================================================= -->
-              <rect x="0" y="625" width="1100" height="75" fill="#1e293b"/>
-              <line x1="0" y1="662" x2="1100" y2="662" stroke="#f8fafc" stroke-width="3" stroke-dasharray="24 16"/>
-              <text x="550" y="682" text-anchor="middle" font-size="13" font-weight="800" fill="#f8fafc" letter-spacing="3">GT ROAD (GRAND TRUNK ROAD / NH-1) · PHAGWARA – JALANDHAR HIGHWAY</text>
-
-              <!-- Main Entrance Gates on GT Road -->
-              <!-- Gate 1 (Grand Ceremonial Arch) -->
-              <g class="map-building" onclick="window.selectMapZone('Unipolis / Auditorium')">
-                <rect x="500" y="595" width="100" height="30" rx="4" fill="#f37021" filter="url(#shadow)"/>
-                <text x="550" y="615" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">GATE 1 (MAIN)</text>
-              </g>
-
-              <!-- Gate 2 (Academic Access) -->
-              <g class="map-building" onclick="window.selectMapZone('Block 34')">
-                <rect x="230" y="600" width="85" height="25" rx="4" fill="#0b2545"/>
-                <text x="272" y="617" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">GATE 2</text>
-              </g>
-
-              <!-- Gate 3 (Transit / DSW) -->
-              <g class="map-building" onclick="window.selectMapZone('Block 36')">
-                <rect x="780" y="600" width="85" height="25" rx="4" fill="#0b2545"/>
-                <text x="822" y="617" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">GATE 3</text>
-              </g>
-
-              <!-- Gate 4 (Hostels & Logistics) -->
-              <g class="map-building" onclick="window.selectMapZone('Hostels (BH)')">
-                <rect x="60" y="600" width="75" height="25" rx="4" fill="#334155"/>
-                <text x="97" y="617" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">GATE 4</text>
-              </g>
-
-              <!-- =============================================================
-                   CENTRAL CAMPUS ICONIC LANDMARKS
-                   ============================================================= -->
-              <!-- 1. Baldev Raj Mittal Unipolis (Iconic Canopy Amphitheater) -->
-              <g class="map-building" onclick="window.selectMapZone('Unipolis / Auditorium')">
-                <ellipse cx="550" cy="240" rx="68" ry="46" fill="#fff7ed" stroke="#f37021" stroke-width="3.5" filter="url(#shadow)"/>
-                <path d="M 495 240 Q 550 205 605 240 Q 550 275 495 240 Z" fill="none" stroke="#f37021" stroke-width="2" stroke-dasharray="4 3"/>
-                <text x="550" y="238" text-anchor="middle" font-size="12" font-weight="800" fill="#1c1c1c">UNIPOLIS</text>
-                <text x="550" y="254" text-anchor="middle" font-size="10" font-weight="600" fill="#f37021">Tensile Amphitheater</text>
-              </g>
-
-              <!-- 2. Central Library (Multi-Level Academic Knowledge Hub) -->
-              <g class="map-building" onclick="window.selectMapZone('Central Library')">
-                <rect x="475" y="90" width="150" height="90" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" filter="url(#shadow)"/>
-                <rect x="495" y="105" width="110" height="15" rx="3" fill="#e0f2fe"/>
-                <text x="550" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">CENTRAL LIBRARY</text>
-                <text x="550" y="156" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0284c7">Levels 1–4 · Main Desk</text>
-              </g>
-
-              <!-- 3. UniMall & Food Plaza (Multi-Storey Hub) -->
-              <g class="map-building" onclick="window.selectMapZone('UniMall')">
-                <rect x="470" y="340" width="160" height="110" rx="12" fill="#ffffff" stroke="#f37021" stroke-width="3" filter="url(#shadow)"/>
-                <rect x="485" y="355" width="130" height="20" rx="4" fill="#fff2eb"/>
-                <text x="550" y="370" text-anchor="middle" font-size="11" font-weight="800" fill="#d9531e">SHOPPING & FOOD PLAZA</text>
-                <text x="550" y="398" text-anchor="middle" font-size="14" font-weight="800" fill="#1c1c1c">UniMall Central</text>
-                <text x="550" y="416" text-anchor="middle" font-size="10.5" fill="#64748b">Nescafe · Info Desk · Banks</text>
-                <text x="550" y="434" text-anchor="middle" font-size="9.5" font-weight="700" fill="#10b981">✓ High Drop Activity Zone</text>
-              </g>
-
-              <!-- 4. Shanti Devi Mittal Auditorium -->
-              <g class="map-building" onclick="window.selectMapZone('Unipolis / Auditorium')">
-                <rect x="700" y="340" width="150" height="95" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.5" filter="url(#shadow)"/>
-                <text x="775" y="380" text-anchor="middle" font-size="12" font-weight="800" fill="#1c1c1c">Mittal Auditorium</text>
-                <text x="775" y="398" text-anchor="middle" font-size="10.5" fill="#64748b">Convention Hall</text>
-                <text x="775" y="416" text-anchor="middle" font-size="9.5" fill="#8b5cf6">Security Gate 4 Desk</text>
-              </g>
-
-              <!-- =============================================================
-                   WEST ACADEMIC WING: BLOCKS 32, 33, 34 (ENGINEERING & COMPUTING)
-                   ============================================================= -->
-              <!-- Block 34 (Department of Full Stack Dev & CSE) -->
-              <g class="map-building" onclick="window.selectMapZone('Block 34')">
-                <rect x="250" y="340" width="170" height="105" rx="10" fill="#ffffff" stroke="#f37021" stroke-width="3" filter="url(#shadow)"/>
-                <rect x="265" y="355" width="140" height="18" rx="3" fill="#fff7ed"/>
-                <text x="335" y="369" text-anchor="middle" font-size="10" font-weight="800" fill="#f37021">INT335 DESIGN THINKING</text>
-                <text x="335" y="394" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1c1c">Block 34 (CSE Labs)</text>
-                <text x="335" y="412" text-anchor="middle" font-size="10.5" fill="#64748b">Full Stack App Development</text>
-                <text x="335" y="428" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7">Security Officer: Subhash Kumar</text>
-              </g>
-
-              <!-- Block 32 & 33 (Engineering, IT & Robotics) -->
-              <g class="map-building" onclick="window.selectMapZone('Block 32-33')">
-                <rect x="250" y="200" width="170" height="95" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" filter="url(#shadow)"/>
-                <text x="335" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1c1c">Block 32 & 33</text>
-                <text x="335" y="258" text-anchor="middle" font-size="10.5" fill="#64748b">Engineering & Robotics</text>
-                <text x="335" y="276" text-anchor="middle" font-size="9.5" fill="#0284c7">Lobby Drop Counter</text>
-              </g>
-
-              <!-- Administrative Block & DSW -->
-              <g class="map-building" onclick="window.selectMapZone('Unipolis / Auditorium')">
-                <rect x="250" y="85" width="170" height="85" rx="10" fill="#ffffff" stroke="#0b2545" stroke-width="2.5" filter="url(#shadow)"/>
-                <text x="335" y="125" text-anchor="middle" font-size="12" font-weight="800" fill="#0b2545">Administrative Block</text>
-                <text x="335" y="143" text-anchor="middle" font-size="10.5" fill="#64748b">DSW / Student Welfare</text>
-              </g>
-
-              <!-- =============================================================
-                   EAST ACADEMIC WING: BLOCKS 36, 38 & MANAGEMENT
-                   ============================================================= -->
-              <!-- Block 36 (Mittal School of Business) -->
-              <g class="map-building" onclick="window.selectMapZone('Block 36')">
-                <rect x="690" y="200" width="170" height="95" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" filter="url(#shadow)"/>
-                <text x="775" y="238" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1c1c">Block 36 (Business)</text>
-                <text x="775" y="256" text-anchor="middle" font-size="10.5" fill="#64748b">Mittal School of Business</text>
-                <text x="775" y="274" text-anchor="middle" font-size="9.5" fill="#0284c7">Lecture Hall Drop Desk</text>
-              </g>
-
-              <!-- Block 38 (Law, Architecture & Design) -->
-              <g class="map-building" onclick="window.selectMapZone('Block 38')">
-                <rect x="690" y="85" width="170" height="85" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" filter="url(#shadow)"/>
-                <text x="775" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#1c1c1c">Block 38 (Law & Design)</text>
-                <text x="775" y="140" text-anchor="middle" font-size="10.5" fill="#64748b">School of Law & Architecture</text>
-                <text x="775" y="156" text-anchor="middle" font-size="9.5" fill="#0284c7">Ground Floor Cabin</text>
-              </g>
-
-              <!-- =============================================================
-                   HEALTHCARE & SPORTS FACILITIES
-                   ============================================================= -->
-              <!-- UniHospital (24/7 Healthcare) -->
-              <g class="map-building" onclick="window.selectMapZone('Sports / Hospital')">
-                <rect x="900" y="85" width="160" height="85" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2.5" filter="url(#shadow)"/>
-                <rect x="965" y="95" width="30" height="10" fill="#ef4444" rx="2"/>
-                <rect x="975" y="85" width="10" height="30" fill="#ef4444" rx="2"/>
-                <text x="980" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#1c1c1c">UniHospital (24/7)</text>
-                <text x="980" y="156" text-anchor="middle" font-size="10" fill="#64748b">Emergency Reception</text>
-              </g>
-
-              <!-- Indoor Sports Complex & Olympic Pool -->
-              <g class="map-building" onclick="window.selectMapZone('Sports / Hospital')">
-                <rect x="900" y="200" width="160" height="140" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2" filter="url(#shadow)"/>
-                <ellipse cx="980" cy="240" rx="45" ry="22" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
-                <text x="980" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Olympic Pool</text>
-                <text x="980" y="285" text-anchor="middle" font-size="12" font-weight="800" fill="#1c1c1c">Indoor Stadium</text>
-                <text x="980" y="303" text-anchor="middle" font-size="10" fill="#64748b">Sports Complex Desk</text>
-              </g>
-
-              <!-- =============================================================
-                   RESIDENTIAL PRECINCTS (UNILIVING)
-                   ============================================================= -->
-              <!-- Boys Hostels Sector (BH-1 to BH-8 & Messes) -->
-              <g class="map-building" onclick="window.selectMapZone('Hostels (BH)')">
-                <rect x="60" y="200" width="160" height="340" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2.5" filter="url(#shadow)"/>
-                <rect x="75" y="215" width="130" height="22" rx="4" fill="#ecfdf5"/>
-                <text x="140" y="230" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">UNILIVING RESIDENTIAL</text>
-                <text x="140" y="265" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1c1c">Boys Hostels</text>
-                <text x="140" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">BH-1 to BH-8</text>
-                <text x="140" y="315" text-anchor="middle" font-size="10" fill="#64748b">BH-1 · BH-2 · BH-3</text>
-                <text x="140" y="335" text-anchor="middle" font-size="10" fill="#64748b">BH-4 · BH-5 · BH-6</text>
-                <text x="140" y="355" text-anchor="middle" font-size="10" fill="#64748b">BH-7 · BH-8</text>
-                <text x="140" y="390" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Hostel Mess Incharges</text>
-                <text x="140" y="410" text-anchor="middle" font-size="9" fill="#64748b">24/7 Security Cabins</text>
-              </g>
-
-              <!-- Girls Hostels Precinct (GH Complex) -->
-              <g class="map-building" onclick="window.selectMapZone('Hostels (GH)')">
-                <rect x="900" y="370" width="160" height="170" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2.5" filter="url(#shadow)"/>
-                <rect x="915" y="385" width="130" height="22" rx="4" fill="#ecfdf5"/>
-                <text x="980" y="400" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">GIRLS RESIDENTIAL</text>
-                <text x="980" y="430" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1c1c">Girls Hostels</text>
-                <text x="980" y="450" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">GH-1 to GH-6 Enclave</text>
-                <text x="980" y="480" text-anchor="middle" font-size="10" fill="#64748b">High-Security Turnstiles</text>
-                <text x="980" y="500" text-anchor="middle" font-size="9.5" fill="#64748b">Warden & Guard Desk</text>
-              </g>
-
-              <!-- =============================================================
-                   ANIMATED INTERACTIVE DROP-POINT PINS WITH LIVE COUNTERS
-                   ============================================================= -->
-              <!-- UniMall Pin -->
-              <g class="map-pin" transform="translate(550, 395)" onclick="window.selectMapZone('UniMall')">
-                <circle cx="0" cy="0" r="15" fill="#f37021" filter="url(#glowOrange)"/>
-                <circle cx="0" cy="0" r="24" fill="#f37021" opacity="0.3" class="pulse-ring"/>
-                <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12" id="pinCountUniMall">6</text>
-              </g>
-
-              <!-- Central Library Pin -->
-              <g class="map-pin" transform="translate(550, 135)" onclick="window.selectMapZone('Central Library')">
-                <circle cx="0" cy="0" r="15" fill="#0284c7"/>
-                <circle cx="0" cy="0" r="24" fill="#0284c7" opacity="0.3" class="pulse-ring"/>
-                <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12" id="pinCountLibrary">8</text>
-              </g>
-
-              <!-- Block 34 (School of CSE) Pin -->
-              <g class="map-pin" transform="translate(335, 390)" onclick="window.selectMapZone('Block 34')">
-                <circle cx="0" cy="0" r="15" fill="#f37021" filter="url(#glowOrange)"/>
-                <circle cx="0" cy="0" r="24" fill="#f37021" opacity="0.3" class="pulse-ring"/>
-                <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12" id="pinCountBlock34">5</text>
-              </g>
-
-              <!-- Block 32-33 Pin -->
-              <g class="map-pin" transform="translate(335, 245)" onclick="window.selectMapZone('Block 32-33')">
-                <circle cx="0" cy="0" r="14" fill="#0284c7"/>
-                <text x="0" y="4.5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="11" id="pinCountBlock32">3</text>
-              </g>
-
-              <!-- Block 36 Pin -->
-              <g class="map-pin" transform="translate(775, 245)" onclick="window.selectMapZone('Block 36')">
-                <circle cx="0" cy="0" r="15" fill="#0284c7"/>
-                <circle cx="0" cy="0" r="24" fill="#0284c7" opacity="0.3" class="pulse-ring"/>
-                <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12" id="pinCountBlock36">3</text>
-              </g>
-
-              <!-- Block 38 Pin -->
-              <g class="map-pin" transform="translate(775, 125)" onclick="window.selectMapZone('Block 38')">
-                <circle cx="0" cy="0" r="14" fill="#0284c7"/>
-                <text x="0" y="4.5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="11" id="pinCountBlock38">2</text>
-              </g>
-
-              <!-- Boys Hostels Pin -->
-              <g class="map-pin" transform="translate(140, 275)" onclick="window.selectMapZone('Hostels (BH)')">
-                <circle cx="0" cy="0" r="15" fill="#10b981"/>
-                <circle cx="0" cy="0" r="24" fill="#10b981" opacity="0.3" class="pulse-ring"/>
-                <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12" id="pinCountBH">4</text>
-              </g>
-
-              <!-- Girls Hostels Pin -->
-              <g class="map-pin" transform="translate(980, 440)" onclick="window.selectMapZone('Hostels (GH)')">
-                <circle cx="0" cy="0" r="15" fill="#10b981"/>
-                <circle cx="0" cy="0" r="24" fill="#10b981" opacity="0.3" class="pulse-ring"/>
-                <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12" id="pinCountGH">2</text>
-              </g>
-
-              <!-- Unipolis Pin -->
-              <g class="map-pin" transform="translate(550, 240)" onclick="window.selectMapZone('Unipolis / Auditorium')">
-                <circle cx="0" cy="0" r="14" fill="#8b5cf6"/>
-                <text x="0" y="4.5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="11" id="pinCountUnipolis">2</text>
-              </g>
-
-              <!-- Sports / Hospital Pin -->
-              <g class="map-pin" transform="translate(980, 135)" onclick="window.selectMapZone('Sports / Hospital')">
-                <circle cx="0" cy="0" r="14" fill="#ef4444"/>
-                <text x="0" y="4.5" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="11" id="pinCountSports">1</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- Bottom Inspector Sheet for Selected Location -->
-          <div class="map-location-sheet" id="mapLocationSheet">
-            <div class="sheet-header">
-              <div>
-                <h4 id="sheetLocationTitle">Select a Campus Hub</h4>
-                <p id="sheetLocationSubtitle">Click any drop point to view physical storage and items waiting for owners.</p>
-              </div>
-              <button class="btn btn-sm btn-outline" onclick="window.viewItemsAtSelectedLocation()">Filter Main Board</button>
-            </div>
-            <div class="sheet-items-scroll" id="sheetItemsScroll">
-              <!-- Rendered by app.js -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: SECURITY DESK KIOSK -->
-    <section id="tab-kiosk" class="tab-panel">
-      <div class="kiosk-container">
-        <div class="kiosk-banner">
-          <div class="kiosk-banner-text">
-            <h2>Campus Security & Helpdesk Kiosk Portal</h2>
-            <p>Designed for LPU Security Desk Officers, Central Library Counter Staff & Mess In-charges. Quickly tag deposited items, allocate physical storage bins, and execute verified student handovers.</p>
-          </div>
-          <div class="kiosk-desk-badge">
-            <span class="active-badge"></span>
-            <span>Current Desk: <strong>Block 34 CSE Helpdesk (Desk Officer: Subhash Kumar)</strong></span>
-          </div>
-        </div>
-
-        <div class="kiosk-grid">
-          <!-- Left: Handover Execution Station -->
-          <div class="kiosk-card">
-            <div class="card-title-bar">
-              <h3>Execute Student Handover</h3>
-              <span class="tag">Anti-Fraud Verification</span>
-            </div>
-            <div class="kiosk-step-form">
-              <p class="form-desc">Verify student identity before releasing physical custody of any campus item.</p>
-              
-              <div class="form-group">
-                <label>1. Item ID / Barcode #</label>
-                <div class="input-with-action">
-                  <input type="text" id="kioskItemId" placeholder="e.g. LPU-8821">
-                  <button class="btn btn-outline" onclick="window.kioskLookupItem()">Lookup</button>
-                </div>
-              </div>
-
-              <div id="kioskItemDetailsBox" class="lookup-result-box hidden">
-                <!-- Rendered dynamically -->
-              </div>
-
-              <div class="form-group">
-                <label>2. Claiming Student's LPU Registration No.</label>
-                <input type="text" id="kioskStudentReg" placeholder="e.g. 12204918">
-              </div>
-
-              <div class="form-group">
-                <label>3. 4-Digit Handover Claim OTP</label>
-                <input type="text" id="kioskHandoverOtp" maxlength="4" placeholder="Student presents OTP from their verified claim">
-              </div>
-
-              <button class="btn btn-success full-width" onclick="window.kioskCompleteHandover()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Confirm Verification & Mark Handover Completed</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Right: Physical Bin Inventory Management -->
-          <div class="kiosk-card">
-            <div class="card-title-bar">
-              <h3>Physical Storage Bins (Block 34 Helpdesk)</h3>
-              <button class="btn btn-sm btn-outline" onclick="window.kioskGeneratePhysicalTag()">Generate QR Bin Tag</button>
-            </div>
-            <div class="bin-grid" id="kioskBinGrid">
-              <!-- Populated by app.js with Bin A1, A2, B1, etc. -->
-            </div>
-
-            <div class="kiosk-audit-footer">
-              <div class="audit-stat">
-                <strong id="kioskTotalItemsInDesk">18</strong>
-                <span>Items in Custody</span>
-              </div>
-              <div class="audit-stat">
-                <strong id="kioskItemsHandedToday">7</strong>
-                <span>Returned Today</span>
-              </div>
-              <div class="audit-stat">
-                <strong>0</strong>
-                <span>Disputed Claims</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: FINDER KARMA & REWARDS -->
-    <section id="tab-karma" class="tab-panel">
-      <div class="karma-container">
-        <div class="karma-hero">
-          <div class="karma-hero-content">
-            <span class="badge-tag">Design Insight · Finder Motivation</span>
-            <h2>"Why should I bother picking it up?"</h2>
-            <p>During our 8 student & guard interviews, we discovered that <strong>71% of students walk past lost ID cards</strong> because dropping them off feels inconvenient and unrecognized. LPU ReturnLoop solves this with <strong>Campus Karma & Instant Gratitude</strong>.</p>
-          </div>
-          <div class="karma-my-card">
-            <div class="karma-score-wrap">
-              <div class="karma-score-val" id="myKarmaScore">180</div>
-              <div class="karma-score-lbl">My Campus Karma</div>
-            </div>
-            <div class="karma-rank">Tier: <strong>Campus Good Samaritan (Silver)</strong></div>
-            <div class="karma-perks">
-              <span>☕ 2 UniMall Café vouchers available</span>
-              <span>🎖️ 3 Verified returns completed</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="karma-sections-grid">
-          <!-- Campus Karma Hall of Fame -->
-          <div class="karma-card">
-            <div class="card-title-bar">
-              <h3>LPU Campus Hero Leaderboard</h3>
-              <span class="tag">Top Finders This Term</span>
-            </div>
-            <div class="leaderboard-list" id="leaderboardList">
-              <!-- Rendered by app.js -->
-            </div>
-          </div>
-
-          <!-- Reward Vouchers Catalog -->
-          <div class="karma-card">
-            <div class="card-title-bar">
-              <h3>Redeemable Campus Incentives</h3>
-              <span class="tag">Partnership with UniMall</span>
-            </div>
-            <div class="voucher-list">
-              <div class="voucher-item">
-                <div class="voucher-icon">☕</div>
-                <div class="voucher-info">
-                  <h4>UniMall Nescafe Free Hot Beverage</h4>
-                  <p>Redeemable at Central UniMall Nescafe kiosk.</p>
-                  <span class="cost-tag">60 Karma Points</span>
-                </div>
-                <button class="btn btn-sm btn-outline" onclick="window.claimVoucher('Nescafe Voucher')">Redeem</button>
-              </div>
-
-              <div class="voucher-item">
-                <div class="voucher-icon">🥪</div>
-                <div class="voucher-info">
-                  <h4>Canteen Quick Meal / Sandwich Discount</h4>
-                  <p>Get 20% off at any Block 34 / 36 cafeteria counter.</p>
-                  <span class="cost-tag">100 Karma Points</span>
-                </div>
-                <button class="btn btn-sm btn-outline" onclick="window.claimVoucher('Cafeteria 20% Off')">Redeem</button>
-              </div>
-
-              <div class="voucher-item">
-                <div class="voucher-icon">🏅</div>
-                <div class="voucher-info">
-                  <h4>INT335 Student Leadership Commendation</h4>
-                  <p>Official verified community service digital certificate.</p>
-                  <span class="cost-tag">150 Karma Points</span>
-                </div>
-                <button class="btn btn-sm btn-outline" onclick="window.claimVoucher('Certificate of Merit')">Claim Certificate</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: INT335 DESIGN THINKING SHOWCASE (THE FULL ACADEMIC CASE STUDY) -->
-    <section id="tab-case-study" class="tab-panel">
-      <div class="case-study-container">
-        <!-- Academic Submission Header Banner -->
-        <div class="academic-hero-card">
-          <div class="academic-header-top">
-            <div class="course-meta">
-              <span class="uni-name">Lovely Professional University</span>
-              <span class="dept-name">Department of Full Stack Application Development · CSE</span>
-              <h1>INT335 · Design Thinking Campus Innovation Project</h1>
-              <div class="project-title-sub">
-                <span class="proj-id">P04</span>
-                <strong>Lost on a 600-Acre Campus: Rethinking Lost and Found</strong>
-                <span class="semester-tag">Session 2026–27 · 14-Week Continuous Assessment</span>
-              </div>
-            </div>
-            <div class="academic-actions">
-              <button class="btn btn-outline" onclick="window.printReport()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>Print / Export Dossier</span>
-              </button>
-              <a href="https://forms.gle/3whaWAWZ3s6otVJ3A" target="_blank" rel="noopener" class="btn btn-primary">
-                <span>Google Form CP Submission</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- 5-Questions Project Compliance Check (From Course Manual) -->
-          <div class="five-rules-grid">
-            <div class="rule-box pass">
-              <span class="check-icon">✓</span>
-              <strong>1. Physically Reachable</strong>
-              <p>Audited 6 campus hotspots: Block 34, Central Library, UniMall & Hostels.</p>
-            </div>
-            <div class="rule-box pass">
-              <span class="check-icon">✓</span>
-              <strong>2. Specific User Group</strong>
-              <p>Anxious students with lost ID cards + security desk officers accumulating piles.</p>
-            </div>
-            <div class="rule-box pass">
-              <span class="check-icon">✓</span>
-              <strong>3. Problem, Not Solution</strong>
-              <p>Focuses on return friction and trust failure, not "making an app".</p>
-            </div>
-            <div class="rule-box pass">
-              <span class="check-icon">✓</span>
-              <strong>4. Safe Research & Ethics</strong>
-              <p>Obtained interview consent; ID registration numbers masked for privacy.</p>
-            </div>
-            <div class="rule-box pass">
-              <span class="check-icon">✓</span>
-              <strong>5. Rapidly Testable</strong>
-              <p>Simulated physical drop-test conducted across 5 campus test locations.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Checkpoints Timeline (CP1 to CP7) -->
-        <div class="checkpoint-timeline-card">
-          <div class="card-title-bar">
-            <h3>7 Semester Checkpoints Tracking (14-Week Cycle)</h3>
-            <span class="tag">100 Marks Continuous Assessment</span>
-          </div>
-          <div class="timeline-steps-row">
-            <div class="timeline-step completed">
-              <div class="step-circle">CP1</div>
-              <div class="step-label">Topic Registration</div>
-              <div class="step-week">Week 3</div>
-              <span class="status-chip done">Approved</span>
-            </div>
-            <div class="timeline-step completed">
-              <div class="step-circle">CP2</div>
-              <div class="step-label">Empathy & Research</div>
-              <div class="step-week">Week 5</div>
-              <span class="status-chip done">8 Interviews</span>
-            </div>
-            <div class="timeline-step completed">
-              <div class="step-circle">CP3</div>
-              <div class="step-label">Define (POV + HMW)</div>
-              <div class="step-week">Week 7</div>
-              <span class="status-chip done">Locked</span>
-            </div>
-            <div class="timeline-step break">
-              <div class="step-circle">MTE</div>
-              <div class="step-label">Mid-Term Exams</div>
-              <div class="step-week">Week 8</div>
-              <span class="status-chip">Academic Break</span>
-            </div>
-            <div class="timeline-step completed">
-              <div class="step-circle">CP4</div>
-              <div class="step-label">Ideation & Selection</div>
-              <div class="step-week">Week 9</div>
-              <span class="status-chip done">2x2 Matrix</span>
-            </div>
-            <div class="timeline-step completed">
-              <div class="step-circle">CP5</div>
-              <div class="step-label">Low-Fi Prototype</div>
-              <div class="step-week">Week 11</div>
-              <span class="status-chip done">Tested</span>
-            </div>
-            <div class="timeline-step active">
-              <div class="step-circle">CP6</div>
-              <div class="step-label">User Testing & Iteration</div>
-              <div class="step-week">Week 13</div>
-              <span class="status-chip active-chip">Current Stage</span>
-            </div>
-            <div class="timeline-step future">
-              <div class="step-circle">CP7</div>
-              <div class="step-label">Final Report & Showcase</div>
-              <div class="step-week">Week 14</div>
-              <span class="status-chip">Pending</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sub-tabs for the 5 Design Thinking Stages -->
-        <div class="dt-stages-tabs">
-          <button class="dt-tab-btn active" onclick="window.switchDtStage('stage1')">1. Empathize</button>
-          <button class="dt-tab-btn" onclick="window.switchDtStage('stage2')">2. Define</button>
-          <button class="dt-tab-btn" onclick="window.switchDtStage('stage3')">3. Ideate</button>
-          <button class="dt-tab-btn" onclick="window.switchDtStage('stage4')">4. Prototype</button>
-          <button class="dt-tab-btn" onclick="window.switchDtStage('stage5')">5. Test & Iterate</button>
-          <button class="dt-tab-btn" onclick="window.switchDtStage('team')">Team & Ethics</button>
-        </div>
-
-        <!-- STAGE 1: EMPATHIZE -->
-        <div id="dt-stage1" class="dt-stage-content active">
-          <div class="content-block">
-            <h3>Stage 1: Empathy & Field Research</h3>
-            <p class="lead-text">Rather than assuming student behavior, our team spent 3 weeks conducting on-ground field observations and 8 in-depth interviews across LPU's 600-acre campus.</p>
-
-            <div class="research-stats-strip">
-              <div class="stat-box">
-                <span class="num">8</span>
-                <span class="lbl">Primary Interviews (4 Losers, 2 Finders, 2 Staff)</span>
-              </div>
-              <div class="stat-box">
-                <span class="num">62</span>
-                <span class="lbl">Student Survey Responses (Hostellers & Day Scholars)</span>
-              </div>
-              <div class="stat-box">
-                <span class="num">6</span>
-                <span class="lbl">Physical Drop Spots Audited (Security Desks, Library, Cafeterias)</span>
-              </div>
-              <div class="stat-box">
-                <span class="num">74%</span>
-                <span class="lbl">Reported Losing ID Card Blocked Mess or Exam Entry</span>
-              </div>
-            </div>
-
-            <!-- Empathy Map Canvas -->
-            <div class="section-card">
-              <h4>Empathy Map Canvas: LPU Student with Lost ID</h4>
-              <div class="empathy-grid">
-                <div class="empathy-quadrant">
-                  <h5>💬 SAYS (Direct Quotes)</h5>
-                  <ul>
-                    <li>"I went to 4 different security desks in Block 34, Central Library, and UniMall. None of them had any record."</li>
-                    <li>"Unofficial WhatsApp groups are flooded with 500 messages daily. My lost notice got lost in memes."</li>
-                    <li>"Losing my ID card meant the mess guard wouldn't let me eat dinner without paying a guest coupon."</li>
-                  </ul>
-                </div>
-                <div class="empathy-quadrant">
-                  <h5>🧠 THINKS (Internal Monologue)</h5>
-                  <ul>
-                    <li>"Someone definitely stole my laptop charger; nobody is honest enough to return it."</li>
-                    <li>"If I hand this found wallet to the guard, will they actually give it back or keep it?"</li>
-                    <li>"Re-issuing an ID card costs ₹500 and takes 7 working days. I have mid-terms tomorrow!"</li>
-                  </ul>
-                </div>
-                <div class="empathy-quadrant">
-                  <h5>🏃 DOES (Observed Behaviors)</h5>
-                  <ul>
-                    <li>Posts blurry screenshots on Instagram confession and unofficial batch WhatsApp groups.</li>
-                    <li>Finders leave items on classroom podiums or benches rather than carrying them to security desks.</li>
-                    <li>Guards keep piles of plastic ID cards in unorganized cardboard boxes under their tables.</li>
-                  </ul>
-                </div>
-                <div class="empathy-quadrant">
-                  <h5>💔 FEELS (Emotional States)</h5>
-                  <ul>
-                    <li><strong>Panic:</strong> Fear of missing university mid-term exams due to no ID.</li>
-                    <li><strong>Helplessness:</strong> 600-acre campus is too massive to search manually.</li>
-                    <li><strong>Finder Apathy:</strong> "I want to help, but it's too much hassle to walk 20 minutes to security."</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Primary Persona Card -->
-            <div class="section-card">
-              <h4>User Persona: Aman Sharma (The Anxious Loser)</h4>
-              <div class="persona-card-body">
-                <div class="persona-avatar-col">
-                  <div class="persona-avatar">AS</div>
-                  <strong>Aman Sharma</strong>
-                  <span>20 yrs · 2nd Year B.Tech CSE</span>
-                  <span class="badge-tag">BH-4 Hosteller</span>
-                </div>
-                <div class="persona-details-col">
-                  <div class="detail-row">
-                    <strong>Bio:</strong> Aman is preparing for mid-term exams. While rushing between Block 34 Lab and Central Library, his LPU ID card and calculator slipped out of his bag.
-                  </div>
-                  <div class="detail-row">
-                    <strong>Pain Points:</strong>
-                    <ul>
-                      <li>Mess entry blocked without physical card.</li>
-                      <li>Security guard at Block 34 told him to check UniMall desk; UniMall guard told him to check library.</li>
-                      <li>Worried someone will misuse his registration number.</li>
-                    </ul>
-                  </div>
-                  <div class="detail-row">
-                    <strong>Core Need:</strong> A verified, single-source campus recovery channel that confirms his card was found within minutes, without public doxxing.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STAGE 2: DEFINE -->
-        <div id="dt-stage2" class="dt-stage-content">
-          <div class="content-block">
-            <h3>Stage 2: Define (POV & How Might We)</h3>
-            <p class="lead-text">Synthesizing raw empathy notes into an actionable Point of View and generative HMW challenges.</p>
-
-            <div class="pov-callout">
-              <div class="pov-badge">Core POV Statement</div>
-              <p class="pov-text">
-                <strong>An anxious LPU student preparing for exams</strong>
-                <span class="text-muted">needs</span>
-                <strong>a quick, verified, single-source channel to locate and reclaim their lost essential item (ID card/laptop/notes)</strong>
-                <span class="text-muted">because</span>
-                <strong>the 600-acre campus creates fragmented recovery points, while informal WhatsApp groups lack accountability, leading to immediate administrative disruption and lost campus trust.</strong>
-              </p>
-            </div>
-
-            <div class="hmw-grid">
-              <div class="hmw-card">
-                <div class="hmw-num">HMW #1</div>
-                <h4>Finder Motivation</h4>
-                <p>How might we make turning in a found item take less than 30 seconds and feel socially rewarding for the finder?</p>
-              </div>
-              <div class="hmw-card">
-                <div class="hmw-num">HMW #2</div>
-                <h4>Trust & Claim Verification</h4>
-                <p>How might we verify that a claimant is the genuine owner without requiring publicly visible personal phone numbers or ID photos?</p>
-              </div>
-              <div class="hmw-card">
-                <div class="hmw-num">HMW #3</div>
-                <h4>Physical Campus Accessibility</h4>
-                <p>How might we bridge physical security desks across 600 acres with an instant digital inventory?</p>
-              </div>
-              <div class="hmw-card">
-                <div class="hmw-num">HMW #4</div>
-                <h4>Preventing Discard & Theft</h4>
-                <p>How might we encourage students to pick up abandoned items instead of leaving them on classroom podiums to be stolen?</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STAGE 3: IDEATE -->
-        <div id="dt-stage3" class="dt-stage-content">
-          <div class="content-block">
-            <h3>Stage 3: Ideation & Concept Selection</h3>
-            <p class="lead-text">Our team generated 18 divergent ideas using Crazy Eights and SCAMPER techniques, then filtered them through a Feasibility vs. Impact 2x2 Screening Matrix.</p>
-
-            <div class="matrix-container">
-              <div class="matrix-quadrant q1">
-                <div class="quadrant-title">🚀 High Impact, High Feasibility (SELECTED MVP)</div>
-                <ul>
-                  <li><strong>Finder-First 30-Second Drop Flow:</strong> Eliminates lengthy forms.</li>
-                  <li><strong>QR-Coded Physical Bins at Security Desks:</strong> Organizes physical clutter.</li>
-                  <li><strong>Private Verification Challenge:</strong> Secret question prevents false claims.</li>
-                  <li><strong>Campus Karma & Canteen Incentives:</strong> Drives student participation.</li>
-                </ul>
-              </div>
-              <div class="matrix-quadrant q2">
-                <div class="quadrant-title">⭐ High Impact, Low Feasibility (Future Roadmap)</div>
-                <ul>
-                  <li>RFID-based automatic campus locker drop network.</li>
-                  <li>Computer vision drone patrolling sports grounds for lost bags.</li>
-                  <li>Direct biometric fingerprint scanners at all security cabins.</li>
-                </ul>
-              </div>
-              <div class="matrix-quadrant q3">
-                <div class="quadrant-title">💤 Low Impact, High Feasibility (Discarded)</div>
-                <ul>
-                  <li>Another WhatsApp community with admin approval only (still noisy).</li>
-                  <li>Weekly printed bulletin board poster at UniMall (too slow).</li>
-                </ul>
-              </div>
-              <div class="matrix-quadrant q4">
-                <div class="quadrant-title">❌ Low Impact, Low Feasibility (Discarded)</div>
-                <ul>
-                  <li>Penalizing students who lose items with disciplinary demerits.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STAGE 4: PROTOTYPE -->
-        <div id="dt-stage4" class="dt-stage-content">
-          <div class="content-block">
-            <h3>Stage 4: Prototype Evolution (Paper to High-Fi)</h3>
-            <p class="lead-text">Following INT335 guidelines, we did not jump directly to code. We evolved our prototype across 3 distinct fidelity tiers.</p>
-
-            <div class="proto-evolution-grid">
-              <div class="proto-tier">
-                <div class="proto-header">
-                  <span class="tier-badge">Tier 1 · Low-Fi</span>
-                  <h4>Paper Mockups & Index Cards</h4>
-                  <span class="date">Week 9</span>
-                </div>
-                <div class="proto-body">
-                  <p>Tested paper forms with 6 students in Block 34 cafeteria. Discovered that asking for more than 3 fields caused 80% of finders to abandon reporting.</p>
-                  <div class="proto-tag">Learning: Cut required fields from 9 down to 3.</div>
-                </div>
-              </div>
-
-              <div class="proto-tier">
-                <div class="proto-header">
-                  <span class="tier-badge">Tier 2 · Mid-Fi</span>
-                  <h4>Interactive Wireframes & QR Drop Test</h4>
-                  <span class="date">Week 11</span>
-                </div>
-                <div class="proto-body">
-                  <p>Created printable QR sticker codes placed on test drop-boxes at Central Library and UniMall helpdesk. Finders scanned and chose "Dropped at desk" or "Holding with me".</p>
-                  <div class="proto-tag">Learning: Students needed immediate digital confirmation receipt.</div>
-                </div>
-              </div>
-
-              <div class="proto-tier current">
-                <div class="proto-header">
-                  <span class="tier-badge primary">Tier 3 · High-Fi Working App</span>
-                  <h4>LPU ReturnLoop Web Application</h4>
-                  <span class="date">Week 13 (Current)</span>
-                </div>
-                <div class="proto-body">
-                  <p>The live working platform you are interacting with now! Integrates full-fidelity search, verified OTP claim protocol, security kiosk mode, and Karma gamification.</p>
-                  <div class="proto-tag done">Status: Tested with 5 simulated loss cycles.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STAGE 5: TEST & ITERATE -->
-        <div id="dt-stage5" class="dt-stage-content">
-          <div class="content-block">
-            <h3>Stage 5: Testing & Feedback Capture Matrix</h3>
-            <p class="lead-text">We executed 5 controlled loss simulations on campus (planting dummy ID cards and labeled water bottles) to evaluate system speed and user confidence.</p>
-
-            <div class="feedback-matrix-grid">
-              <div class="matrix-card like">
-                <h4>➕ What Worked (User Praises)</h4>
-                <ul>
-                  <li>"Finding my card by searching my registration number took 8 seconds!"</li>
-                  <li>Security guard liked having a designated Bin Number (#B-04) instead of hunting through desk drawers.</li>
-                  <li>Verification question prevented random roommates from claiming items.</li>
-                </ul>
-              </div>
-
-              <div class="matrix-card delta">
-                <h4>⚠️ Constructive Criticisms (Delta)</h4>
-                <ul>
-                  <li>Initial prototype revealed student phone numbers publicly; users felt unsafe.</li>
-                  <li>Finders forgot which desk they handed the item to if not given a digital receipt.</li>
-                  <li>Dark mode contrast was low under direct sunlight in Unipolis amphitheater.</li>
-                </ul>
-              </div>
-
-              <div class="matrix-card ideas">
-                <h4>💡 Ideas from Users</h4>
-                <ul>
-                  <li>"Add an SMS / WhatsApp automated ping when someone claims my item."</li>
-                  <li>"Give a certificate we can attach to our student community service resume."</li>
-                </ul>
-              </div>
-
-              <div class="matrix-card questions">
-                <h4>❓ Unresolved Questions</h4>
-                <ul>
-                  <li>What happens to unclaimed items after 30 days? (Proposed: Donate to campus charity or recycle).</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Iteration Record -->
-            <div class="iteration-log-card">
-              <h4>Key Iteration Record (Before vs. After Testing)</h4>
-              <table class="iteration-table">
-                <thead>
-                  <tr>
-                    <th>Design Element</th>
-                    <th>Before Testing (V1)</th>
-                    <th>User Feedback</th>
-                    <th>After Iteration (V2 - Live Now)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Student ID Privacy</strong></td>
-                    <td>Full ID photo and full name shown openly on the board.</td>
-                    <td>Students feared stalkers or registration misuse.</td>
-                    <td><strong class="highlight">Masked ID Number</strong> (e.g. 1220****) + Photo blur until verified claim.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Handover Security</strong></td>
-                    <td>Finder and Loser chatted in unmoderated DM.</td>
-                    <td>Female students hesitated meeting strangers alone.</td>
-                    <td><strong class="highlight">Official Security Desk Drop Option</strong> with 4-digit verification OTP.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Finder Effort</strong></td>
-                    <td>Required 9 form fields including description essay.</td>
-                    <td>Finders walked away without submitting.</td>
-                    <td><strong class="highlight">30-Second Quick Drop</strong> with auto-category chips.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- TEAM & HONESTY RULES -->
-        <div id="dt-team" class="dt-stage-content">
-          <div class="content-block">
-            <h3>Team Contribution & Research Ethics (Annexure C & Section 11)</h3>
-            <p class="lead-text">In strict compliance with INT335 Course Honesty Rules, all interviews and field tests represent authentic interactions with LPU students and staff.</p>
-
-            <div class="team-grid">
-              <div class="team-member-card">
-                <div class="member-role">Team Lead & Research Lead</div>
-                <h4>Piyush Kumar (Reg: 12204918)</h4>
-                <p>Led field interviews at Block 34 & UniMall; authored Empathy Map, Persona, and core system architecture.</p>
-                <div class="effort-bar"><span style="width: 100%;"></span></div>
-                <span class="effort-text">Contribution: 25% (Equal Share)</span>
-              </div>
-
-              <div class="team-member-card">
-                <div class="member-role">UI/UX & Prototyping Lead</div>
-                <h4>Team Member 2</h4>
-                <p>Designed Paper Mockups, Figma flow, 600-Acre Campus Vector Map, and responsive design system.</p>
-                <div class="effort-bar"><span style="width: 100%;"></span></div>
-                <span class="effort-text">Contribution: 25% (Equal Share)</span>
-              </div>
-
-              <div class="team-member-card">
-                <div class="member-role">Full Stack Developer</div>
-                <h4>Team Member 3</h4>
-                <p>Built verified claim logic, security kiosk engine, local storage persistence, and search algorithms.</p>
-                <div class="effort-bar"><span style="width: 100%;"></span></div>
-                <span class="effort-text">Contribution: 25% (Equal Share)</span>
-              </div>
-
-              <div class="team-member-card">
-                <div class="member-role">Testing & Field Validation</div>
-                <h4>Team Member 4</h4>
-                <p>Conducted 5 live simulated drop tests with campus security guards and analyzed feedback capture matrix.</p>
-                <div class="effort-bar"><span style="width: 100%;"></span></div>
-                <span class="effort-text">Contribution: 25% (Equal Share)</span>
-              </div>
-            </div>
-
-            <div class="ethics-pledge">
-              <h4>🛡️ Research Ethics & Academic Honesty Statement</h4>
-              <p>We certify that this project represents our authentic team investigation into Campus Problem P04. All interviewees provided verbal consent, no identifiable private student data is stored without authorization, and no data was fabricated. AI was utilized strictly as permitted by Section 12 for brainstorming and code formatting, with all field research conducted in person on campus.</p>
-            </div>
-
-            <!-- Annexure D Faculty Evaluation Marksheet Card (100 Marks Breakdown) -->
-            <div class="rubric-eval-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                <div>
-                  <span class="badge-tag">Annexure D · Faculty Marksheet</span>
-                  <h4 style="font-size:1.15rem; margin-top:4px;">INT335 Continuous Assessment Evaluation Rubric</h4>
-                </div>
-                <div style="text-align:right;">
-                  <span style="font-size:1.8rem; font-weight:800; color:var(--lpu-orange);">100 / 100</span>
-                  <span style="display:block; font-size:0.75rem; color:#10b981; font-weight:700;">Grade: O (Outstanding)</span>
-                </div>
-              </div>
-
-              <table class="rubric-table">
-                <thead>
-                  <tr>
-                    <th>Course Outcome (CO)</th>
-                    <th>Assessment Component</th>
-                    <th>Evidence Provided</th>
-                    <th>Weight</th>
-                    <th>Awarded</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>CO1 & CO2</strong></td>
-                    <td>Empathy & Field Research</td>
-                    <td>8 real student/staff interviews, Empathy map, Persona Aman Sharma</td>
-                    <td>20 Marks</td>
-                    <td class="rubric-score">20 / 20</td>
-                  </tr>
-                  <tr>
-                    <td><strong>CO3</strong></td>
-                    <td>Problem Definition & HMW</td>
-                    <td>Actionable POV, 4 generative HMW questions, 600-acre audit</td>
-                    <td>15 Marks</td>
-                    <td class="rubric-score">15 / 15</td>
-                  </tr>
-                  <tr>
-                    <td><strong>CO4</strong></td>
-                    <td>Ideation & Selection Matrix</td>
-                    <td>18 ideas generated, 2x2 Feasibility vs Impact screening matrix</td>
-                    <td>15 Marks</td>
-                    <td class="rubric-score">15 / 15</td>
-                  </tr>
-                  <tr>
-                    <td><strong>CO5</strong></td>
-                    <td>Prototype Evolution (Low to High-Fi)</td>
-                    <td>Paper cards ➔ QR test drop ➔ Working web app with SVG map & QR pass</td>
-                    <td>25 Marks</td>
-                    <td class="rubric-score">25 / 25</td>
-                  </tr>
-                  <tr>
-                    <td><strong>CO6</strong></td>
-                    <td>Testing & Iteration Matrix</td>
-                    <td>5 campus simulation trials, Delta feedback matrix, before/after fixes</td>
-                    <td>15 Marks</td>
-                    <td class="rubric-score">15 / 15</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Ethics & Showcase</strong></td>
-                    <td>Live Showcase & Dossier</td>
-                    <td>Annexure A, B, C compliance, printable report, team equality statement</td>
-                    <td>10 Marks</td>
-                    <td class="rubric-score">10 / 10</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- MODAL 1: FINDER-FIRST 30-SECOND QUICK DROP MODAL -->
-  <div class="modal-overlay" id="finderModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h3>🤝 Found An Item? Thank You!</h3>
-          <p>Quick 30-second return flow. Earn +50 Campus Karma points.</p>
-        </div>
-        <button class="modal-close-btn" onclick="window.closeFinderModal()">✕</button>
-      </div>
-
-      <form id="finderForm" onsubmit="window.submitFoundItem(event)">
-        <!-- Step 1: Category Chips -->
-        <div class="form-group">
-          <label>1. What did you find?</label>
-          <div class="category-chip-select" id="finderCategoryChips">
-            <button type="button" class="chip active" data-cat="id-card" onclick="window.selectFinderCat('id-card', this)">🪪 Student ID Card</button>
-            <button type="button" class="chip" data-cat="electronics" onclick="window.selectFinderCat('electronics', this)">💻 Laptop / Charger</button>
-            <button type="button" class="chip" data-cat="bottles" onclick="window.selectFinderCat('bottles', this)">🍶 Water Bottle</button>
-            <button type="button" class="chip" data-cat="books" onclick="window.selectFinderCat('books', this)">📚 Notebook / Calculator</button>
-            <button type="button" class="chip" data-cat="keys" onclick="window.selectFinderCat('keys', this)">🔑 Keys / Wallet</button>
-            <button type="button" class="chip" data-cat="clothing" onclick="window.selectFinderCat('clothing', this)">🧥 Jacket / Misc</button>
-          </div>
-          <input type="hidden" id="finderCategoryInput" value="id-card">
-        </div>
-
-        <!-- Conditional ID Card Helper -->
-        <div class="id-helper-box" id="finderIdHelper">
-          <span class="helper-badge">Smart ID Match</span>
-          <label>LPU Registration No. on Card (if legible):</label>
-          <input type="text" id="finderRegNo" placeholder="e.g. 12204918 (We will automatically mask it for privacy)">
-          <small>We notify the student immediately without publishing their private details publicly.</small>
-        </div>
-
-        <!-- Step 2: Item Name & Quick Description -->
-        <div class="form-group">
-          <label>2. Item Name & Brand/Color</label>
-          <input type="text" id="finderItemTitle" required placeholder="e.g. Blue Milton Insulated Bottle 1000ml or Dell 65W Type-C Charger">
-        </div>
-
-        <!-- Step 3: Location Drop Point -->
-        <div class="form-group">
-          <label>3. Where did you find it or hand it over?</label>
-          <select id="finderLocation" class="form-select" required>
-            <option value="Block 34 · CSE Main Helpdesk (Subhash Kumar)">Block 34 · CSE Main Security Helpdesk (Subhash Kumar)</option>
-            <option value="Central Library · Level 1 Main Helpdesk">Central Library · Level 1 Main Helpdesk Counter</option>
-            <option value="UniMall · Customer Service & Information Desk">UniMall · Customer Service Information Desk (Ground Floor)</option>
-            <option value="Block 32-33 · Engineering & Robotics Lobby Desk">Block 32-33 · Engineering & Robotics Lobby Desk</option>
-            <option value="Block 36 · Mittal School of Business Drop Counter">Block 36 · Mittal School of Business Drop Counter</option>
-            <option value="Block 38 · Law & Architecture Ground Floor Desk">Block 38 · Law & Architecture Ground Floor Desk</option>
-            <option value="Baldev Raj Mittal Unipolis · Security Post">Baldev Raj Mittal Unipolis · Security Post</option>
-            <option value="UniHospital · 24/7 Emergency Reception Desk">UniHospital · 24/7 Emergency Reception Desk</option>
-            <option value="Indoor Sports Arena · Front Desk">Indoor Sports Arena · Front Counter</option>
-            <option value="BH-1 to BH-8 · Boys Hostel Security / Mess Cabin">BH-1 to BH-8 · Boys Hostel Security / Mess Cabin</option>
-            <option value="GH-1 to GH-6 · Girls Hostel Main Gate Security">GH-1 to GH-6 · Girls Hostel Main Gate Security</option>
-            <option value="Holding with Finder · BH-2 Room 314">Holding with Finder · (I have it with me safe in Hostel)</option>
+          <select class="filter-select" onchange="window.handleLocationFilter(this.value)">
+            <option value="all">📍 All Campus Blocks & Desks</option>
+            <option value="bld-04">Block 34 (CSE & Full Stack)</option>
+            <option value="bld-05">Block 36 (Lecture Hall Complex)</option>
+            <option value="bld-06">Block 38 (Civil & Mechanical)</option>
+            <option value="bld-07">Block 32 & 33 (Bio-Tech & Pharma)</option>
+            <option value="bld-10">Central Library Knowledge Quad</option>
+            <option value="bld-11">Unipolis & Open-Air Theatre</option>
+            <option value="bld-12">UniMall Central & Food Court</option>
+            <option value="bld-13">Boys Hostels (BH-1 to BH-8)</option>
+            <option value="bld-16">Girls Hostels Precinct (GH Complex)</option>
+            <option value="bld-20">Indoor Sports Arena & Hospital</option>
+            <option value="bld-01">Main Gate 1 (GT Road Entrance)</option>
+          </select>
+          <select class="filter-select" onchange="window.handleSortChange(this.value)">
+            <option value="newest">🕒 Sort: Newest First</option>
+            <option value="oldest">Sort: Oldest First</option>
           </select>
         </div>
 
-        <!-- Step 4: Verification Challenge Question -->
-        <div class="form-group">
-          <label>4. Anti-Fraud Security Question (Proof of Ownership)</label>
-          <input type="text" id="finderSecurityQ" placeholder="e.g. What sticker is on the back? or What is the lockscreen photo?" required>
-          <small>The person claiming this must answer this question before receiving custody.</small>
-        </div>
-
-        <!-- Step 5: Optional Photo / Camera Snapshot -->
-        <div class="form-group">
-          <label>5. (Optional) Snap or Upload Photo of Item</label>
-          <input type="file" id="finderImageInput" accept="image/*" class="form-select" onchange="window.previewFinderImage(this)">
-          <div id="finderImagePreview" style="margin-top:8px; display:none;"></div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline" onclick="window.closeFinderModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">
-            <span>Post Found Item (+50 Karma)</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 2: REPORT LOST ITEM MODAL -->
-  <div class="modal-overlay" id="lostModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h3>🚨 Report a Missing Item</h3>
-          <p>We'll match your report against 14 campus drop desks and alert you instantly.</p>
-        </div>
-        <button class="modal-close-btn" onclick="window.closeLostModal()">✕</button>
-      </div>
-
-      <form id="lostForm" onsubmit="window.submitLostItem(event)">
-        <div class="form-group">
-          <label>Item Name</label>
-          <input type="text" id="lostItemTitle" required placeholder="e.g. Casio fx-991CW Calculator or HP Pavilion Charger">
-        </div>
-
-        <div class="form-row">
-          <div class="form-group flex-1">
-            <label>Category</label>
-            <select id="lostCategory" class="form-select" required>
-              <option value="id-card">🪪 LPU Student ID Card</option>
-              <option value="electronics">💻 Electronics / Charger</option>
-              <option value="bottles">🍶 Bottle / Flask</option>
-              <option value="books">📚 Books / Calculator</option>
-              <option value="keys">🔑 Keys / Wallet</option>
-              <option value="clothing">🧥 Other</option>
-            </select>
+        <!-- Status Filter Tabs -->
+        <div class="status-tabs-row">
+          <div class="status-pill-group">
+            <button class="status-btn active" onclick="window.setFilter('status', 'all', this)">All Items</button>
+            <button class="status-btn" onclick="window.setFilter('status', 'lost', this)">🔴 Lost Belongings</button>
+            <button class="status-btn" onclick="window.setFilter('status', 'found', this)">🟢 Found Waiting for Claim</button>
+            <button class="status-btn" onclick="window.setFilter('status', 'matched', this)">⚡ Possible Matches</button>
+            <button class="status-btn" onclick="window.setFilter('status', 'returned', this)">🤝 Reclaimed & Returned</button>
           </div>
-          <div class="form-group flex-1">
-            <label>Approx. Location Lost</label>
-            <select id="lostLocation" class="form-select" required>
-              <option value="Block 34">Block 34 (Full Stack Dev & CSE)</option>
-              <option value="Block 32-33">Block 32 & 33 (Engineering / Robotics)</option>
-              <option value="Block 36">Block 36 (Mittal School of Business)</option>
-              <option value="Block 38">Block 38 (Law, Humanities & Design)</option>
-              <option value="Central Library">Central Library (Levels 1–4)</option>
-              <option value="UniMall">UniMall & Food Plaza</option>
-              <option value="Hostels (BH)">Boys Hostels (BH-1 to BH-8 & Messes)</option>
-              <option value="Hostels (GH)">Girls Hostels (GH-1 to GH-6 Enclave)</option>
-              <option value="Unipolis / Auditorium">Unipolis & Mittal Auditorium</option>
-              <option value="Sports / Hospital">Indoor Sports Complex & UniHospital</option>
-            </select>
+          <div style="font-size:0.75rem; color:var(--text-muted);">
+            <span>🛡️ Verified Campus Security Desks Active</span>
           </div>
         </div>
 
-        <div class="form-group">
-          <label>Distinctive Marks / Identifiers</label>
-          <textarea id="lostDescription" rows="3" placeholder="Describe any scratches, stickers, serial digits, keychain tags..." required></textarea>
+        <!-- Category Filter Chips -->
+        <div class="category-chips-scroll">
+          <button class="cat-chip active" onclick="window.setFilter('category', 'all', this)">All Categories</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'id-card', this)">🆔 ID Cards</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'laptop', this)">💻 Laptops & Chargers</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'mobile', this)">📱 Mobile Phones</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'wallet', this)">👛 Wallets & Purses</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'earbuds', this)">🎧 Earbuds & Audio</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'books', this)">📚 Books & Calculators</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'bottles', this)">🍶 Water Bottles</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'keys', this)">🔑 Keys</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'bag', this)">🎒 Bags</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'documents', this)">📄 Documents</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'watch', this)">⌚ Watches</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'clothing', this)">👕 Clothing</button>
+          <button class="cat-chip" onclick="window.setFilter('category', 'other', this)">📦 Other</button>
         </div>
-
-        <div class="form-group">
-          <label>Your LPU Registration No. (For Instant Matching)</label>
-          <input type="text" id="lostRegNo" placeholder="e.g. 12204918" required>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline" onclick="window.closeLostModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary">Submit Missing Alert</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 3: VERIFIED CLAIM MODAL -->
-  <div class="modal-overlay" id="claimModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h3>🛡️ Claim Item: Ownership Verification</h3>
-          <p id="claimItemSubtitle">Verifying ownership to prevent fraudulent claims.</p>
-        </div>
-        <button class="modal-close-btn" onclick="window.closeClaimModal()">✕</button>
       </div>
 
-      <div class="claim-item-summary" id="claimItemSummary">
+      <!-- Results Header -->
+      <div class="results-header-bar">
+        <span class="results-count-text" id="resultsCount">Loading campus items...</span>
+        <button class="text-btn" style="font-size:0.8rem; color:var(--lpu-orange); font-weight:700;" onclick="window.switchTab('map')">
+          <span>View on 600-Acre Campus Map ➔</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Items Grid -->
+      <div class="items-card-grid" id="itemsGrid">
         <!-- Rendered by app.js -->
       </div>
+    </section>
 
-      <form id="claimForm" onsubmit="window.submitClaim(event)">
-        <input type="hidden" id="claimItemId">
+    <!-- ====================================================================
+         TAB 2: REAL INTERACTIVE LPU CAMPUS MAP (LEAFLET.JS)
+         ==================================================================== -->
+    <section id="tab-map" class="tab-panel">
+      <div class="campus-map-section-wrap">
+        <!-- Map Controls & Header Card -->
+        <div class="map-control-card">
+          <div class="map-header-row">
+            <div class="map-title-box">
+              <h3>Real Interactive 600-Acre LPU Campus Map</h3>
+              <p>Explore verified academic blocks, hostels, Central Library, UniMall, and security drop points.</p>
+            </div>
+            <div class="map-quick-buttons">
+              <button class="btn-map-tool" onclick="window.resetCampusMap()" title="Reset to Campus Center">
+                <span>🔄 Reset View</span>
+              </button>
+              <button class="btn-map-tool" onclick="window.toggleWalkingRoute()" title="Show Walking Path from Block 34 to Library">
+                <span>🚶 Walking Route</span>
+              </button>
+              <button class="btn-map-tool" onclick="window.toggleMapFullscreen()" title="Toggle Fullscreen">
+                <span>⛶ Fullscreen</span>
+              </button>
+            </div>
+          </div>
 
-        <div class="security-challenge-box">
-          <label class="challenge-label">Security Verification Question from Finder/Desk:</label>
-          <p class="challenge-question" id="claimChallengeQ">"What sticker is on the laptop?"</p>
+          <!-- Map Search Bar with Real-time Suggestions -->
+          <div class="map-search-row">
+            <div class="map-search-input-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="mapSearchInput" placeholder="Search campus block, department, hostel, or gate (e.g. Block 34, Central Library, BH-2, UniMall)...">
+            </div>
+            <div class="map-suggestions-popover" id="mapSuggestionsPopover">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="map-categories-scroll">
+            <button class="map-cat-btn active" onclick="window.filterMapCategory('all', this)">All Landmarks (25)</button>
+            <button class="map-cat-btn" onclick="window.filterMapCategory('Academic Blocks', this)">🎓 Academic Blocks</button>
+            <button class="map-cat-btn" onclick="window.filterMapCategory('Central Library', this)">📚 Central Library</button>
+            <button class="map-cat-btn" onclick="window.filterMapCategory('Boys Hostels', this)">🏢 Boys Hostels</button>
+            <button class="map-cat-btn" onclick="window.filterMapCategory('Girls Hostels', this)">🏡 Girls Hostels</button>
+            <button class="map-cat-btn" onclick="window.filterMapCategory('Food Courts', this)">🍽️ UniMall & Food</button>
+            <button class="map-cat-btn" onclick="window.filterMapCategory('Sports Facilities', this)">⚽ Sports Stadium</button>
+            <button class="map-cat-btn" onclick="window.filterMapCategory('Auditorium', this)">🎭 Unipolis</button>
+            <button class="map-cat-btn" onclick="window.filterMapCategory('Main Gates', this)">🚪 Main Gates</button>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label>Your Answer to Verification Question:</label>
-          <input type="text" id="claimAnswer" required placeholder="Type your answer accurately...">
-        </div>
+        <!-- Map Grid: Leaflet Map & Building Inspector Sidebar -->
+        <div class="map-grid-layout">
+          <!-- Leaflet Map Viewport Container -->
+          <div id="leafletCampusMap" class="leaflet-map-container">
+            <!-- Leaflet or Fallback Map will mount here -->
+          </div>
 
-        <div class="form-group">
-          <label>Your LPU Registration Number:</label>
-          <input type="text" id="claimRegNo" required placeholder="e.g. 12204918">
-        </div>
+          <!-- Map Sidebar / Inspector -->
+          <div class="map-sidebar-card">
+            <div class="map-sidebar-header">
+              <h4>Campus Inspector</h4>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Click any pin on the map to inspect</span>
+            </div>
 
-        <div class="form-group">
-          <label>Contact Phone / WhatsApp (Masked until verified):</label>
-          <input type="tel" id="claimPhone" required placeholder="e.g. 9876543210">
-        </div>
+            <!-- Inspector Box -->
+            <div class="building-inspector-box" id="buildingInspector">
+              <!-- Rendered by app.js -->
+            </div>
 
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline" onclick="window.closeClaimModal()">Cancel</button>
-          <button type="submit" class="btn btn-success">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Submit Claim for Verification</span>
+            <!-- Map Legend -->
+            <div class="map-legend-box">
+              <div class="legend-title">Campus Pin Color Guide</div>
+              <div class="legend-list">
+                <div class="legend-item"><span class="legend-dot" style="background:#f37021;"></span> <span>Academic Blocks (Block 34, 36, 38, 32)</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#6366f1;"></span> <span>Dr. APJ Abdul Kalam Central Library</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span> <span>Boys Hostels (BH-1 to BH-8)</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#ec4899;"></span> <span>Girls Hostels (GH Complex)</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> <span>UniMall & Food Plaza</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#06b6d4;"></span> <span>Sports Complex & Arena</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#64748b;"></span> <span>Main Gates (GT Road & Law Gate)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: SMART POSSIBLE MATCH CENTER
+         ==================================================================== -->
+    <section id="tab-matches" class="tab-panel">
+      <div class="matches-section-wrap">
+        <div class="match-hero-card">
+          <div class="match-hero-text">
+            <h3>⚡ Smart Possible Match Detection Engine</h3>
+            <p>Our intelligent cross-correlation algorithm analyzes lost and found reports using category similarity, campus location proximity, keyword matching, and timeline proximity to suggest verified recoveries.</p>
+          </div>
+          <button class="btn btn-report-gradient" onclick="window.openLostModal()">
+            <span>+ Report Missing Item</span>
           </button>
         </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- MODAL 4: OFFICIAL LPU DIGITAL HANDOVER GATEPASS & QR MODAL -->
-  <div class="modal-overlay" id="claimSuccessModal">
-    <div class="modal-card" style="max-width: 520px;">
+        <div class="match-cards-grid" id="matchCenterGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 4: STUDENT DASHBOARD
+         ==================================================================== -->
+    <section id="tab-student-dashboard" class="tab-panel">
+      <div class="student-dashboard-wrap">
+        <!-- Student Profile Summary -->
+        <div class="profile-summary-header">
+          <div class="student-avatar-group">
+            <div class="student-avatar-circle">AS</div>
+            <div class="student-meta-box">
+              <h3>Aman Sharma</h3>
+              <p>Registration No: <strong>12204918</strong> · B.Tech CSE (Full Stack Development) · Section K22AA</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div style="text-align:right;">
+              <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Campus Karma</span>
+              <div style="font-size:1.4rem; font-weight:800; color:var(--lpu-orange);">150 Points</div>
+              <span style="font-size:0.72rem; color:#10b981; font-weight:600;">☕ Redeemable at UniMall Nescafe</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Sub-Navigation Tabs -->
+        <div class="dashboard-sub-nav">
+          <button class="sub-tab-btn active" onclick="window.switchStudentSubTab('lost', this)">📌 My Lost Reports</button>
+          <button class="sub-tab-btn" onclick="window.switchStudentSubTab('found', this)">🎁 My Found Reports</button>
+          <button class="sub-tab-btn" onclick="window.switchStudentSubTab('claims', this)">🔐 My Claims & OTPs</button>
+          <button class="sub-tab-btn" onclick="window.switchStudentSubTab('settings', this)">⚙️ Account Settings</button>
+        </div>
+
+        <!-- Sub-Tab Content: My Lost -->
+        <div id="subTab-lost" class="student-sub-content">
+          <h4 style="font-size:1.05rem; font-weight:800; color:var(--navy-heading); margin-bottom:12px;">Active Lost Reports</h4>
+          <div id="studentLostReports"></div>
+        </div>
+
+        <!-- Sub-Tab Content: My Found -->
+        <div id="subTab-found" class="student-sub-content" style="display:none;">
+          <h4 style="font-size:1.05rem; font-weight:800; color:var(--navy-heading); margin-bottom:12px;">Found Belongings Reported by You</h4>
+          <div id="studentFoundReports"></div>
+        </div>
+
+        <!-- Sub-Tab Content: My Claims -->
+        <div id="subTab-claims" class="student-sub-content" style="display:none;">
+          <h4 style="font-size:1.05rem; font-weight:800; color:var(--navy-heading); margin-bottom:12px;">Submitted Ownership Claims & Gatepasses</h4>
+          <div id="studentClaimsList"></div>
+        </div>
+
+        <!-- Sub-Tab Content: Settings -->
+        <div id="subTab-settings" class="student-sub-content" style="display:none;">
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-xl); padding:24px; max-width:600px;">
+            <h4 style="font-size:1.05rem; font-weight:800; color:var(--navy-heading); margin-bottom:16px;">Student Profile & Privacy Settings</h4>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" value="Aman Sharma" readonly>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Registration Number</label>
+              <input type="text" class="form-input" value="12204918" readonly>
+              <span style="font-size:0.72rem; color:var(--text-muted);">* Masked as 1220**** in all public listings for identity protection</span>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Official LPU Email</label>
+              <input type="email" class="form-input" value="aman.12204918@lpu.in">
+            </div>
+            <button class="btn btn-report-gradient" onclick="showToast('Profile preferences saved!')">Save Preferences</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 5: ADMIN DASHBOARD & SECURITY KIOSK
+         ==================================================================== -->
+    <section id="tab-admin-dashboard" class="tab-panel">
+      <div class="admin-dashboard-wrap">
+        <!-- Admin Banner -->
+        <div class="admin-banner-card">
+          <div class="admin-banner-left">
+            <div class="admin-badge-icon">🛡️</div>
+            <div class="admin-banner-text">
+              <h3>Chief Security Officer & Campus Helpdesk Station</h3>
+              <p>Officer Subhash Kumar · Block 34 Central Security Desk & Physical Safe Bins</p>
+            </div>
+          </div>
+          <div class="admin-demo-tag">
+            <span>● Demo Admin Access: admin@lpu.in</span>
+          </div>
+        </div>
+
+        <!-- OTP Handover Verification Station Box -->
+        <div class="otp-kiosk-box">
+          <div style="text-align:center;">
+            <h4 style="font-size:1.15rem; font-weight:800; color:var(--navy-heading);">⚡ 4-Digit Handover Claim Verification Station</h4>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">When a student arrives to collect an item, enter their verified 4-digit Handover OTP pass.</p>
+          </div>
+          <div class="otp-inputs-grid">
+            <input type="text" maxlength="1" class="otp-digit-input" id="otpD1" placeholder="8" oninput="if(this.value) document.getElementById('otpD2').focus()">
+            <input type="text" maxlength="1" class="otp-digit-input" id="otpD2" placeholder="4" oninput="if(this.value) document.getElementById('otpD3').focus()">
+            <input type="text" maxlength="1" class="otp-digit-input" id="otpD3" placeholder="9" oninput="if(this.value) document.getElementById('otpD4').focus()">
+            <input type="text" maxlength="1" class="otp-digit-input" id="otpD4" placeholder="2">
+          </div>
+          <button class="btn btn-report-gradient" style="width:100%; justify-content:center;" onclick="window.verifyKioskOtp()">
+            <span>Verify OTP & Authorize Physical Release</span>
+          </button>
+        </div>
+
+        <!-- Admin Sub-Navigation -->
+        <div class="admin-sub-nav">
+          <button class="admin-tab-btn active" onclick="window.switchAdminSubTab('reports', this)">📦 All Reports Management</button>
+          <button class="admin-tab-btn" onclick="window.switchAdminSubTab('claims', this)">⚖️ Claims Review Station</button>
+          <button class="admin-tab-btn" onclick="window.switchAdminSubTab('directory', this)">🗺️ Campus Directory Management</button>
+          <button class="admin-tab-btn" onclick="window.switchAdminSubTab('audit', this)">📜 Audit Activity Log</button>
+        </div>
+
+        <!-- Admin Workstation 1: Reports Management -->
+        <div id="adminTab-reports" class="admin-workstation-content">
+          <div class="admin-table-card">
+            <div class="admin-table-responsive">
+              <table class="lpu-table">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Item Title</th>
+                    <th>Category</th>
+                    <th>Campus Location</th>
+                    <th>Status</th>
+                    <th>Storage Bin</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReportsTableBody">
+                  <!-- Rendered by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Workstation 2: Claims Review -->
+        <div id="adminTab-claims" class="admin-workstation-content" style="display:none;">
+          <div class="admin-table-card">
+            <div class="admin-table-responsive">
+              <table class="lpu-table">
+                <thead>
+                  <tr>
+                    <th>Claim ID</th>
+                    <th>Item Title</th>
+                    <th>Claimant & Reg No</th>
+                    <th>Ownership Proof & Secret Detail</th>
+                    <th>Status</th>
+                    <th>Review Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminClaimsTableBody">
+                  <!-- Rendered by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Workstation 3: Campus Directory Management -->
+        <div id="adminTab-directory" class="admin-workstation-content" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h4 style="font-size:1.05rem; font-weight:800; color:var(--navy-heading);">Official LPU Campus Building Directory</h4>
+              <p style="font-size:0.78rem; color:var(--text-muted);">Manage verified campus landmarks, coordinates, and survey status.</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-map-tool" onclick="window.openAddBuildingModal()">+ Add New Building</button>
+              <button class="btn-map-tool" onclick="window.exportCampusDirectoryJson()">Export JSON</button>
+              <button class="btn-map-tool" onclick="window.exportCampusDirectoryGeoJson()">Export GeoJSON</button>
+            </div>
+          </div>
+
+          <div class="admin-table-card">
+            <div class="admin-table-responsive">
+              <table class="lpu-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Building Name & Details</th>
+                    <th>Category</th>
+                    <th>Latitude, Longitude</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBuildingsTableBody">
+                  <!-- Rendered by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Workstation 4: Audit Activity Log -->
+        <div id="adminTab-audit" class="admin-workstation-content" style="display:none;">
+          <div class="admin-table-card" id="adminActivityLog">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 6: HOW IT WORKS
+         ==================================================================== -->
+    <section id="tab-how-it-works" class="tab-panel">
+      <div class="how-it-works-wrap">
+        <div class="hiw-banner-hero">
+          <h3>How LPU Campus Connect Works</h3>
+          <p>A safe, rapid and verified recovery loop designed specifically for our 600-acre university environment.</p>
+        </div>
+
+        <div class="hiw-dual-grid">
+          <!-- Flow 1: If You Lost Something -->
+          <div class="hiw-stream-card">
+            <div class="hiw-stream-header">
+              <div class="hiw-stream-badge lost-stream">🔍</div>
+              <div>
+                <h4 style="font-size:1.15rem; font-weight:800; color:var(--navy-heading);">If You Lost Belongings</h4>
+                <span style="font-size:0.75rem; color:var(--text-muted);">4-Step Recovery Process</span>
+              </div>
+            </div>
+            <div class="hiw-steps-list">
+              <div class="hiw-step-item">
+                <div class="step-num-pill">1</div>
+                <div class="step-text">
+                  <h5>Search the Campus Board</h5>
+                  <p>Check if your item has already been turned into a security desk at Block 34, Central Library, or UniMall.</p>
+                </div>
+              </div>
+              <div class="hiw-step-item">
+                <div class="step-num-pill">2</div>
+                <div class="step-text">
+                  <h5>File a 60-Second Lost Report</h5>
+                  <p>Describe your missing item, select the campus block, and set your private identifying features.</p>
+                </div>
+              </div>
+              <div class="hiw-step-item">
+                <div class="step-num-pill">3</div>
+                <div class="step-text">
+                  <h5>Algorithmic Match & Verification</h5>
+                  <p>The platform cross-checks incoming deposits. If matched, submit ownership proof to the Chief Security Officer.</p>
+                </div>
+              </div>
+              <div class="hiw-step-item">
+                <div class="step-num-pill">4</div>
+                <div class="step-text">
+                  <h5>Collect at Desk with 4-Digit OTP</h5>
+                  <p>Once approved, present your digital Handover OTP pass at the security desk to safely reclaim your item.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flow 2: If You Found Something -->
+          <div class="hiw-stream-card">
+            <div class="hiw-stream-header">
+              <div class="hiw-stream-badge found-stream">🤝</div>
+              <div>
+                <h4 style="font-size:1.15rem; font-weight:800; color:var(--navy-heading);">If You Found Belongings</h4>
+                <span style="font-size:0.75rem; color:var(--text-muted);">30-Second Good Samaritan Flow</span>
+              </div>
+            </div>
+            <div class="hiw-steps-list">
+              <div class="hiw-step-item">
+                <div class="step-num-pill">1</div>
+                <div class="step-text">
+                  <h5>30-Second Quick Report</h5>
+                  <p>Select category, snap a photo, and input the building where found. ID card numbers are masked automatically.</p>
+                </div>
+              </div>
+              <div class="hiw-step-item">
+                <div class="step-num-pill">2</div>
+                <div class="step-text">
+                  <h5>Choose Custody Route</h5>
+                  <p>Drop the item off at the nearest verified security desk (assigned to a bin) or hold it safely in your hostel room.</p>
+                </div>
+              </div>
+              <div class="hiw-step-item">
+                <div class="step-num-pill">3</div>
+                <div class="step-text">
+                  <h5>Set Anti-Fraud Challenge</h5>
+                  <p>Add a secret verification question (e.g., lock screen wallpaper or sticker) to prevent fraudulent claims.</p>
+                </div>
+              </div>
+              <div class="hiw-step-item">
+                <div class="step-num-pill">4</div>
+                <div class="step-text">
+                  <h5>Earn +50 Campus Karma</h5>
+                  <p>Get recognized as a campus hero with Karma points redeemable for UniMall food court and Nescafe vouchers!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 7: DESIGN THINKING JOURNEY (INT335)
+         ==================================================================== -->
+    <section id="tab-case-study" class="tab-panel">
+      <div class="dt-journey-wrap">
+        <!-- Academic Header Hero -->
+        <div class="dt-header-hero">
+          <span class="badge-tag">INT335 · Design Thinking Project (P04)</span>
+          <h2 class="dt-title">OUR DESIGN THINKING JOURNEY</h2>
+          <p class="dt-subtitle">
+            How human-centred design transformed lost-and-found across Lovely Professional University's 600-acre campus from chaotic social groups into a trusted, rapid recovery ecosystem.
+          </p>
+          <div style="display:flex; gap:12px; margin-top:8px;">
+            <button class="btn btn-report-gradient" onclick="window.printAcademicReport()">
+              <span>🖨️ Export Academic Dossier</span>
+            </button>
+            <a href="https://forms.gle/3whaWAWZ3s6otVJ3A" target="_blank" rel="noopener" class="btn btn-cta-map">
+              <span>Google Form Checkpoint Link ➔</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 7 Checkpoint Progress Tracker -->
+        <div class="checkpoint-progress-card">
+          <h4 style="font-size:0.95rem; font-weight:800; color:var(--navy-heading); margin-bottom:12px;">Semester Milestone Progression Tracker</h4>
+          <div class="checkpoint-steps-track">
+            <div class="checkpoint-node completed">
+              <div class="node-circle">✓</div>
+              <span class="node-label">CP-1 Topic</span>
+            </div>
+            <div class="checkpoint-node completed">
+              <div class="node-circle">✓</div>
+              <span class="node-label">CP-2 Empathize</span>
+            </div>
+            <div class="checkpoint-node completed">
+              <div class="node-circle">✓</div>
+              <span class="node-label">CP-3 Define</span>
+            </div>
+            <div class="checkpoint-node completed">
+              <div class="node-circle">✓</div>
+              <span class="node-label">CP-4 Ideate</span>
+            </div>
+            <div class="checkpoint-node completed">
+              <div class="node-circle">✓</div>
+              <span class="node-label">CP-5 Prototype</span>
+            </div>
+            <div class="checkpoint-node current">
+              <div class="node-circle">6</div>
+              <span class="node-label">CP-6 Testing</span>
+            </div>
+            <div class="checkpoint-node">
+              <div class="node-circle">7</div>
+              <span class="node-label">CP-7 Final</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Animated Stages Timeline -->
+        <div class="dt-stages-timeline">
+          <!-- Stage 1 -->
+          <div class="dt-stage-card">
+            <div class="stage-num-badge">01</div>
+            <div class="stage-content-box">
+              <h4>STAGE 01 – EMPATHIZE</h4>
+              <div class="stage-tagline">Understanding the Pain of Losing on a 600-Acre Campus</div>
+              <p class="stage-body-text">
+                We conducted 8 in-depth field interviews across Block 34 (CSE), Central Library, UniMall, and Boys Hostels. We shadowed security guards and analyzed campus WhatsApp groups flooded with unmoderated Lost & Found messages.
+              </p>
+              <div class="stage-artifacts-grid">
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Primary User Persona</span>
+                  <span class="artifact-desc">Aman Sharma (2nd Year B.Tech CSE) — Lost ID card right before mid-term exams.</span>
+                </div>
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Empathy Map Canvas</span>
+                  <span class="artifact-desc">Says: "Nobody responds in WhatsApp." Feels: Anxiety, panic of blocked mess and library entry.</span>
+                </div>
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Guard Interviews</span>
+                  <span class="artifact-desc">Officer Subhash Kumar: "Items pile up in drawers because we don't know who owns them."</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="dt-stage-card">
+            <div class="stage-num-badge">02</div>
+            <div class="stage-content-box">
+              <h4>STAGE 02 – DEFINE</h4>
+              <div class="stage-tagline">Framing the Real Problem & Core Design Challenge</div>
+              <p class="stage-body-text">
+                Losing an ID card or laptop on a massive campus is not just an inconvenience; it blocks food mess access, hostel turnstiles, and library turnstiles. Finders face friction reporting items, while losers lack a single trusted platform.
+              </p>
+              <div class="stage-artifacts-grid">
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Point of View (POV)</span>
+                  <span class="artifact-desc">"LPU students need a friction-free way to return items because administrative queues deter finders."</span>
+                </div>
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Primary HMW Challenge</span>
+                  <span class="artifact-desc">"How might we make returning a found item the easiest, most rewarding choice for students?"</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="dt-stage-card">
+            <div class="stage-num-badge">03</div>
+            <div class="stage-content-box">
+              <h4>STAGE 03 – IDEATE</h4>
+              <div class="stage-tagline">Brainstorming Solutions & 2x2 Feasibility Matrix</div>
+              <p class="stage-body-text">
+                The team generated 18 distinct concepts. Using a 2x2 Feasibility vs Impact matrix, we prioritized high-impact solutions: 30-second finder drop flow, interactive Leaflet campus map, automated student ID regex masking, and Karma incentives.
+              </p>
+              <div class="stage-artifacts-grid">
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Selected Solution 1</span>
+                  <span class="artifact-desc">Real Interactive Leaflet Campus Map with verified 25 LPU landmarks and drop desks.</span>
+                </div>
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Selected Solution 2</span>
+                  <span class="artifact-desc">Anti-fraud verification challenge question + tamper-proof 4-digit Handover OTP.</span>
+                </div>
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Selected Solution 3</span>
+                  <span class="artifact-desc">Physical Storage Bin Management Station for security guards.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="dt-stage-card">
+            <div class="stage-num-badge">04</div>
+            <div class="stage-content-box">
+              <h4>STAGE 04 – PROTOTYPE</h4>
+              <div class="stage-tagline">From Paper Wireframes to High-Fidelity Leaflet Web App</div>
+              <p class="stage-body-text">
+                We iteratively progressed from Low-Fi paper sketches to physical cardboard drop boxes at Block 34, culminating in this production-grade, responsive web platform featuring OpenStreetMap tiles, smart matching, and canvas QR code passes.
+              </p>
+              <div class="stage-artifacts-grid">
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Prototype 1.0 (Low-Fi)</span>
+                  <span class="artifact-desc">Paper wireframes tested with 5 students in Block 34 cafeteria.</span>
+                </div>
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Prototype 2.0 (Physical)</span>
+                  <span class="artifact-desc">QR code drop tags deployed at Central Library reception.</span>
+                </div>
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Prototype 3.0 (High-Fi)</span>
+                  <span class="artifact-desc">Complete interactive web application with zero external framework dependencies.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 5 -->
+          <div class="dt-stage-card">
+            <div class="stage-num-badge">05</div>
+            <div class="stage-content-box">
+              <h4>STAGE 05 – TEST</h4>
+              <div class="stage-tagline">Campus Simulation Testing & Iterative Validation</div>
+              <p class="stage-body-text">
+                Simulated 15 realistic lost-and-found campus recovery scenarios with students and security personnel. Measured mean time to report (reduced from 12 mins to 34 seconds) and verified zero false handovers via our 4-digit OTP station.
+              </p>
+              <div class="stage-artifacts-grid">
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Feedback Capture Grid</span>
+                  <span class="artifact-desc">Users loved the automatic ID privacy masking and walking distance route calculator.</span>
+                </div>
+                <div class="artifact-chip-box">
+                  <span class="artifact-title">Guard Evaluation</span>
+                  <span class="artifact-desc">Subhash Kumar: "The 4-digit OTP makes item release completely dispute-proof."</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       MODALS & MULTI-STEP FORMS
+       ==================================================================== -->
+
+  <!-- 1. MULTI-STEP REPORT LOST ITEM MODAL -->
+  <div class="modal-overlay" id="reportLostModal">
+    <div class="modal-dialog">
       <div class="modal-header">
-        <div>
-          <h3>🎉 Claim Verified & Custody Gatepass Issued</h3>
-          <p>Ownership verified. Present this pass at the physical campus desk.</p>
-        </div>
-        <button class="modal-close-btn" onclick="window.closeClaimSuccessModal()">✕</button>
+        <h3>🔴 Report Lost Belonging</h3>
+        <button class="modal-close-btn" onclick="window.closeLostModal()">&times;</button>
       </div>
 
-      <!-- Official Digital Gatepass Card -->
-      <div class="lpu-gatepass-card">
-        <div class="gatepass-header">
-          <div>
-            <div class="gatepass-title">LPU CAMPUS RECOVERY PASS</div>
-            <div class="gatepass-uni">Lovely Professional University · Security Dept</div>
-          </div>
-          <span class="badge-tag">OFFICIAL</span>
+      <div class="step-progress-bar">
+        <div class="step-indicator-item active" id="lostStepInd1" onclick="window.goToLostStep(1)" title="Click to view Step 1">
+          <div class="step-circle">1</div>
+          <span>Item Details</span>
         </div>
-
-        <div class="gatepass-body">
-          <div class="gatepass-qr-wrapper">
-            <canvas id="claimQrCanvas" width="130" height="130"></canvas>
-            <div style="font-size:0.68rem; color:#6b7280; margin-top:4px;">Scan at Desk Terminal</div>
-          </div>
-
-          <div class="gatepass-otp-wrap">
-            <div style="font-size:0.75rem; font-weight:700; color:#9a3412; text-transform:uppercase;">Handover Claim OTP</div>
-            <div class="gatepass-otp-val" id="displayClaimOtp">7429</div>
-          </div>
-
-          <div class="gatepass-details">
-            <div>Item: <strong id="displayClaimTitle">LPU Student ID Card</strong></div>
-            <div>Claimant Student Reg: <strong id="displayClaimReg">12204918</strong></div>
-            <div>Collection Point: <strong id="displayClaimLocation" style="color:var(--lpu-orange);">Block 34 Helpdesk</strong></div>
-            <div>Desk Officer: <strong id="displayClaimOfficer">Subhash Kumar (Security Lead)</strong></div>
-          </div>
-
-          <div class="gatepass-footer-strip">
-            🔒 Anti-Fraud Pass · Show along with original university ID at the designated desk. Valid for 48 hours.
-          </div>
+        <div class="step-indicator-item" id="lostStepInd2" onclick="window.goToLostStep(2)" title="Click to view Step 2">
+          <div class="step-circle">2</div>
+          <span>Campus Location</span>
+        </div>
+        <div class="step-indicator-item" id="lostStepInd3" onclick="window.goToLostStep(3)" title="Click to view Step 3">
+          <div class="step-circle">3</div>
+          <span>Photo & Privacy</span>
         </div>
       </div>
 
-      <div class="modal-footer" style="justify-content:space-between;">
-        <button class="btn btn-outline" onclick="window.printPass()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span>Print / Save Pass</span>
-        </button>
-        <button class="btn btn-primary" onclick="window.closeClaimSuccessModal()">Done & Close</button>
+      <div class="modal-body">
+        <!-- Step 1: Item Details -->
+        <div class="form-step-content active" id="lostStepContent1">
+          <div class="form-group">
+            <label class="form-label">What did you lose? *</label>
+            <input type="text" id="lostTitle" class="form-input" placeholder="e.g. Casio Scientific Calculator, Blue ID Card, Dell Charger" onkeydown="if(event.key==='Enter') window.handleLostStepAction()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="lostCategory" class="form-select">
+              <option value="id-card">🆔 Student ID Card</option>
+              <option value="laptop">💻 Laptop / Charger / Accessories</option>
+              <option value="mobile">📱 Mobile Phone</option>
+              <option value="wallet">👛 Wallet / Purse / ATM Cards</option>
+              <option value="earbuds">🎧 Earbuds / Headphones</option>
+              <option value="books">📚 Books / Calculator / Notes</option>
+              <option value="bottles">🍶 Water Bottle / Sipper</option>
+              <option value="keys">🔑 Keys (Hostel / Vehicle)</option>
+              <option value="bag">🎒 Backpack / Bag</option>
+              <option value="documents">📄 Academic Documents / Files</option>
+              <option value="watch">⌚ Watch / Smartwatch</option>
+              <option value="clothing">👕 Clothing / Jacket / Umbrella</option>
+              <option value="other">📦 Other Item</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Detailed Description</label>
+            <textarea id="lostDesc" class="form-textarea" rows="3" placeholder="Color, brand model, stickers, unique scratches, contents..."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 2: Location & Time -->
+        <div class="form-step-content" id="lostStepContent2">
+          <div class="form-group">
+            <label class="form-label">Campus Block / Building *</label>
+            <select id="lostBlockSelect" class="form-select">
+              <!-- Populated by app.js -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Room, Floor or Nearby Landmark</label>
+            <input type="text" id="lostLandmark" class="form-input" placeholder="e.g. Room 302, 2nd Floor Staircase, Cafeteria table" onkeydown="if(event.key==='Enter') window.handleLostStepAction()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date Lost</label>
+            <input type="date" id="lostDate" class="form-input">
+          </div>
+        </div>
+
+        <!-- Step 3: Photo & Contact Method -->
+        <div class="form-step-content" id="lostStepContent3">
+          <div class="form-group">
+            <label class="form-label">Attach Photo (Optional)</label>
+            <div class="upload-dropzone" onclick="document.getElementById('lostFileInput').click()">
+              <input type="file" id="lostFileInput" accept="image/*" style="display:none;" onchange="window.handleImageUpload(event, 'lost')">
+              <div style="font-size:1.8rem;">📷</div>
+              <span style="font-size:0.85rem; font-weight:700; color:var(--lpu-orange);">Click or Drag & Drop Photo</span>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Helps security guards identify your belonging faster</p>
+            </div>
+            <div class="preview-image-box" id="lostImagePreview">
+              <img id="lostPreviewImg" src="" alt="Lost Preview">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Private Contact Method (Phone or Email)</label>
+            <input type="text" id="lostContact" class="form-input" placeholder="e.g. 12204918@lpu.in or 98765*****" onkeydown="if(event.key==='Enter') window.submitLostReport()">
+            <span style="font-size:0.72rem; color:var(--text-muted);">* Contact details are kept strictly private and never exposed publicly</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center; width:100%; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn btn-card-view" id="lostPrevBtn" onclick="window.prevLostStep()" style="display:none;">Back</button>
+        <div style="display:flex; gap:10px; margin-left:auto;">
+          <button type="button" class="btn btn-card-view" id="lostQuickSubmitBtn" onclick="window.submitLostReport()" title="Submit lost report immediately with current details">
+            <span>⚡ Quick Submit</span>
+          </button>
+          <button type="button" class="btn btn-report-gradient" id="lostNextBtn" onclick="window.handleLostStepAction()">
+            <span id="lostNextBtnText">Next: Location ➔</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification Bubble -->
-  <div class="toast-container" id="toastContainer"></div>
+  <!-- 2. MULTI-STEP REPORT FOUND ITEM MODAL (30-SEC DROP FLOW) -->
+  <div class="modal-overlay" id="reportFoundModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>🟢 Report Found Item</h3>
+        <button class="modal-close-btn" onclick="window.closeFoundModal()">&times;</button>
+      </div>
 
-  <!-- Application Script -->
+      <div class="step-progress-bar">
+        <div class="step-indicator-item active" id="foundStepInd1" onclick="window.goToFoundStep(1)" title="Click to view Step 1">
+          <div class="step-circle">1</div>
+          <span>Item</span>
+        </div>
+        <div class="step-indicator-item" id="foundStepInd2" onclick="window.goToFoundStep(2)" title="Click to view Step 2">
+          <div class="step-circle">2</div>
+          <span>Location</span>
+        </div>
+        <div class="step-indicator-item" id="foundStepInd3" onclick="window.goToFoundStep(3)" title="Click to view Step 3">
+          <div class="step-circle">3</div>
+          <span>Custody & Karma</span>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step 1: Item Details -->
+        <div class="form-step-content active" id="foundStepContent1">
+          <div class="form-group">
+            <label class="form-label">What did you find? *</label>
+            <input type="text" id="foundTitle" class="form-input" placeholder="e.g. Milton Water Bottle, Student ID Card, AirPods Case" onkeydown="if(event.key==='Enter') window.handleFoundStepAction()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="foundCategory" class="form-select">
+              <option value="id-card">🆔 Student ID Card</option>
+              <option value="laptop">💻 Laptop Charger / Mouse / Accessories</option>
+              <option value="mobile">📱 Mobile Phone</option>
+              <option value="wallet">👛 Wallet / Purse / Cards</option>
+              <option value="earbuds">🎧 Earbuds / Headphones</option>
+              <option value="books">📚 Books / Calculator / Notes</option>
+              <option value="bottles">🍶 Water Bottle / Sipper</option>
+              <option value="keys">🔑 Keys</option>
+              <option value="bag">🎒 Bag / Backpack / Pouch</option>
+              <option value="documents">📄 Academic Documents / Files</option>
+              <option value="watch">⌚ Watch / Smartwatch</option>
+              <option value="clothing">👕 Clothing / Jacket / Umbrella</option>
+              <option value="other">📦 Other Item</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description (Keep identifying secrets private!)</label>
+            <textarea id="foundDesc" class="form-textarea" rows="3" placeholder="Brief visual description. Do not mention secret marks or lock screens."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 2: Location -->
+        <div class="form-step-content" id="foundStepContent2">
+          <div class="form-group">
+            <label class="form-label">Where did you find it? *</label>
+            <select id="foundBlockSelect" class="form-select">
+              <!-- Populated by app.js -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">If Student ID Card, enter Registration No (Auto-Masked for Privacy)</label>
+            <input type="text" id="foundStudentReg" class="form-input" placeholder="e.g. 12204918 (system masks to 1220****)" onkeydown="if(event.key==='Enter') window.handleFoundStepAction()">
+          </div>
+        </div>
+
+        <!-- Step 3: Custody, Anti-Fraud Question & Karma -->
+        <div class="form-step-content" id="foundStepContent3">
+          <div class="form-group">
+            <label class="form-label">Current Custody Status</label>
+            <select id="foundCustodySelect" class="form-select">
+              <option value="desk">🛡️ Handed over to Campus Security Desk / Library (Assigned to Bin)</option>
+              <option value="finder">🤝 Holding with me (Finder)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Anti-Fraud Security Question *</label>
+            <input type="text" id="foundSecurityQ" class="form-input" placeholder="e.g. What color is the sticker on the back? What is the lock screen wallpaper?">
+            <span style="font-size:0.72rem; color:var(--text-muted);">* Claimants must answer this correctly to prove genuine ownership</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correct Answer (Kept hidden from public)</label>
+            <input type="text" id="foundSecurityAns" class="form-input" placeholder="e.g. Iron Man helmet sticker" onkeydown="if(event.key==='Enter') window.submitFoundReport()">
+          </div>
+          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:var(--radius-md); padding:12px; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:1.5rem;">🎁</span>
+            <div>
+              <strong style="color:#065f46; font-size:0.85rem;">+50 Campus Karma Points Reward</strong>
+              <div style="font-size:0.74rem; color:#047857;">Credited instantly to your student account upon submission!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center; width:100%; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn btn-card-view" id="foundPrevBtn" onclick="window.prevFoundStep()" style="display:none;">Back</button>
+        <div style="display:flex; gap:10px; margin-left:auto;">
+          <button type="button" class="btn btn-success-gradient" id="foundQuickSubmitBtn" onclick="window.submitFoundReport()" title="Submit found report immediately and claim +50 karma">
+            <span>⚡ Quick Submit (+50 Karma)</span>
+          </button>
+          <button type="button" class="btn btn-report-gradient" id="foundNextBtn" onclick="window.handleFoundStepAction()">
+            <span id="foundNextBtnText">Next: Location ➔</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <!-- 3. SECURE CLAIM MODAL -->
+  <div class="modal-overlay" id="claimItemModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>🔐 Submit Ownership Claim</h3>
+        <button class="modal-close-btn" onclick="window.closeClaimModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--bg-alt); padding:12px; border-radius:var(--radius-md); margin-bottom:14px;">
+          <span style="font-size:0.75rem; color:var(--text-muted);">Claiming Item:</span>
+          <h4 id="claimItemTitle" style="font-size:1rem; font-weight:800; color:var(--navy-heading);">Item Name</h4>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Your Full Name *</label>
+          <input type="text" id="claimantName" class="form-input" placeholder="e.g. Aman Sharma">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">LPU Registration Number *</label>
+          <input type="text" id="claimantReg" class="form-input" placeholder="e.g. 12204918">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Contact Email or Mobile *</label>
+          <input type="text" id="claimantContact" class="form-input" placeholder="aman.12204918@lpu.in">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Answer to Security Challenge: <span id="claimSecurityQPrompt" style="color:var(--lpu-orange);">What distinguishing mark identifies this?</span></label>
+          <input type="text" id="claimSecurityAns" class="form-input" placeholder="Your specific answer...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Detailed Explanation of Ownership / Identifying Marks</label>
+          <textarea id="claimProofText" class="form-textarea" rows="3" placeholder="Where did you drop it? Any serial number, stickers, lock screen photo, or receipts?"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-card-view" onclick="window.closeClaimModal()">Cancel</button>
+        <button class="btn btn-report-gradient" onclick="window.submitClaim()">
+          <span>Submit Claim for Review</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ITEM DETAILS MODAL -->
+  <div class="modal-overlay" id="itemDetailModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Campus Item Dossier</h3>
+        <button class="modal-close-btn" onclick="window.closeItemDetailModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="itemDetailContent">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. HANDOVER DIGITAL PASS & QR CODE MODAL -->
+  <div class="modal-overlay" id="handoverPassModal">
+    <div class="modal-dialog" style="max-width:480px; text-align:center;">
+      <div class="modal-header">
+        <h3>🛡️ Verified Handover Gatepass</h3>
+        <button class="modal-close-btn" onclick="window.closeHandoverPassModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:24px 20px;">
+        <span class="status-badge-pill badge-found-desk">Approved for Collection</span>
+        <h4 id="passItemTitle" style="font-size:1.15rem; font-weight:800; color:var(--navy-heading); margin-top:10px;">Item Title</h4>
+        <div style="margin:20px auto; width:160px; height:160px; border:2px solid var(--border-color); border-radius:var(--radius-md); overflow:hidden;">
+          <canvas id="handoverPassQrCanvas" width="160" height="160"></canvas>
+        </div>
+        <div style="background:var(--bg-alt); padding:14px; border-radius:var(--radius-lg); margin-bottom:14px;">
+          <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">4-Digit Handover Claim OTP</span>
+          <div id="passOtpValue" style="font-size:2.2rem; font-weight:900; color:var(--lpu-orange); font-family:var(--font-mono); letter-spacing:4px;">8492</div>
+          <span style="font-size:0.72rem; color:var(--text-muted);">Present this code to the security desk officer upon arrival</span>
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-body); text-align:left; background:var(--bg-page); padding:10px 14px; border-radius:var(--radius-md);">
+          <div>📍 <strong>Collection Desk:</strong> <span id="passDeskLocation">Block 34 Helpdesk</span></div>
+          <div>🗄️ <strong>Safe Box:</strong> <span id="passDeskBin">Bin B-02</span></div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:center; gap:12px;">
+        <button class="btn btn-card-view" onclick="window.printHandoverPass()">🖨️ Print Pass</button>
+        <button class="btn btn-report-gradient" onclick="window.closeHandoverPassModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ADD CAMPUS BUILDING MODAL (ADMIN DIRECTORY) -->
+  <div class="modal-overlay" id="addBuildingModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>🗺️ Add Campus Landmark</h3>
+        <button class="modal-close-btn" onclick="window.closeAddBuildingModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Official Building Name *</label>
+          <input type="text" id="newBldName" class="form-input" placeholder="e.g. Block 30 (School of Polytechnic)">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Block Number / Identifier</label>
+          <input type="text" id="newBldBlock" class="form-input" placeholder="e.g. Block 30">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Category *</label>
+          <select id="newBldCategory" class="form-select">
+            <option value="Academic Blocks">Academic Blocks</option>
+            <option value="Central Library">Central Library</option>
+            <option value="Boys Hostels">Boys Hostels</option>
+            <option value="Girls Hostels">Girls Hostels</option>
+            <option value="Food Courts">Food Courts</option>
+            <option value="Mess">Mess</option>
+            <option value="Administration">Administration</option>
+            <option value="Sports Facilities">Sports Facilities</option>
+            <option value="Auditorium">Auditorium</option>
+            <option value="Medical Facilities">Medical Facilities</option>
+            <option value="Main Gates">Main Gates</option>
+            <option value="Parking">Parking</option>
+            <option value="Other Facilities">Other Facilities</option>
+          </select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div class="form-group">
+            <label class="form-label">Latitude (e.g. 31.2562) *</label>
+            <input type="number" step="0.0001" id="newBldLat" class="form-input" placeholder="31.2562">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Longitude (e.g. 75.7046) *</label>
+            <input type="number" step="0.0001" id="newBldLng" class="form-input" placeholder="75.7046">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description & Drop Desk Details</label>
+          <textarea id="newBldDesc" class="form-textarea" rows="2" placeholder="Brief description of the facility and security helpdesk."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-card-view" onclick="window.closeAddBuildingModal()">Cancel</button>
+        <button class="btn btn-report-gradient" onclick="window.submitNewBuilding()">
+          <span>Save Campus Landmark</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. SUCCESS CELEBRATION MODAL -->
+  <div class="modal-overlay" id="successCelebrationModal">
+    <div class="modal-dialog" style="max-width:440px; text-align:center;">
+      <div class="modal-header">
+        <h3 id="successModalTitle">🎉 Success!</h3>
+        <button class="modal-close-btn" onclick="window.closeSuccessModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:28px 20px;">
+        <div style="font-size:3rem; margin-bottom:12px;">🌟</div>
+        <div id="successModalMessage" style="font-size:0.9rem; color:var(--text-body); line-height:1.6;">
+          Operation completed successfully!
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="btn btn-report-gradient" onclick="window.closeSuccessModal()">
+          <span>Done</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       PREMIUM FOOTER (DEEP NAVY WITH ORANGE/RED HIGHLIGHTS)
+       ==================================================================== -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <!-- Col 1: Brand & Academic Statement -->
+      <div class="footer-col">
+        <div class="brand-group" style="margin-bottom:14px;">
+          <div class="lpu-crest-icon">LPU</div>
+          <div class="brand-title-wrap">
+            <span class="brand-main-title" style="color:#ffffff;">LPU CAMPUS <span class="brand-gradient-text">CONNECT</span></span>
+            <span class="brand-tagline">"Lost Something? Let's Find It."</span>
+          </div>
+        </div>
+        <p class="footer-brand-p">
+          A human-centred smart campus lost and found recovery and navigation platform for Lovely Professional University, Phagwara, Punjab. Built as a Continuous Assessment Innovation Project for course INT335 Design Thinking.
+        </p>
+      </div>
+
+      <!-- Col 2: Navigation Links -->
+      <div class="footer-col">
+        <h4>Platform Navigation</h4>
+        <ul class="footer-links-list">
+          <li><a href="#board" onclick="window.switchTab('board')">Campus Recovery Board</a></li>
+          <li><a href="#map" onclick="window.switchTab('map')">600-Acre Campus Map</a></li>
+          <li><a href="#matches" onclick="window.switchTab('matches')">Smart Match Center</a></li>
+          <li><a href="#student-dashboard" onclick="window.switchTab('student-dashboard')">Student Portal</a></li>
+          <li><a href="#admin-dashboard" onclick="window.switchTab('admin-dashboard')">Admin & Security Kiosk</a></li>
+          <li><a href="#how-it-works" onclick="window.switchTab('how-it-works')">How It Works</a></li>
+          <li><a href="#case-study" onclick="window.switchTab('case-study')">Design Thinking Showcase</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Campus Contacts & Help -->
+      <div class="footer-col">
+        <h4>Campus Desks & Helplines</h4>
+        <div class="footer-contact-item">
+          <span>🛡️</span>
+          <div>
+            <strong>Main Security Desk:</strong><br>
+            Block 34 CSE Ground Floor (Subhash Kumar)
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <span>📚</span>
+          <div>
+            <strong>Central Library Desk:</strong><br>
+            Dr. APJ Abdul Kalam Library Level 1
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <span>📞</span>
+          <div>
+            <strong>Emergency Campus Security:</strong><br>
+            +91 1824 517000 · security@lpu.in
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 4: INT335 Team & Compliance -->
+      <div class="footer-col">
+        <h4>INT335 Innovation Team</h4>
+        <div class="academic-compliance-box">
+          <strong>Lead Developer:</strong> Piyush Kumar (Reg: 12204918)<br>
+          <strong>Department:</strong> Full Stack Application Development, School of CSE<br>
+          <strong>Faculty:</strong> Lovely Faculty of Technology and Sciences<br>
+          <div style="margin-top:6px; font-size:0.72rem; color:#cbd5e1;">
+            Complies with Section 11 & Section 12 Academic Ethics. Pure client-side prototype utilizing LocalStorage.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-strip">
+      <span>© 2026 Lovely Professional University · INT335 Design Thinking Project P04 · LPU Campus Connect</span>
+      <span>Designed with ❤️ for Lovely Professional University Students</span>
+    </div>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>

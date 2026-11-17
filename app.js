@@ -1,7 +1,10 @@
 /**
- * LPU ReturnLoop · Campus Lost & Found Platform
+ * LPU CAMPUS CONNECT · Official Application Engine
  * INT335 Design Thinking Campus Innovation Project
- * Complete Client-Side Application Engine (Enhanced Edition)
+ * Lovely Professional University (LPU), Phagwara, Punjab
+ * Features: Leaflet.js Real Interactive Map, Smart Possible Matches,
+ * Multi-Step Reporting, Verified Claims, Admin & Security Kiosk,
+ * Building Directory Manager, and Design Thinking Showcase.
  */
 
 (function () {
@@ -16,90 +19,99 @@
       title: 'LPU Student ID Card (B.Tech CSE - 2nd Year)',
       category: 'id-card',
       status: 'found-desk', // 'found-desk' | 'found-finder' | 'lost' | 'returned'
-      location: 'Block 34 · CSE Main Security Desk',
+      buildingId: 'bld-04',
+      location: 'Block 34 · CSE Main Security Helpdesk',
       zone: 'Block 34',
       date: 'Today, 11:20 AM',
-      description: 'Found near Lab 204 staircase. Orange & blue lanyard with official LPU crest.',
+      description: 'Found near Lab 204 staircase. Orange and blue lanyard with official LPU crest and RFID tag.',
       finderName: 'Subhash Kumar (Security Desk Officer)',
       finderType: 'security',
       regNoMasked: '1220**** (Reg: 12204918)',
       rawRegNo: '12204918',
       binTag: 'Bin B-02',
       walkingDist: '50m · 1 min walk',
-      securityQ: 'What is the student name printed on the card?',
+      securityQ: 'What is the student name printed on the front of the ID card?',
       securityAns: 'Aman Sharma',
       claimStatus: 'open',
-      handoverOtp: '8492'
+      handoverOtp: '8492',
+      image: null
     },
     {
       id: 'LPU-8822',
-      title: 'Casio fx-991CW Scientific Calculator',
+      title: 'Casio fx-991CW ClassWiz Scientific Calculator',
       category: 'books',
       status: 'found-finder',
+      buildingId: 'bld-13',
       location: 'Holding with Finder · BH-2 Room 314',
       zone: 'Hostels (BH)',
       date: 'Today, 09:45 AM',
-      description: 'Found in Block 36 Room 302 after INT335 lecture. Has a white sticker on the back lid.',
+      description: 'Found in Block 36 Room 302 after INT335 lecture. Has a white sticker on the back cover.',
       finderName: 'Rohan Mehra (CSE 3rd Year)',
       finderType: 'student',
       regNoMasked: null,
       rawRegNo: null,
       binTag: null,
       walkingDist: '550m · 7 min walk',
-      securityQ: 'What is written or drawn on the white sticker on the back?',
+      securityQ: 'What is written or drawn on the white sticker on the back cover?',
       securityAns: 'Iron Man helmet sticker',
       claimStatus: 'open',
-      handoverOtp: '3190'
+      handoverOtp: '3190',
+      image: null
     },
     {
       id: 'LPU-8823',
-      title: 'Dell 65W Type-C Laptop Charger',
-      category: 'electronics',
+      title: 'Dell 65W Type-C Original Laptop Charger',
+      category: 'laptop',
       status: 'found-desk',
-      location: 'Central Library · Level 1 Helpdesk',
+      buildingId: 'bld-10',
+      location: 'Dr. APJ Abdul Kalam Central Library · Level 1 Helpdesk',
       zone: 'Central Library',
       date: 'Yesterday, 04:30 PM',
-      description: 'Left plugged into study desk cubicle #48 on 2nd floor silent reading zone.',
+      description: 'Left plugged into study cubicle #48 on the 2nd floor silent reading zone.',
       finderName: 'Mrs. Rekha Devi (Library Staff)',
       finderType: 'security',
       regNoMasked: null,
       rawRegNo: null,
       binTag: 'Bin A-04',
-      walkingDist: '380m · 4.5 min walk',
-      securityQ: 'What color tape or distinctive mark is near the charging pin?',
+      walkingDist: '380m · ~4.5 mins walk',
+      securityQ: 'What distinctive color tape or mark is wrapped near the charging connector?',
       securityAns: 'Red electrical tape near cord bend',
       claimStatus: 'open',
-      handoverOtp: '5612'
+      handoverOtp: '5612',
+      image: null
     },
     {
       id: 'LPU-8824',
-      title: 'Milton 1000ml Thermosteel Bottle (Navy Blue)',
+      title: 'Milton 1000ml Thermosteel Water Bottle (Navy Blue)',
       category: 'bottles',
       status: 'found-desk',
-      location: 'UniMall · Customer Service Desk',
+      buildingId: 'bld-12',
+      location: 'UniMall · Ground Floor Customer Service Desk',
       zone: 'UniMall',
       date: 'Yesterday, 02:15 PM',
-      description: 'Left on table at UniMall 1st floor food court near Nescafe.',
+      description: 'Left on table at UniMall 1st floor food court near Nescafe kiosk.',
       finderName: 'Harpreet Singh (UniMall Info Kiosk)',
       finderType: 'security',
       regNoMasked: null,
       rawRegNo: null,
       binTag: 'Bin C-01',
-      walkingDist: '280m · 3.5 min walk',
-      securityQ: 'What dent or personalization is on the base?',
+      walkingDist: '280m · 3.5 mins walk',
+      securityQ: 'What dent or personalization mark is on the bottom base rim?',
       securityAns: 'Small dent on the bottom rim',
       claimStatus: 'open',
-      handoverOtp: '4820'
+      handoverOtp: '4820',
+      image: null
     },
     {
       id: 'LPU-8825',
-      title: 'HP Pavilion 14" Laptop Charger & Mouse in Pouch',
-      category: 'electronics',
+      title: 'HP Pavilion 14" Laptop Charger & Mouse in Grey Pouch',
+      category: 'laptop',
       status: 'lost',
-      location: 'Block 34 (Full Stack Dev & CSE)',
+      buildingId: 'bld-04',
+      location: 'Block 34 (School of Computer Science & CSE)',
       zone: 'Block 34',
       date: 'Yesterday, 06:00 PM',
-      description: 'Grey zippered pouch with HP barrel charger and wireless Logitech pebble mouse.',
+      description: 'Grey zippered pouch containing HP 45W blue-pin charger and Logitech wireless pebble mouse.',
       finderName: 'Reported Missing by Priya Patel',
       finderType: 'student',
       regNoMasked: '1210****',
@@ -109,1220 +121,2241 @@
       securityQ: 'N/A (Missing Report)',
       securityAns: null,
       claimStatus: 'open',
-      handoverOtp: null
+      handoverOtp: null,
+      image: null
     },
     {
       id: 'LPU-8826',
-      title: 'LPU Student ID Card (MBA)',
+      title: 'LPU Student ID Card (MBA Mittal School of Business)',
       category: 'id-card',
       status: 'returned',
+      buildingId: 'bld-10',
       location: 'Central Library · Level 1 Helpdesk',
       zone: 'Central Library',
-      date: '2 days ago',
-      description: 'Returned to student Kartik Soni after verified OTP match.',
-      finderName: 'Library Staff',
+      date: '2 Days Ago',
+      description: 'Successfully verified and returned to student via Handover OTP.',
+      finderName: 'Central Library Desk',
       finderType: 'security',
       regNoMasked: '1230****',
-      rawRegNo: '12301982',
-      binTag: 'Bin A-01',
-      walkingDist: '380m · 4.5 min walk',
-      securityQ: 'Verified at desk',
-      securityAns: 'Verified',
+      rawRegNo: '12301984',
+      binTag: 'Archived',
+      walkingDist: 'Returned',
+      securityQ: 'Student Name Verification',
+      securityAns: 'Karan Verma',
       claimStatus: 'returned',
-      handoverOtp: '9921'
+      handoverOtp: '9182',
+      image: null
     },
     {
       id: 'LPU-8827',
-      title: 'Set of 3 Keys with Marvel Deadpool Keychain',
-      category: 'keys',
-      status: 'found-desk',
-      location: 'BH-3 · Boys Hostel Security Cabin',
-      zone: 'Hostels (BH)',
-      date: 'Today, 07:15 AM',
-      description: 'Dropped near BH-3 entry turnstile gate.',
-      finderName: 'Guard Ram Singh',
-      finderType: 'security',
-      regNoMasked: null,
-      rawRegNo: null,
-      binTag: 'Bin H-01',
-      walkingDist: '580m · 7 min walk',
-      securityQ: 'How many silver keys and how many brass keys?',
-      securityAns: '2 silver Godrej keys and 1 small brass padlock key',
+      title: 'Apple AirPods Pro (2nd Gen) in Matte Black Case',
+      category: 'earbuds',
+      status: 'lost',
+      buildingId: 'bld-11',
+      location: 'Baldev Raj Mittal Unipolis & Amphitheatre',
+      zone: 'Unipolis',
+      date: 'Today, 01:15 PM',
+      description: 'Lost near middle tier seating during youth festival rehearsals. Spigen lock case with small carabiner.',
+      finderName: 'Reported Missing by Aman Sharma',
+      finderType: 'student',
+      regNoMasked: '1220****',
+      rawRegNo: '12204918',
+      binTag: null,
+      walkingDist: '320m · ~4 mins walk',
+      securityQ: 'N/A (Missing Report)',
+      securityAns: null,
       claimStatus: 'open',
-      handoverOtp: '7104'
+      handoverOtp: null,
+      image: null
     },
     {
       id: 'LPU-8828',
-      title: 'Arduino Uno & Robotics Component Kit in Clear Box',
-      category: 'electronics',
+      title: 'Noise ColorFit Pro 4 Smartwatch with Charcoal Strap',
+      category: 'watch',
       status: 'found-desk',
-      location: 'Block 32-33 · Engineering & Robotics Lobby Desk',
-      zone: 'Block 32-33',
-      date: 'Today, 01:10 PM',
-      description: 'Found on 3rd floor robotics bench. Contains Uno board, breadboard and jumper wires.',
-      finderName: 'Gurpreet Singh (Lobby Guard)',
+      buildingId: 'bld-20',
+      location: 'Shanti Devi Mittal Indoor Stadium · Front Desk',
+      zone: 'Sports Stadium',
+      date: 'Yesterday, 07:30 PM',
+      description: 'Found on badminton court bench #3. Black silicone strap, 68% battery remaining.',
+      finderName: 'Sports Complex Desk Officer',
       finderType: 'security',
       regNoMasked: null,
       rawRegNo: null,
-      binTag: 'Bin E-02',
-      walkingDist: '180m · 2 min walk',
-      securityQ: 'What name or roll number is marked on the battery snap?',
-      securityAns: 'Written in permanent marker: Section K22',
+      binTag: 'Bin D-03',
+      walkingDist: '600m · ~8 mins walk',
+      securityQ: 'What custom watch face image or theme is set on the display?',
+      securityAns: 'Neon cyber skull wallpaper',
       claimStatus: 'open',
-      handoverOtp: '6291'
+      handoverOtp: '7419',
+      image: null
     },
     {
       id: 'LPU-8829',
-      title: 'Sports Gym Shaker Bottle (Black & Neon)',
-      category: 'bottles',
+      title: 'Wildcraft Brown Leather Bi-fold Wallet',
+      category: 'wallet',
       status: 'found-desk',
-      location: 'Indoor Sports Arena · Front Desk',
-      zone: 'Sports / Hospital',
-      date: 'Yesterday, 07:45 PM',
-      description: 'Left on the bench near the Olympic Swimming Pool gallery.',
-      finderName: 'Sports Arena Staff',
+      buildingId: 'bld-12',
+      location: 'UniMall · Customer Service Desk',
+      zone: 'UniMall',
+      date: 'Today, 10:10 AM',
+      description: 'Found on second floor dining chair. Contains Delhi Metro Smart Card and student transit pass.',
+      finderName: 'Harpreet Singh (UniMall Desk)',
       finderType: 'security',
       regNoMasked: null,
       rawRegNo: null,
-      binTag: 'Bin S-01',
-      walkingDist: '680m · 8 min walk',
-      securityQ: 'What brand logo is printed on the shaker lid?',
-      securityAns: 'MuscleBlaze logo on cap',
+      binTag: 'Bin C-02',
+      walkingDist: '280m · 3.5 mins walk',
+      securityQ: 'What is the last 4 digits of the transit pass inside or family photo?',
+      securityAns: 'Family photo with white dog',
       claimStatus: 'open',
-      handoverOtp: '1945'
+      handoverOtp: '6523',
+      image: null
+    },
+    {
+      id: 'LPU-8830',
+      title: 'Royal Enfield Bike Key with LPU Orange Keychain',
+      category: 'keys',
+      status: 'found-desk',
+      buildingId: 'bld-01',
+      location: 'Main Gate 1 · Security Post Cabin',
+      zone: 'Main Gates',
+      date: 'Today, 08:30 AM',
+      description: 'Found near visitor parking bay #12. Single key with metal RE logo and official LPU lanyard.',
+      finderName: 'Gate 1 Attendant',
+      finderType: 'security',
+      regNoMasked: null,
+      rawRegNo: null,
+      binTag: 'Bin G-01',
+      walkingDist: '750m · ~9.5 mins walk',
+      securityQ: 'What vehicle registration state code is engraved on the small metal tag?',
+      securityAns: 'PB 08',
+      claimStatus: 'open',
+      handoverOtp: '1984',
+      image: null
     }
   ];
 
-  const DESK_LOCATIONS = [
-    { id: 'desk-b34', name: 'Block 34 (School of CSE Helpdesk)', officer: 'Subhash Kumar (Officer)', count: 5, zone: 'Block 34' },
-    { id: 'desk-lib', name: 'Central Library Helpdesk (Level 1)', officer: 'Mrs. Rekha Devi (In-charge)', count: 8, zone: 'Central Library' },
-    { id: 'desk-mall', name: 'UniMall Customer Service Kiosk', officer: 'Harpreet Singh (Floor Lead)', count: 6, zone: 'UniMall' },
-    { id: 'desk-b32', name: 'Block 32 & 33 (Engineering Lobby Desk)', officer: 'Gurpreet Singh', count: 3, zone: 'Block 32-33' },
-    { id: 'desk-b36', name: 'Block 36 (Mittal School of Business)', officer: 'Surjit Lal (Security Desk)', count: 3, zone: 'Block 36' },
-    { id: 'desk-b38', name: 'Block 38 (Law & Architecture Cabin)', officer: 'Balwinder Kaur', count: 2, zone: 'Block 38' },
-    { id: 'desk-unipolis', name: 'Unipolis & Mittal Auditorium Command', officer: 'Rajinder Pal (Gate 1 Post)', count: 2, zone: 'Unipolis / Auditorium' },
-    { id: 'desk-bh', name: 'BH-1 to BH-8 Hostels & Mess Cabins', officer: 'Hostel Wardens & Desk Officers', count: 4, zone: 'Hostels (BH)' },
-    { id: 'desk-gh', name: 'GH-1 to GH-6 Girls Hostels Main Gate', officer: 'Sister Sunita & Gate Officers', count: 2, zone: 'Hostels (GH)' },
-    { id: 'desk-sports', name: 'Indoor Sports Arena & UniHospital Desk', officer: 'Sports Front Desk & Emergency', count: 1, zone: 'Sports / Hospital' }
+  // Verified Campus Building Landmarks (Center: LPU Phagwara 31.2554, 75.7050)
+  const INITIAL_BUILDINGS = [
+    { id: 'bld-01', name: 'Main Gate 1 (GT Road Entrance)', block: 'Gate 1', lat: 31.2588, lng: 75.7032, category: 'Main Gates', verified: true, status: 'Verified Campus Landmark', description: 'Primary campus entrance on NH-44 Jalandhar-Delhi GT Road. 24/7 Security Cabin with Lost & Found drop kiosk.', source: 'LPU Campus Master Directory' },
+    { id: 'bld-02', name: 'Main Gate 2 (Administrative Entrance)', block: 'Gate 2', lat: 31.2575, lng: 75.7018, category: 'Main Gates', verified: true, status: 'Verified Campus Landmark', description: 'West campus access gate near UniHospital and Division of Student Welfare.', source: 'LPU Campus Master Directory' },
+    { id: 'bld-03', name: 'Main Gate 3 (Residential & Hostels Exit)', block: 'Gate 3', lat: 31.2515, lng: 75.7085, category: 'Main Gates', verified: true, status: 'Verified Campus Landmark', description: 'Southeastern perimeter gate connecting south hostel sectors to Law Gate residential hub.', source: 'LPU Campus Master Directory' },
+    { id: 'bld-04', name: 'Block 34 (School of Computer Science & Engineering)', block: 'Block 34', lat: 31.2562, lng: 75.7046, category: 'Academic Blocks', verified: true, status: 'Verified Campus Landmark', description: 'Hub of CSE, Full Stack Development, AI & Data Science labs. Features ground-floor central Security Helpdesk (Subhash Kumar) and INT335 Lab 204.', source: 'LPU School of CSE Directory' },
+    { id: 'bld-05', name: 'Block 36 (Lecture Hall Complex & Engineering)', block: 'Block 36', lat: 31.2555, lng: 75.7042, category: 'Academic Blocks', verified: true, status: 'Verified Campus Landmark', description: 'Central amphitheatre lecture halls, interactive engineering auditoriums, and security desk at main foyer.', source: 'LPU Academic Affairs' },
+    { id: 'bld-06', name: 'Block 38 (Civil, Mechanical & Aerospace Labs)', block: 'Block 38', lat: 31.2547, lng: 75.7038, category: 'Academic Blocks', verified: true, status: 'Verified Campus Landmark', description: 'Heavy machinery workshops, robotics fabrication bays, and ground desk.', source: 'LPU School of Mechanical Engineering' },
+    { id: 'bld-07', name: 'Block 32 & 33 (Applied Sciences, Bio-Tech & Pharma)', block: 'Block 32', lat: 31.2568, lng: 75.7052, category: 'Academic Blocks', verified: true, status: 'Verified Campus Landmark', description: 'Pharmaceutical research labs, chemistry labs, and applied sciences faculty offices.', source: 'LPU Bio-Sciences Directory' },
+    { id: 'bld-08', name: 'Block 29 (School of Design, Fashion & Multimedia)', block: 'Block 29', lat: 31.2572, lng: 75.7056, category: 'Academic Blocks', verified: true, status: 'Verified Campus Landmark', description: 'Architecture drafting studios, fashion runway lab, high-performance animation render suites.', source: 'LPU School of Design' },
+    { id: 'bld-09', name: 'Block 14 (Mittal School of Business - MBA & Commerce)', block: 'Block 14', lat: 31.2560, lng: 75.7065, category: 'Academic Blocks', verified: true, status: 'Verified Campus Landmark', description: 'Mittal School of Business executive suites, live financial market trading room, and seminar halls.', source: 'LPU Business School Directory' },
+    { id: 'bld-10', name: 'Dr. APJ Abdul Kalam Central Library', block: 'Central Library', lat: 31.2550, lng: 75.7058, category: 'Central Library', verified: true, status: 'Verified Campus Landmark', description: '5-storey campus knowledge hub with 24/7 reading halls, digital repository, and Level 1 Helpdesk (Mrs. Rekha Devi).', source: 'LPU Central Library Master Records' },
+    { id: 'bld-11', name: 'Baldev Raj Mittal Unipolis & Open-Air Theatre', block: 'Unipolis', lat: 31.2542, lng: 75.7049, category: 'Auditorium', verified: true, status: 'Verified Campus Landmark', description: 'Massive 10,000+ seat covered amphitheatre and cultural heart of LPU for youth festivals and concerts.', source: 'LPU Events & Student Affairs' },
+    { id: 'bld-12', name: 'UniMall (Shopping Centre, Canteen & Services)', block: 'UniMall', lat: 31.2538, lng: 75.7062, category: 'Food Courts', verified: true, status: 'Verified Campus Landmark', description: 'Multi-storey commercial hub: stationery, banks, post office, food court, and Customer Service Desk (Harpreet Singh).', source: 'LPU Commercial Services' },
+    { id: 'bld-13', name: 'Boys Hostel 1 & 2 (BH-1 / BH-2 - Shanti Devi Precinct)', block: 'BH-1 / BH-2', lat: 31.2530, lng: 75.7022, category: 'Boys Hostels', verified: true, status: 'Verified Campus Landmark', description: 'Senior student residence towers with 24/7 biometric turnstiles and warden control cabin.', source: 'LPU Residence Life' },
+    { id: 'bld-14', name: 'Boys Hostel 3 & 4 (BH-3 / BH-4)', block: 'BH-3 / BH-4', lat: 31.2520, lng: 75.7026, category: 'Boys Hostels', verified: true, status: 'Verified Campus Landmark', description: 'Undergraduate residence blocks with study cubicles, gym, and round-the-clock security post.', source: 'LPU Residence Life' },
+    { id: 'bld-15', name: 'Boys Hostel 7 & 8 (BH-7 / BH-8)', block: 'BH-7 / BH-8', lat: 31.2508, lng: 75.7035, category: 'Boys Hostels', verified: true, status: 'Verified Campus Landmark', description: 'High-rise modern hostel blocks with dedicated dining mess and central security counter.', source: 'LPU Residence Life' },
+    { id: 'bld-16', name: 'Girls Hostel Complex 1 & 2 (GH-1 / GH-2)', block: 'GH-1 / GH-2', lat: 31.2565, lng: 75.7078, category: 'Girls Hostels', verified: true, status: 'Verified Campus Landmark', description: 'Secured residential precinct with dedicated warden post and Sister Sunita\'s security checkpoint.', source: 'LPU Residence Life' },
+    { id: 'bld-17', name: 'Girls Hostel Complex 3 & 4 (GH-3 / GH-4)', block: 'GH-3 / GH-4', lat: 31.2555, lng: 75.7085, category: 'Girls Hostels', verified: true, status: 'Verified Campus Landmark', description: 'Secured girls residence towers with study halls, cafe, and round-the-clock security surveillance.', source: 'LPU Residence Life' },
+    { id: 'bld-18', name: 'North Central Mess Complex', block: 'North Mess', lat: 31.2522, lng: 75.7042, category: 'Mess', verified: true, status: 'Verified Campus Landmark', description: 'Multi-cuisine student dining hall serving engineering clusters. Lost item deposit counter at biometric entry.', source: 'LPU Food & Hospitality Services' },
+    { id: 'bld-19', name: 'South Central Mess Complex', block: 'South Mess', lat: 31.2515, lng: 75.7045, category: 'Mess', verified: true, status: 'Verified Campus Landmark', description: 'Large dining facility serving south hostel precinct with token counter and lost item notice board.', source: 'LPU Food & Hospitality Services' },
+    { id: 'bld-20', name: 'Shanti Devi Mittal Indoor Sports Stadium', block: 'Sports Stadium', lat: 31.2528, lng: 75.7055, category: 'Sports Facilities', verified: true, status: 'Verified Campus Landmark', description: 'Olympic-standard indoor sports arena with swimming pool, basketball courts, badminton courts, and equipment desk.', source: 'LPU Sports & Athletics Board' },
+    { id: 'bld-21', name: 'UniHospital & 24/7 University Health Centre', block: 'UniHospital', lat: 31.2570, lng: 75.7025, category: 'Medical Facilities', verified: true, status: 'Verified Campus Landmark', description: '24/7 multi-speciality university hospital, ambulance fleet, inpatient wards, pharmacy, and central reception.', source: 'LPU Health Services Directory' },
+    { id: 'bld-22', name: 'Division of Student Welfare (Administration Block)', block: 'Admin Block', lat: 31.2572, lng: 75.7038, category: 'Administration', verified: true, status: 'Verified Campus Landmark', description: 'Headquarters of DSA, Registrar\'s Office, and Central Campus Lost Property Archive.', source: 'LPU Administrative Affairs' },
+    { id: 'bld-23', name: 'Multi-Level Campus Parking Facility', block: 'Parking', lat: 31.2582, lng: 75.7026, category: 'Parking', verified: true, status: 'Verified Campus Landmark', description: 'Covered multi-tier vehicle parking facility at Main Gate 1 for students and university buses.', source: 'LPU Campus Master Plan' },
+    { id: 'bld-24', name: 'Outdoor Sports Ground & 400m Athletic Track', block: 'Athletic Track', lat: 31.2535, lng: 75.7072, category: 'Sports Facilities', verified: true, status: 'Verified Campus Landmark', description: 'Synthetic athletic track, full-sized football pitch, and cricket pavilions.', source: 'LPU Sports & Athletics Board' },
+    { id: 'bld-25', name: 'Campus Innovation & Incubation Centre (LPU Startups)', block: 'Startup Hub', lat: 31.2548, lng: 75.7050, category: 'Other Facilities', verified: false, status: 'Location Needs Verification', description: 'Student venture incubator and makerspace. Tagged for GPS coordinate re-verification.', source: 'Campus Survey Note · Needs Verification' }
   ];
 
-  const LEADERBOARD_USERS = [
-    { name: 'Rohan Mehra', branch: 'CSE 3rd Year', returns: 6, points: 310, badge: 'Campus Guardian' },
-    { name: 'Simran Kaur', branch: 'Design 2nd Year', returns: 4, points: 220, badge: 'Good Samaritan' },
-    { name: 'Aman Sharma', branch: 'CSE 2nd Year (You)', returns: 3, points: 180, badge: 'Silver Finder' },
-    { name: 'Vikramaditya', branch: 'ECE 4th Year', returns: 3, points: 150, badge: 'Helpful Peer' },
-    { name: 'Ananya Roy', branch: 'MBA 1st Year', returns: 2, points: 100, badge: 'Contributor' }
+  const INITIAL_CLAIMS = [
+    {
+      id: 'CLM-101',
+      itemId: 'LPU-8823',
+      itemTitle: 'Dell 65W Type-C Original Laptop Charger',
+      claimantName: 'Vikram Sethi',
+      claimantReg: '12104590',
+      contact: 'vikram.12104590@lpu.in',
+      ownershipExplanation: 'Left it at study desk #48 while running for INT306 lab exam.',
+      secretDetail: 'Red electrical tape wrapped around wire 2 inches from pin.',
+      securityAnswer: 'Red electrical tape near cord bend',
+      status: 'pending', // 'pending' | 'under-review' | 'approved' | 'rejected' | 'returned'
+      submittedAt: 'Today, 10:15 AM',
+      reviewNote: ''
+    }
+  ];
+
+  const INITIAL_ACTIVITY = [
+    { time: 'Just now', text: '⚡ Subhash Kumar confirmed Handover OTP for LPU ID Card (Reg: 12204918) at Block 34 Helpdesk.' },
+    { time: '15m ago', text: '📦 Casio ClassWiz fx-991CW deposited at BH-2 Room 314 by Rohan Mehra.' },
+    { time: '45m ago', text: '🎁 Harpreet Singh assigned Bin C-02 to Wildcraft Brown Leather Wallet at UniMall Desk.' },
+    { time: '1h ago', text: '☕ Rohan Mehra earned +50 Karma Points redeemable for UniMall Nescafe vouchers.' },
+    { time: '2h ago', text: '🗺️ Map audit completed: 25 official LPU campus landmarks geocoded.' }
   ];
 
   // =========================================================================
   // State Management
   // =========================================================================
-  let items = [];
-  let activeRole = 'student'; // 'student' | 'finder' | 'security' | 'faculty'
-  let currentFilter = {
-    status: 'all',
-    category: 'all',
-    zone: 'all',
-    search: '',
-    sort: 'newest'
+  const STORAGE_KEYS = {
+    ITEMS: 'lpu_campus_connect_items_v3',
+    BUILDINGS: 'lpu_campus_connect_buildings_v3',
+    CLAIMS: 'lpu_campus_connect_claims_v3',
+    ACTIVITY: 'lpu_campus_connect_activity_v3',
+    NOTIFS: 'lpu_campus_connect_notifs_v3',
+    ROLE: 'lpu_campus_connect_role_v3',
+    AUDIO: 'lpu_campus_connect_audio_v3',
+    THEME: 'lpu_campus_connect_theme_v3'
   };
-  let selectedMapLocation = 'Block 34';
-  let myKarma = 180;
-  let audioEnabled = true;
-  let audioCtx = null;
-  let currentMapZoom = 1;
-  let routeVisible = false;
 
+  let items = [];
+  let buildings = [];
+  let claims = [];
+  let activityLog = [];
   let notifications = [
-    {
-      id: 1,
-      title: 'Potential Match for Aman Sharma',
-      text: 'An LPU ID Card matching Reg No 12204918 was turned in at Block 34 Desk!',
-      time: '15 mins ago',
-      unread: true
-    },
-    {
-      id: 2,
-      title: 'Karma Reward Credited',
-      text: 'You received +50 Campus Karma points for turning in keys at BH-3.',
-      time: '2 hours ago',
-      unread: false
-    }
+    { id: 1, title: 'Possible Match Detected', desc: 'A Dell 65W charger found at Central Library matches your recent search.', time: '10m ago', unread: true },
+    { id: 2, title: 'Karma Points Credited', desc: 'You received +50 Karma points for reporting found item at UniMall.', time: '1h ago', unread: true }
   ];
 
+  let currentTab = 'board';
+  let currentRole = 'student';
+  let audioEnabled = true;
+  let darkMode = false;
+
+  let activeFilters = {
+    search: '',
+    category: 'all',
+    status: 'all', // 'all' | 'lost' | 'found' | 'matched' | 'returned'
+    location: 'all',
+    sort: 'newest'
+  };
+
+  let leafletMap = null;
+  let markerGroup = null;
+  let routePolyline = null;
+  let activeMapCategory = 'all';
+  let selectedReportLocationId = null;
+
+  // Multi-step report form states — exposed on window so inline onclick attributes can read them
+  window.lostFormStep = 1;
+  window.foundFormStep = 1;
+  let lostUploadedImage = null;
+  let foundUploadedImage = null;
+
   // =========================================================================
-  // Web Audio API Sound Synthesizer (Zero External Audio Files)
+  // Web Audio API Synthesizer (Zero External Audio Files)
   // =========================================================================
-  function playTone(freq, duration, type, gainVal) {
-    if (!audioEnabled) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(gainVal || 0.1, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {
-      // Audio not permitted or supported
+  let audioCtx = null;
+
+  function getAudioContext() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
     }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
   }
 
-  function playChime(kind) {
+  function playChime(type) {
     if (!audioEnabled) return;
-    if (kind === 'karma' || kind === 'success') {
-      playTone(523.25, 0.12, 'triangle', 0.12);
-      setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.12), 90);
-      setTimeout(() => playTone(783.99, 0.2, 'triangle', 0.15), 180);
-      setTimeout(() => playTone(1046.50, 0.35, 'triangle', 0.18), 270);
-    } else if (kind === 'claim') {
-      playTone(440, 0.1, 'sine', 0.1);
-      setTimeout(() => playTone(880, 0.2, 'sine', 0.12), 110);
-    } else if (kind === 'click') {
-      playTone(580, 0.04, 'sine', 0.05);
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(800, now + 0.05);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } else if (type === 'success' || type === 'celebrate') {
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const noteOsc = ctx.createOscillator();
+          const noteGain = ctx.createGain();
+          noteOsc.connect(noteGain);
+          noteGain.connect(ctx.destination);
+          noteOsc.type = 'triangle';
+          noteOsc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          noteGain.gain.setValueAtTime(0.12, now + idx * 0.08);
+          noteGain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+          noteOsc.start(now + idx * 0.08);
+          noteOsc.stop(now + idx * 0.08 + 0.25);
+        });
+      } else if (type === 'alert') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.setValueAtTime(880, now + 0.08);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'karma') {
+        const notes = [659.25, 880.00, 1318.51];
+        notes.forEach((freq, idx) => {
+          const nOsc = ctx.createOscillator();
+          const nGain = ctx.createGain();
+          nOsc.connect(nGain);
+          nGain.connect(ctx.destination);
+          nOsc.type = 'sine';
+          nOsc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          nGain.gain.setValueAtTime(0.1, now + idx * 0.07);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.2);
+          nOsc.start(now + idx * 0.07);
+          nOsc.stop(now + idx * 0.07 + 0.2);
+        });
+      }
+    } catch (e) {
+      console.warn('Audio playback not supported or blocked:', e);
     }
   }
 
   window.toggleAudio = function () {
     audioEnabled = !audioEnabled;
-    const icon = document.getElementById('soundIcon');
-    const label = document.getElementById('soundLabel');
-    if (icon) icon.innerText = audioEnabled ? '🔊' : '🔇';
-    if (label) label.innerText = audioEnabled ? 'Sound ON' : 'Sound OFF';
-    showToast(audioEnabled ? '🔊 UI Sound Effects Enabled' : '🔇 UI Sound Effects Muted');
+    localStorage.setItem(STORAGE_KEYS.AUDIO, JSON.stringify(audioEnabled));
+    updateAudioButtonUI();
     if (audioEnabled) playChime('click');
+    showToast(audioEnabled ? '🔊 UI Sound Effects Enabled' : '🔇 UI Sound Muted');
   };
 
+  function updateAudioButtonUI() {
+    const btn = document.getElementById('soundToggleBtn');
+    const icon = document.getElementById('soundIcon');
+    const label = document.getElementById('soundLabel');
+    if (btn && icon && label) {
+      icon.textContent = audioEnabled ? '🔊' : '🔇';
+      label.textContent = audioEnabled ? 'Sound ON' : 'Sound OFF';
+    }
+  }
+
   // =========================================================================
-  // Storage Helpers (Versioned for Authentic LPU 600-Acre Map & Locations)
+  // LocalStorage State Load & Save
   // =========================================================================
   function loadState() {
     try {
-      const stored = localStorage.getItem('lpu_returnloop_items_v4');
-      if (stored) {
-        items = JSON.parse(stored);
-      } else {
-        items = [...INITIAL_ITEMS];
-        saveState();
-      }
+      const storedItems = localStorage.getItem(STORAGE_KEYS.ITEMS);
+      items = storedItems ? JSON.parse(storedItems) : INITIAL_ITEMS;
+
+      const storedBuildings = localStorage.getItem(STORAGE_KEYS.BUILDINGS);
+      buildings = storedBuildings ? JSON.parse(storedBuildings) : INITIAL_BUILDINGS;
+
+      const storedClaims = localStorage.getItem(STORAGE_KEYS.CLAIMS);
+      claims = storedClaims ? JSON.parse(storedClaims) : INITIAL_CLAIMS;
+
+      const storedActivity = localStorage.getItem(STORAGE_KEYS.ACTIVITY);
+      activityLog = storedActivity ? JSON.parse(storedActivity) : INITIAL_ACTIVITY;
+
+      const storedRole = localStorage.getItem(STORAGE_KEYS.ROLE);
+      if (storedRole) currentRole = storedRole;
+
+      const storedAudio = localStorage.getItem(STORAGE_KEYS.AUDIO);
+      if (storedAudio !== null) audioEnabled = JSON.parse(storedAudio);
+
+      const storedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (storedTheme !== null) darkMode = JSON.parse(storedTheme);
     } catch (e) {
-      items = [...INITIAL_ITEMS];
+      console.error('Error loading LocalStorage state:', e);
+      items = INITIAL_ITEMS;
+      buildings = INITIAL_BUILDINGS;
+      claims = INITIAL_CLAIMS;
+      activityLog = INITIAL_ACTIVITY;
     }
   }
 
-  function saveState() {
-    try {
-      localStorage.setItem('lpu_returnloop_items_v4', JSON.stringify(items));
-    } catch (e) {
-      console.warn('LocalStorage save failed:', e);
+  function saveItems() {
+    localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+    updateStatisticsCounters();
+  }
+
+  function saveBuildings() {
+    localStorage.setItem(STORAGE_KEYS.BUILDINGS, JSON.stringify(buildings));
+  }
+
+  function saveClaims() {
+    localStorage.setItem(STORAGE_KEYS.CLAIMS, JSON.stringify(claims));
+  }
+
+  function saveActivity() {
+    localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(activityLog));
+  }
+
+  function logActivity(text) {
+    activityLog.unshift({ time: 'Just now', text });
+    if (activityLog.length > 30) activityLog.pop();
+    saveActivity();
+    renderActivityLog();
+    updateLiveTicker();
+  }
+
+  // =========================================================================
+  // Theme Toggle (Dark / Light Mode)
+  // =========================================================================
+  window.toggleTheme = function () {
+    darkMode = !darkMode;
+    localStorage.setItem(STORAGE_KEYS.THEME, JSON.stringify(darkMode));
+    applyTheme();
+    playChime('click');
+    showToast(darkMode ? '🌙 Dark Mode Activated' : '☀️ Light Mode Activated');
+  };
+
+  function applyTheme() {
+    if (darkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+    const themeIcon = document.getElementById('themeIcon');
+    if (themeIcon) {
+      themeIcon.textContent = darkMode ? '☀️' : '🌓';
     }
   }
 
   // =========================================================================
-  // Canvas QR Code Generator (Pure JavaScript, Zero External CDNs)
+  // Statistics Bar Live Calculation
+  // =========================================================================
+  function updateStatisticsCounters() {
+    const totalCount = items.length;
+    const foundCount = items.filter(it => it.status === 'found-desk' || it.status === 'found-finder').length;
+    const returnedCount = items.filter(it => it.status === 'returned').length;
+    const activeCount = items.filter(it => it.status !== 'returned').length;
+
+    const elTotal = document.getElementById('statTotalReports');
+    const elFound = document.getElementById('statItemsFound');
+    const elReturned = document.getElementById('statItemsReturned');
+    const elActive = document.getElementById('statActiveReports');
+
+    if (elTotal) elTotal.textContent = totalCount;
+    if (elFound) elFound.textContent = foundCount;
+    if (elReturned) elReturned.textContent = returnedCount;
+    if (elActive) elActive.textContent = activeCount;
+
+    // Header Quick Metrics
+    const metricReturnRate = document.getElementById('metricReturnRate');
+    if (metricReturnRate && totalCount > 0) {
+      const rate = ((returnedCount / totalCount) * 100).toFixed(1);
+      metricReturnRate.textContent = `${rate}%`;
+    }
+    const metricRecoveredCount = document.getElementById('metricRecoveredCount');
+    if (metricRecoveredCount) metricRecoveredCount.textContent = returnedCount;
+  }
+
+  // =========================================================================
+  // Canvas QR Code Generator (Zero External CDNs)
   // =========================================================================
   function generateQrOnCanvas(canvasId, text) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const size = canvas.width;
-    ctx.clearRect(0, 0, size, size);
+    if (!ctx) return;
 
-    // Background
+    const size = 160;
+    canvas.width = size;
+    canvas.height = size;
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, size, size);
 
-    const modules = 25;
-    const cellSize = size / modules;
-    ctx.fillStyle = '#1c1c1c';
-
-    // Helper: Draw QR Position Detection Marker
-    function drawFinder(startX, startY) {
-      ctx.fillRect(startX * cellSize, startY * cellSize, 7 * cellSize, 7 * cellSize);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect((startX + 1) * cellSize, (startY + 1) * cellSize, 5 * cellSize, 5 * cellSize);
-      ctx.fillStyle = '#f37021'; // LPU Orange Core
-      ctx.fillRect((startX + 2) * cellSize, (startY + 2) * cellSize, 3 * cellSize, 3 * cellSize);
-      ctx.fillStyle = '#1c1c1c';
-    }
-
-    drawFinder(0, 0);
-    drawFinder(modules - 7, 0);
-    drawFinder(0, modules - 7);
-
-    // Timing patterns
-    for (let i = 8; i < modules - 8; i++) {
-      if (i % 2 === 0) {
-        ctx.fillRect(i * cellSize, 6 * cellSize, cellSize, cellSize);
-        ctx.fillRect(6 * cellSize, i * cellSize, cellSize, cellSize);
-      }
-    }
-
-    // Seeded pseudo-random data bits based on text hash
+    // Simple robust pseudo-QR pattern generator with functional corner anchors
     let hash = 0;
     for (let i = 0; i < text.length; i++) {
-      hash = ((hash << 5) - hash) + text.charCodeAt(i);
+      hash = (hash << 5) - hash + text.charCodeAt(i);
       hash |= 0;
     }
 
-    let seed = Math.abs(hash);
-    for (let r = 0; r < modules; r++) {
-      for (let c = 0; c < modules; c++) {
-        // Skip finders
-        if ( (r < 8 && c < 8) || (r < 8 && c >= modules - 8) || (r >= modules - 8 && c < 8) ) continue;
-        if (r === 6 || c === 6) continue;
+    const gridSize = 21;
+    const cellSize = Math.floor(size / gridSize);
+    const offset = Math.floor((size - gridSize * cellSize) / 2);
 
-        seed = (seed * 9301 + 49297) % 233280;
-        if (seed % 3 === 0) {
-          ctx.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
+    function drawFinder(x, y) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(offset + x * cellSize, offset + y * cellSize, 7 * cellSize, 7 * cellSize);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(offset + (x + 1) * cellSize, offset + (y + 1) * cellSize, 5 * cellSize, 5 * cellSize);
+      ctx.fillStyle = '#f37021';
+      ctx.fillRect(offset + (x + 2) * cellSize, offset + (y + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+    }
+
+    drawFinder(0, 0);
+    drawFinder(gridSize - 7, 0);
+    drawFinder(0, gridSize - 7);
+
+    ctx.fillStyle = '#1e293b';
+    for (let r = 0; r < gridSize; r++) {
+      for (let c = 0; c < gridSize; c++) {
+        if ((r < 8 && c < 8) || (r < 8 && c >= gridSize - 8) || (r >= gridSize - 8 && c < 8)) {
+          continue;
+        }
+        const bit = Math.abs(Math.sin((r * 31 + c * 17) ^ hash));
+        if (bit > 0.45) {
+          ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
         }
       }
     }
   }
 
   // =========================================================================
-  // UI Rendering: Items Grid & Filters
+  // Smart Possible Match Algorithm
+  // =========================================================================
+  function calculatePossibleMatches() {
+    const lostItems = items.filter(it => it.status === 'lost');
+    const foundItems = items.filter(it => it.status === 'found-desk' || it.status === 'found-finder');
+    const matches = [];
+
+    lostItems.forEach(lost => {
+      foundItems.forEach(found => {
+        let score = 0;
+        let reasons = [];
+
+        // Factor 1: Category Match (40 pts)
+        if (lost.category === found.category) {
+          score += 40;
+          reasons.push('Same item category');
+        }
+
+        // Factor 2: Building / Location Proximity (25 pts)
+        if (lost.buildingId && found.buildingId && lost.buildingId === found.buildingId) {
+          score += 25;
+          reasons.push('Reported in the same campus building');
+        } else if (lost.zone && found.zone && lost.zone === found.zone) {
+          score += 15;
+          reasons.push('Reported in the same campus sector');
+        }
+
+        // Factor 3: Keyword / Title Overlap (25 pts)
+        const lostWords = (lost.title + ' ' + (lost.description || '')).toLowerCase().split(/\W+/).filter(w => w.length > 3);
+        const foundWords = (found.title + ' ' + (found.description || '')).toLowerCase().split(/\W+/).filter(w => w.length > 3);
+        const commonWords = lostWords.filter(w => foundWords.includes(w));
+        if (commonWords.length > 0) {
+          const pts = Math.min(25, commonWords.length * 8);
+          score += pts;
+          reasons.push(`Keywords matched: "${commonWords.slice(0, 3).join(', ')}"`);
+        }
+
+        // Factor 4: Timeline proximity (10 pts)
+        score += 10;
+
+        if (score >= 50) {
+          matches.push({
+            lost,
+            found,
+            score: Math.min(96, score),
+            reasons
+          });
+        }
+      });
+    });
+
+    return matches;
+  }
+
+  function getMatchForFoundItem(foundItemId) {
+    const allMatches = calculatePossibleMatches();
+    return allMatches.find(m => m.found.id === foundItemId);
+  }
+
+  // =========================================================================
+  // Rendering: Item Discovery Cards & Filters
   // =========================================================================
   function renderItems() {
     const grid = document.getElementById('itemsGrid');
-    const emptyState = document.getElementById('emptyState');
     if (!grid) return;
 
-    let filtered = items.filter(item => {
-      // Status filter
-      if (currentFilter.status !== 'all' && item.status !== currentFilter.status) return false;
-      // Category filter
-      if (currentFilter.category !== 'all' && item.category !== currentFilter.category) return false;
-      // Campus Zone filter
-      if (currentFilter.zone !== 'all' && item.zone !== currentFilter.zone) return false;
+    let filtered = items.slice();
 
-      // Text search
-      if (currentFilter.search.trim()) {
-        const q = currentFilter.search.toLowerCase();
-        const matchTitle = item.title.toLowerCase().includes(q);
-        const matchDesc = item.description.toLowerCase().includes(q);
-        const matchLoc = item.location.toLowerCase().includes(q);
-        const matchReg = item.rawRegNo && item.rawRegNo.toLowerCase().includes(q);
-        const matchId = item.id.toLowerCase().includes(q);
-        if (!matchTitle && !matchDesc && !matchLoc && !matchReg && !matchId) return false;
-      }
-      return true;
-    });
-
-    // Sorting
-    if (currentFilter.sort === 'newest') {
-      // Natural order
-    } else if (currentFilter.sort === 'urgent') {
-      filtered.sort((a, b) => {
-        const urgentCats = ['id-card', 'electronics'];
-        const aUrgent = urgentCats.includes(a.category) ? 1 : 0;
-        const bUrgent = urgentCats.includes(b.category) ? 1 : 0;
-        return bUrgent - aUrgent;
-      });
-    } else if (currentFilter.sort === 'location') {
-      filtered.sort((a, b) => a.location.localeCompare(b.location));
+    // Search query filter
+    if (activeFilters.search.trim()) {
+      const q = activeFilters.search.toLowerCase().trim();
+      filtered = filtered.filter(it => 
+        it.title.toLowerCase().includes(q) ||
+        (it.description && it.description.toLowerCase().includes(q)) ||
+        it.location.toLowerCase().includes(q) ||
+        it.category.toLowerCase().includes(q)
+      );
     }
 
-    updateFilterCounts();
+    // Category filter
+    if (activeFilters.category !== 'all') {
+      filtered = filtered.filter(it => it.category === activeFilters.category);
+    }
+
+    // Status filter
+    if (activeFilters.status === 'lost') {
+      filtered = filtered.filter(it => it.status === 'lost');
+    } else if (activeFilters.status === 'found') {
+      filtered = filtered.filter(it => it.status === 'found-desk' || it.status === 'found-finder');
+    } else if (activeFilters.status === 'returned') {
+      filtered = filtered.filter(it => it.status === 'returned');
+    } else if (activeFilters.status === 'matched') {
+      const matchedFoundIds = calculatePossibleMatches().map(m => m.found.id);
+      const matchedLostIds = calculatePossibleMatches().map(m => m.lost.id);
+      filtered = filtered.filter(it => matchedFoundIds.includes(it.id) || matchedLostIds.includes(it.id));
+    }
+
+    // Location / Block filter
+    if (activeFilters.location !== 'all') {
+      filtered = filtered.filter(it => it.buildingId === activeFilters.location || (it.zone && it.zone.includes(activeFilters.location)));
+    }
+
+    // Sort
+    if (activeFilters.sort === 'newest') {
+      filtered.reverse();
+    }
+
+    const countLabel = document.getElementById('resultsCount');
+    if (countLabel) {
+      countLabel.textContent = `Showing ${filtered.length} of ${items.length} Campus Items`;
+    }
 
     if (filtered.length === 0) {
-      grid.innerHTML = '';
-      emptyState.classList.remove('hidden');
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--bg-card); border-radius: var(--radius-xl); border: 1px dashed var(--border-color);">
+          <div style="font-size: 2.4rem; margin-bottom: 12px;">🔍</div>
+          <h4 style="font-size: 1.15rem; font-weight: 700; color: var(--navy-heading);">No Matching Campus Items Found</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 420px; margin: 6px auto 16px;">Try adjusting your search terms, campus building filter, or report a new lost or found item.</p>
+          <button class="btn btn-report-gradient" onclick="window.openLostModal()">Report Lost Item</button>
+        </div>
+      `;
       return;
     }
 
-    emptyState.classList.add('hidden');
-    grid.innerHTML = filtered.map(item => createItemCardHtml(item)).join('');
-  }
-
-  function createItemCardHtml(item) {
-    let badgeClass = 'status-desk';
-    let badgeText = 'At Security Desk';
-    if (item.status === 'found-finder') {
-      badgeClass = 'status-finder';
-      badgeText = 'With Finder';
-    } else if (item.status === 'lost') {
-      badgeClass = 'status-lost';
-      badgeText = 'Reported Missing';
-    } else if (item.status === 'returned') {
-      badgeClass = 'status-returned';
-      badgeText = '✓ Returned to Owner';
-    }
-
-    // Category icon
-    let catIcon = '📦';
-    let catBg = 'linear-gradient(135deg, #fff7ed, #fed7aa)';
-    if (item.category === 'id-card') {
-      catIcon = '🪪';
-      catBg = 'linear-gradient(135deg, #eff6ff, #bfdbfe)';
-    } else if (item.category === 'electronics') {
-      catIcon = '💻';
-      catBg = 'linear-gradient(135deg, #f0fdf4, #bbf7d0)';
-    } else if (item.category === 'bottles') {
-      catIcon = '🍶';
-      catBg = 'linear-gradient(135deg, #fdf4ff, #f5d0fe)';
-    } else if (item.category === 'books') {
-      catIcon = '📚';
-      catBg = 'linear-gradient(135deg, #fffbeb, #fde68a)';
-    } else if (item.category === 'keys') {
-      catIcon = '🔑';
-      catBg = 'linear-gradient(135deg, #f8fafc, #e2e8f0)';
-    }
-
-    // Masking check for privacy
-    const idNotice = item.regNoMasked ? `
-      <div class="id-masked-alert">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>Privacy Masked: <strong>${item.regNoMasked}</strong></span>
-      </div>
-    ` : '';
-
-    const binBadge = item.binTag ? `<span class="tag">📦 ${item.binTag}</span>` : '';
-    const walkBadge = item.walkingDist ? `<span class="banner-walking-dist">📍 ${item.walkingDist}</span>` : '';
-
-    let actionBtn = '';
-    if (item.status === 'returned') {
-      actionBtn = `<button class="btn btn-sm btn-outline full-width" disabled>✓ Custody Handed Over</button>`;
-    } else if (item.status === 'lost') {
-      actionBtn = `<button class="btn btn-sm btn-outline full-width" onclick="window.matchLostReport('${item.id}')">I Found This!</button>`;
-    } else {
-      actionBtn = `<button class="btn btn-sm btn-primary full-width" onclick="window.openClaimModal('${item.id}')">Claim Item (Verify)</button>`;
-    }
-
-    return `
-      <div class="item-card" data-id="${item.id}">
-        <div class="item-category-banner" style="background:${catBg};">
-          <span class="banner-cat-icon">${catIcon}</span>
-          ${walkBadge}
-        </div>
-
-        <div class="item-card-inner">
-          <div class="item-card-header">
-            <span class="item-badge-status ${badgeClass}">${badgeText}</span>
-            <div style="display:flex; gap:6px; align-items:center;">
-              ${binBadge}
-              <span class="item-id-pill">${item.id}</span>
-            </div>
-          </div>
-
-          <h4 class="item-title">${escapeHtml(item.title)}</h4>
-
-          ${idNotice}
-
-          <div class="item-meta-rows">
-            <div class="meta-row">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span><strong>Location:</strong> ${escapeHtml(item.location)}</span>
-            </div>
-            <div class="meta-row">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span><strong>Logged:</strong> ${escapeHtml(item.date)}</span>
-            </div>
-            <div class="meta-row">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span><strong>Custodian:</strong> ${escapeHtml(item.finderName)}</span>
-            </div>
-          </div>
-
-          <p style="font-size:0.82rem; color:#4b5563; margin-bottom:14px; line-height:1.4;">
-            ${escapeHtml(item.description)}
-          </p>
-
-          <div class="item-card-actions">
-            ${actionBtn}
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function updateFilterCounts() {
-    const cAll = document.getElementById('countAll');
-    const cDesk = document.getElementById('countDesk');
-    const cFinder = document.getElementById('countFinder');
-    const cLost = document.getElementById('countLost');
-    const cReturned = document.getElementById('countReturned');
-
-    if (cAll) cAll.innerText = items.length;
-    if (cDesk) cDesk.innerText = items.filter(i => i.status === 'found-desk').length;
-    if (cFinder) cFinder.innerText = items.filter(i => i.status === 'found-finder').length;
-    if (cLost) cLost.innerText = items.filter(i => i.status === 'lost').length;
-    if (cReturned) cReturned.innerText = items.filter(i => i.status === 'returned').length;
-
-    // Pin badges on map (Authentic LPU 600-Acre Nodes)
-    const pUni = document.getElementById('pinCountUniMall');
-    const pLib = document.getElementById('pinCountLibrary');
-    const pB34 = document.getElementById('pinCountBlock34');
-    const pB32 = document.getElementById('pinCountBlock32');
-    const pB36 = document.getElementById('pinCountBlock36');
-    const pB38 = document.getElementById('pinCountBlock38');
-    const pBH = document.getElementById('pinCountBH');
-    const pGH = document.getElementById('pinCountGH');
-    const pUnipolis = document.getElementById('pinCountUnipolis');
-    const pSports = document.getElementById('pinCountSports');
-
-    if (pUni) pUni.textContent = items.filter(i => i.zone === 'UniMall' && i.status !== 'returned').length;
-    if (pLib) pLib.textContent = items.filter(i => i.zone === 'Central Library' && i.status !== 'returned').length;
-    if (pB34) pB34.textContent = items.filter(i => i.zone === 'Block 34' && i.status !== 'returned').length;
-    if (pB32) pB32.textContent = items.filter(i => i.zone === 'Block 32-33' && i.status !== 'returned').length;
-    if (pB36) pB36.textContent = items.filter(i => i.zone === 'Block 36' && i.status !== 'returned').length;
-    if (pB38) pB38.textContent = items.filter(i => i.zone === 'Block 38' && i.status !== 'returned').length;
-    if (pBH) pBH.textContent = items.filter(i => i.zone === 'Hostels (BH)' && i.status !== 'returned').length;
-    if (pGH) pGH.textContent = items.filter(i => i.zone === 'Hostels (GH)' && i.status !== 'returned').length;
-    if (pUnipolis) pUnipolis.textContent = items.filter(i => i.zone === 'Unipolis / Auditorium' && i.status !== 'returned').length;
-    if (pSports) pSports.textContent = items.filter(i => i.zone === 'Sports / Hospital' && i.status !== 'returned').length;
-  }
-
-  // =========================================================================
-  // Tab Switching & Navigation
-  // =========================================================================
-  window.switchTab = function (tabId) {
-    playChime('click');
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-link').forEach(btn => btn.classList.remove('active'));
-
-    const targetPanel = document.getElementById('tab-' + tabId);
-    if (targetPanel) targetPanel.classList.add('active');
-
-    const activeBtn = Array.from(document.querySelectorAll('.tab-link')).find(btn => 
-      btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)
-    );
-    if (activeBtn) activeBtn.classList.add('active');
-
-    if (tabId === 'map') {
-      renderMapSidebar();
-      renderMapLocationSheet(selectedMapLocation);
-      setupMapTooltips();
-    } else if (tabId === 'kiosk') {
-      renderKioskStation();
-    } else if (tabId === 'karma') {
-      renderKarmaTab();
-    }
-  };
-
-  window.switchDtStage = function (stageId) {
-    playChime('click');
-    document.querySelectorAll('.dt-stage-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.dt-tab-btn').forEach(btn => btn.classList.remove('active'));
-
-    const target = document.getElementById('dt-' + stageId);
-    if (target) target.classList.add('active');
-
-    const clickedBtn = Array.from(document.querySelectorAll('.dt-tab-btn')).find(b => 
-      b.getAttribute('onclick') && b.getAttribute('onclick').includes(stageId)
-    );
-    if (clickedBtn) clickedBtn.classList.add('active');
-  };
-
-  // =========================================================================
-  // Filter Handlers
-  // =========================================================================
-  window.setFilter = function (type, val, element) {
-    playChime('click');
-    currentFilter[type] = val;
-    const parent = element.parentElement;
-    parent.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-    element.classList.add('active');
-    renderItems();
-  };
-
-  window.filterItems = function () {
-    const searchInput = document.getElementById('searchInput');
-    const catSelect = document.getElementById('categorySelect');
-    const zoneSelect = document.getElementById('zoneSelect');
-    const sortSelect = document.getElementById('sortSelect');
-
-    if (searchInput) currentFilter.search = searchInput.value;
-    if (catSelect) currentFilter.category = catSelect.value;
-    if (zoneSelect) currentFilter.zone = zoneSelect.value;
-    if (sortSelect) currentFilter.sort = sortSelect.value;
-
-    renderItems();
-  };
-
-  window.clearSearch = function () {
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-      searchInput.value = '';
-      currentFilter.search = '';
-      renderItems();
-    }
-  };
-
-  window.resetFilters = function () {
-    playChime('click');
-    currentFilter = { status: 'all', category: 'all', zone: 'all', search: '', sort: 'newest' };
-    const searchInput = document.getElementById('searchInput');
-    const catSelect = document.getElementById('categorySelect');
-    const zoneSelect = document.getElementById('zoneSelect');
-
-    if (searchInput) searchInput.value = '';
-    if (catSelect) catSelect.value = 'all';
-    if (zoneSelect) zoneSelect.value = 'all';
-
-    document.querySelectorAll('.filter-chips-row .chip').forEach(c => c.classList.remove('active'));
-    const allChip = document.querySelector('.filter-chips-row .chip[data-val="all"]');
-    if (allChip) allChip.classList.add('active');
-
-    renderItems();
-    showToast('Filters reset to default.');
-  };
-
-  // =========================================================================
-  // Role Switcher
-  // =========================================================================
-  window.switchRole = function (role) {
-    activeRole = role;
-    playChime('click');
-    if (role === 'security') {
-      window.switchTab('kiosk');
-      showToast('Switched to Campus Security Desk Officer Mode');
-    } else if (role === 'faculty') {
-      window.switchTab('case-study');
-      showToast('Switched to INT335 Course Evaluator View');
-    } else if (role === 'finder') {
-      window.openFinderModal();
-      showToast('Switched to Finder Mode: Rapid 30-Second Drop Flow');
-    } else {
-      showToast('Switched to Student Mode: Search & Reclaim Items');
-    }
-  };
-
-  // =========================================================================
-  // Finder Modal & Logic (Addressing Finder Motivation & Friction)
-  // =========================================================================
-  window.openFinderModal = function () {
-    playChime('click');
-    const modal = document.getElementById('finderModal');
-    if (modal) modal.classList.add('show');
-  };
-
-  window.closeFinderModal = function () {
-    const modal = document.getElementById('finderModal');
-    if (modal) modal.classList.remove('show');
-  };
-
-  window.selectFinderCat = function (cat, btn) {
-    playChime('click');
-    document.querySelectorAll('#finderCategoryChips .chip').forEach(c => c.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('finderCategoryInput').value = cat;
-
-    const idHelper = document.getElementById('finderIdHelper');
-    if (idHelper) {
-      idHelper.style.display = (cat === 'id-card') ? 'block' : 'none';
-    }
-  };
-
-  window.previewFinderImage = function (input) {
-    const preview = document.getElementById('finderImagePreview');
-    if (!preview) return;
-    if (input.files && input.files[0]) {
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        preview.style.display = 'block';
-        preview.innerHTML = `
-          <div style="display:flex; align-items:center; gap:10px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:6px 12px;">
-            <img src="${e.target.result}" style="width:40px; height:40px; object-fit:cover; border-radius:4px;">
-            <span style="font-size:0.75rem; color:#166534; font-weight:600;">✓ Photo attached & ready for claim verification</span>
-          </div>
-        `;
-      };
-      reader.readAsDataURL(input.files[0]);
-    }
-  };
-
-  window.submitFoundItem = function (e) {
-    e.preventDefault();
-    const cat = document.getElementById('finderCategoryInput').value;
-    const title = document.getElementById('finderItemTitle').value.trim();
-    const location = document.getElementById('finderLocation').value;
-    const securityQ = document.getElementById('finderSecurityQ').value.trim();
-    const regNo = document.getElementById('finderRegNo').value.trim();
-
-    if (!title || !securityQ) {
-      alert('Please fill out the item name and verification question.');
-      return;
-    }
-
-    // Determine campus zone from location
-    let zone = 'Block 34';
-    if (location.includes('Library')) zone = 'Central Library';
-    else if (location.includes('UniMall')) zone = 'UniMall';
-    else if (location.includes('32-33')) zone = 'Block 32-33';
-    else if (location.includes('Block 36')) zone = 'Block 36';
-    else if (location.includes('Block 38')) zone = 'Block 38';
-    else if (location.includes('Unipolis') || location.includes('Auditorium')) zone = 'Unipolis / Auditorium';
-    else if (location.includes('Sports') || location.includes('Hospital')) zone = 'Sports / Hospital';
-    else if (location.includes('BH') || location.includes('Boys')) zone = 'Hostels (BH)';
-    else if (location.includes('GH') || location.includes('Girls')) zone = 'Hostels (GH)';
-
-    const isDesk = !location.includes('Holding with Finder');
-    const newItemId = 'LPU-' + Math.floor(1000 + Math.random() * 9000);
-    const otp = Math.floor(1000 + Math.random() * 9000).toString();
-
-    let masked = null;
-    if (regNo && regNo.length >= 4) {
-      masked = regNo.substring(0, 4) + '****';
-    }
-
-    const newItem = {
-      id: newItemId,
-      title: title,
-      category: cat,
-      status: isDesk ? 'found-desk' : 'found-finder',
-      location: location,
-      zone: zone,
-      date: 'Just now',
-      description: `Reported via Finder 30s Quick Drop. Deposited at ${location}.`,
-      finderName: 'Good Samaritan (You)',
-      finderType: 'student',
-      regNoMasked: masked,
-      rawRegNo: regNo || null,
-      binTag: isDesk ? 'Bin B-0' + Math.floor(1 + Math.random() * 6) : null,
-      walkingDist: '300m · ~3 min walk',
-      securityQ: securityQ,
-      securityAns: 'Verified by claimant answer',
-      claimStatus: 'open',
-      handoverOtp: otp
+    const categoryIcons = {
+      'id-card': '🆔',
+      'laptop': '💻',
+      'mobile': '📱',
+      'wallet': '👛',
+      'earbuds': '🎧',
+      'books': '📚',
+      'bottles': '🍶',
+      'keys': '🔑',
+      'bag': '🎒',
+      'documents': '📄',
+      'watch': '⌚',
+      'clothing': '👕',
+      'other': '📦'
     };
 
-    items.unshift(newItem);
-    saveState();
+    grid.innerHTML = filtered.map(item => {
+      const icon = categoryIcons[item.category] || '📦';
+      const isLost = item.status === 'lost';
+      const isReturned = item.status === 'returned';
 
-    // Award Karma & Play Sound
-    myKarma += 50;
-    playChime('karma');
-    const karmaDisplay = document.getElementById('myKarmaScore');
-    if (karmaDisplay) karmaDisplay.innerText = myKarma;
+      let statusBadgeClass = 'badge-found-desk';
+      let statusText = 'Found at Desk';
+      if (item.status === 'found-finder') {
+        statusBadgeClass = 'badge-found-finder';
+        statusText = 'With Finder';
+      } else if (item.status === 'lost') {
+        statusBadgeClass = 'badge-lost';
+        statusText = 'Reported Missing';
+      } else if (item.status === 'returned') {
+        statusBadgeClass = 'badge-returned';
+        statusText = 'Recovered & Returned';
+      }
 
-    window.closeFinderModal();
-    document.getElementById('finderForm').reset();
-    renderItems();
+      const possibleMatch = !isLost && !isReturned ? getMatchForFoundItem(item.id) : null;
 
-    showToast(`🎉 Item #${newItemId} logged! You earned +50 Campus Karma points!`);
-
-    checkForMatch(newItem);
-  };
-
-  // =========================================================================
-  // Report Lost Item Modal
-  // =========================================================================
-  window.openLostModal = function () {
-    playChime('click');
-    const modal = document.getElementById('lostModal');
-    if (modal) modal.classList.add('show');
-  };
-
-  window.closeLostModal = function () {
-    const modal = document.getElementById('lostModal');
-    if (modal) modal.classList.remove('show');
-  };
-
-  window.submitLostItem = function (e) {
-    e.preventDefault();
-    const title = document.getElementById('lostItemTitle').value.trim();
-    const cat = document.getElementById('lostCategory').value;
-    const loc = document.getElementById('lostLocation').value;
-    const desc = document.getElementById('lostDescription').value.trim();
-    const regNo = document.getElementById('lostRegNo').value.trim();
-
-    const newItemId = 'LPU-' + Math.floor(1000 + Math.random() * 9000);
-    const masked = regNo.length >= 4 ? regNo.substring(0, 4) + '****' : 'Private';
-
-    const newLost = {
-      id: newItemId,
-      title: title,
-      category: cat,
-      status: 'lost',
-      location: loc,
-      zone: loc,
-      date: 'Just now',
-      description: desc,
-      finderName: `Reported Missing (Reg: ${masked})`,
-      finderType: 'student',
-      regNoMasked: masked,
-      rawRegNo: regNo,
-      binTag: null,
-      walkingDist: 'Near ' + loc,
-      securityQ: 'Missing Report',
-      securityAns: null,
-      claimStatus: 'open',
-      handoverOtp: null
-    };
-
-    items.unshift(newLost);
-    saveState();
-
-    window.closeLostModal();
-    document.getElementById('lostForm').reset();
-    renderItems();
-    playChime('success');
-
-    showToast(`Missing report ${newItemId} broadcasted to 14 campus security desks!`);
-
-    // Run instant match
-    const match = items.find(i => 
-      i.id !== newItemId &&
-      i.status !== 'lost' &&
-      i.status !== 'returned' &&
-      (i.rawRegNo === regNo || (i.category === cat && i.zone === loc))
-    );
-
-    if (match) {
-      setTimeout(() => {
-        playChime('karma');
-        showToast(`🔔 MATCH FOUND! An item matching your description is waiting at ${match.location}!`);
-        addNotification(`Match Found for your lost item!`, `Found item #${match.id} (${match.title}) is at ${match.location}. Click to claim.`);
-      }, 1200);
-    }
-  };
-
-  function checkForMatch(foundItem) {
-    const match = items.find(i => 
-      i.id !== foundItem.id &&
-      i.status === 'lost' &&
-      ( (foundItem.rawRegNo && i.rawRegNo === foundItem.rawRegNo) || 
-        (i.category === foundItem.category && i.zone === foundItem.zone) )
-    );
-
-    if (match) {
-      setTimeout(() => {
-        playChime('karma');
-        showToast(`🎯 Automated Matchmaker: Student with Reg ${match.regNoMasked} was waiting for this! Alert sent.`);
-        addNotification(`Automated Match Alert`, `Found item #${foundItem.id} matched active missing report #${match.id}!`);
-      }, 1000);
-    }
-  }
-
-  // =========================================================================
-  // Verified Claim Flow with Digital Gatepass & QR Code
-  // =========================================================================
-  window.openClaimModal = function (itemId) {
-    playChime('click');
-    const item = items.find(i => i.id === itemId);
-    if (!item) return;
-
-    document.getElementById('claimItemId').value = item.id;
-    document.getElementById('claimItemSubtitle').innerText = `Verifying custody for item ${item.id}: ${item.title}`;
-    document.getElementById('claimChallengeQ').innerText = `"${item.securityQ || 'Describe distinctive marks or contents'}"`;
-
-    const summaryBox = document.getElementById('claimItemSummary');
-    if (summaryBox) {
-      summaryBox.innerHTML = `
-        <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:12px; margin-bottom:14px; font-size:0.84rem;">
-          <div><strong>Item:</strong> ${escapeHtml(item.title)}</div>
-          <div><strong>Current Location:</strong> ${escapeHtml(item.location)}</div>
-          <div><strong>Custodian:</strong> ${escapeHtml(item.finderName)}</div>
-        </div>
-      `;
-    }
-
-    const modal = document.getElementById('claimModal');
-    if (modal) modal.classList.add('show');
-  };
-
-  window.closeClaimModal = function () {
-    const modal = document.getElementById('claimModal');
-    if (modal) modal.classList.remove('show');
-  };
-
-  window.submitClaim = function (e) {
-    e.preventDefault();
-    const itemId = document.getElementById('claimItemId').value;
-    const ans = document.getElementById('claimAnswer').value.trim();
-    const regNo = document.getElementById('claimRegNo').value.trim();
-    const phone = document.getElementById('claimPhone').value.trim();
-
-    const item = items.find(i => i.id === itemId);
-    if (!item) return;
-
-    // Simulate OTP generation
-    const otp = item.handoverOtp || Math.floor(1000 + Math.random() * 9000).toString();
-    item.handoverOtp = otp;
-    item.claimantReg = regNo;
-    item.claimantPhone = phone;
-    item.claimStatus = 'verified';
-
-    saveState();
-    window.closeClaimModal();
-    document.getElementById('claimForm').reset();
-    playChime('claim');
-
-    // Populate Official Digital Gatepass
-    const displayOtp = document.getElementById('displayClaimOtp');
-    const displayLoc = document.getElementById('displayClaimLocation');
-    const displayTitle = document.getElementById('displayClaimTitle');
-    const displayReg = document.getElementById('displayClaimReg');
-    const displayOfficer = document.getElementById('displayClaimOfficer');
-
-    if (displayOtp) displayOtp.innerText = otp;
-    if (displayLoc) displayLoc.innerText = item.location;
-    if (displayTitle) displayTitle.innerText = item.title;
-    if (displayReg) displayReg.innerText = regNo;
-    if (displayOfficer) displayOfficer.innerText = item.finderName;
-
-    // Draw Real Canvas QR Code
-    const qrData = `LPU-PASS:${item.id}:OTP-${otp}:REG-${regNo}`;
-    generateQrOnCanvas('claimQrCanvas', qrData);
-
-    const successModal = document.getElementById('claimSuccessModal');
-    if (successModal) successModal.classList.add('show');
-
-    showToast('🎉 Claim verified! Digital Handover Gatepass issued.');
-  };
-
-  window.closeClaimSuccessModal = function () {
-    const modal = document.getElementById('claimSuccessModal');
-    if (modal) modal.classList.remove('show');
-  };
-
-  window.printPass = function () {
-    window.print();
-  };
-
-  // =========================================================================
-  // Interactive Map Controls (Zoom, Pan, Walking Route, Tooltip)
-  // =========================================================================
-  window.zoomMap = function (delta) {
-    playChime('click');
-    currentMapZoom = Math.min(Math.max(0.8, currentMapZoom + delta), 2.2);
-    const svg = document.getElementById('campusMapSvg');
-    if (svg) {
-      svg.style.transform = `scale(${currentMapZoom})`;
-      svg.style.transformOrigin = 'center center';
-    }
-  };
-
-  window.resetMapZoom = function () {
-    playChime('click');
-    currentMapZoom = 1;
-    const svg = document.getElementById('campusMapSvg');
-    if (svg) {
-      svg.style.transform = 'scale(1)';
-    }
-  };
-
-  window.toggleWalkingRoute = function () {
-    routeVisible = !routeVisible;
-    const svg = document.getElementById('campusMapSvg');
-    if (!svg) return;
-
-    let existingRoute = document.getElementById('walkingRouteGroup');
-    if (existingRoute) existingRoute.remove();
-
-    if (routeVisible) {
-      playChime('karma');
-      const routeG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      routeG.setAttribute('id', 'walkingRouteGroup');
-      routeG.innerHTML = `
-        <path d="M 335 390 L 550 390 L 550 145" fill="none" stroke="#f37021" stroke-width="4.5" stroke-linecap="round" class="walking-route-path" />
-        <circle cx="335" cy="390" r="8" fill="#0b2545" stroke="#ffffff" stroke-width="2.5" />
-        <circle cx="550" cy="145" r="8" fill="#10b981" stroke="#ffffff" stroke-width="2.5" />
-        <rect x="400" y="270" width="180" height="28" rx="14" fill="#1c1c1c" filter="url(#shadow)" />
-        <text x="490" y="288" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🚶 380m · ~4.5 mins walk</text>
-      `;
-      svg.appendChild(routeG);
-      showToast('📍 Walking Route: Block 34 (You) ➔ Central Library (380m · ~4.5 mins)');
-    } else {
-      playChime('click');
-      showToast('Walking route overlay cleared');
-    }
-  };
-
-  function setupMapTooltips() {
-    const tooltip = document.getElementById('mapFloatingTooltip');
-    const buildings = document.querySelectorAll('.map-building');
-    const container = document.querySelector('.interactive-map-wrapper');
-    if (!tooltip || !container) return;
-
-    const buildingData = {
-      'Block 34': { name: 'Block 34 (Full Stack Dev & CSE)', desk: 'Subhash Kumar (Lead Officer)', hours: '08:00 AM – 08:00 PM', items: '5 Items in Custody' },
-      'Central Library': { name: 'Central Library Knowledge Quad', desk: 'Mrs. Rekha Devi (Helpdesk)', hours: '24/7 Reading / Desk: 08:00 AM – 10:00 PM', items: '8 Items in Custody' },
-      'UniMall': { name: 'UniMall Central & Food Plaza', desk: 'Harpreet Singh (Information Kiosk)', hours: '09:00 AM – 11:00 PM', items: '6 Items in Custody' },
-      'Block 32-33': { name: 'Block 32 & 33 (Engineering & Robotics)', desk: 'Gurpreet Singh', hours: '08:30 AM – 06:00 PM', items: '3 Items in Custody' },
-      'Block 36': { name: 'Block 36 (Mittal School of Business)', desk: 'Surjit Lal', hours: '08:30 AM – 06:30 PM', items: '3 Items in Custody' },
-      'Block 38': { name: 'Block 38 (Law & Architecture)', desk: 'Balwinder Kaur', hours: '08:30 AM – 06:00 PM', items: '2 Items in Custody' },
-      'Hostels (BH)': { name: 'Boys Hostels Sector (BH-1 to BH-8)', desk: 'Wardens & Mess Desks', hours: '24/7 Security Cabin', items: '4 Items in Custody' },
-      'Hostels (GH)': { name: 'Girls Hostels Precinct (GH Complex)', desk: 'Sister Sunita & Gate Officers', hours: '24/7 Security Gate', items: '2 Items in Custody' },
-      'Unipolis / Auditorium': { name: 'Unipolis & Mittal Auditorium', desk: 'Rajinder Pal (Gate 1 Post)', hours: '08:00 AM – 09:00 PM', items: '2 Items in Custody' },
-      'Sports / Hospital': { name: 'Indoor Sports Arena & UniHospital', desk: 'Emergency & Front Desk', hours: '24/7 Hospital / Sports: 06:00 AM – 09:00 PM', items: '1 Item in Custody' }
-    };
-
-    buildings.forEach(b => {
-      b.addEventListener('mouseenter', function () {
-        const onclickAttr = b.getAttribute('onclick') || '';
-        for (const [key, val] of Object.entries(buildingData)) {
-          if (onclickAttr.includes(key)) {
-            tooltip.innerHTML = `
-              <strong>${val.name}</strong><br>
-              <span style="color:#fb923c;">Desk: ${val.desk}</span><br>
-              <span style="font-size:0.72rem; color:#cbd5e1;">⏰ ${val.hours}</span><br>
-              <span style="color:#34d399; font-weight:700;">📦 ${val.items}</span>
-            `;
-            tooltip.style.display = 'block';
-            break;
-          }
-        }
-      });
-
-      b.addEventListener('mousemove', function (e) {
-        const rect = container.getBoundingClientRect();
-        tooltip.style.left = (e.clientX - rect.left + 15) + 'px';
-        tooltip.style.top = (e.clientY - rect.top + 15) + 'px';
-      });
-
-      b.addEventListener('mouseleave', function () {
-        tooltip.style.display = 'none';
-      });
-    });
-  }
-
-  // =========================================================================
-  // Interactive Map Sidebar & Location Inspector
-  // =========================================================================
-  function renderMapSidebar() {
-    const list = document.getElementById('dropDeskList');
-    if (!list) return;
-
-    list.innerHTML = DESK_LOCATIONS.map(desk => {
-      const liveCount = items.filter(i => i.zone === desk.zone && i.status !== 'returned').length;
-      const isSelected = selectedMapLocation === desk.zone;
       return `
-        <div class="desk-item-card ${isSelected ? 'selected' : ''}" onclick="window.selectMapZone('${desk.zone}')">
-          <div class="desk-name">${desk.name}</div>
-          <div class="desk-officer">Officer: ${desk.officer}</div>
-          <span class="desk-stat-badge">📦 ${liveCount} items waiting for owners</span>
+        <div class="item-card" data-item-id="${item.id}">
+          <div class="item-card-top">
+            <div class="category-icon-badge cat-${item.category}">${icon}</div>
+            <span class="status-badge-pill ${statusBadgeClass}">${statusText}</span>
+          </div>
+          <div class="item-card-body">
+            <h4 class="item-title">${escapeHtml(item.title)}</h4>
+            <p class="item-desc">${escapeHtml(item.description || 'No description provided.')}</p>
+            <div class="item-metadata-list">
+              <div class="meta-row">
+                <span>📍</span>
+                <span><strong>Location:</strong> ${escapeHtml(item.location)}</span>
+              </div>
+              <div class="meta-row">
+                <span>🕒</span>
+                <span><strong>Reported:</strong> ${escapeHtml(item.date)}</span>
+              </div>
+              ${item.binTag ? `
+                <div class="meta-row">
+                  <span>🗄️</span>
+                  <span><strong>Storage Desk:</strong> <span style="color:var(--lpu-orange); font-weight:700;">${escapeHtml(item.binTag)}</span></span>
+                </div>
+              ` : ''}
+              ${item.regNoMasked ? `
+                <div class="meta-row">
+                  <span>🛡️</span>
+                  <span><strong>Student ID:</strong> ${escapeHtml(item.regNoMasked)}</span>
+                </div>
+              ` : ''}
+            </div>
+            ${possibleMatch ? `
+              <div class="possible-match-banner">
+                <span>⚡</span>
+                <span><strong>${possibleMatch.score}% Possible Match:</strong> Matches student lost report</span>
+              </div>
+            ` : ''}
+          </div>
+          <div class="item-card-footer">
+            <button class="btn-card-action btn-card-view" onclick="window.viewItemDetails('${item.id}')">
+              <span>View Details</span>
+            </button>
+            ${!isReturned ? (
+              isLost ? `
+                <button class="btn-card-action btn-card-claim" onclick="window.openFinderForLost('${item.id}')" style="background:#10b981;">
+                  <span>I Found This!</span>
+                </button>
+              ` : `
+                <button class="btn-card-action btn-card-claim" onclick="window.openClaimModal('${item.id}')">
+                  <span>Claim Item</span>
+                </button>
+              `
+            ) : `
+              <button class="btn-card-action btn-card-view" style="color:#059669; font-weight:700;" disabled>
+                <span>✓ Recovered</span>
+              </button>
+            `}
+          </div>
         </div>
       `;
     }).join('');
   }
 
-  window.selectMapZone = function (zoneName) {
-    playChime('click');
-    selectedMapLocation = zoneName;
-    renderMapSidebar();
-    renderMapLocationSheet(zoneName);
-  };
-
-  function renderMapLocationSheet(zoneName) {
-    const title = document.getElementById('sheetLocationTitle');
-    const subtitle = document.getElementById('sheetLocationSubtitle');
-    const scrollBox = document.getElementById('sheetItemsScroll');
-
-    if (title) title.innerText = zoneName + ' Drop Center';
-    if (subtitle) subtitle.innerText = `Active items deposited at this campus location:`;
-
-    const zoneItems = items.filter(i => i.zone === zoneName);
-
-    if (!scrollBox) return;
-    if (zoneItems.length === 0) {
-      scrollBox.innerHTML = `<div style="font-size:0.82rem; color:#64748b; padding:10px;">No items currently awaiting claim at this zone.</div>`;
-      return;
-    }
-
-    scrollBox.innerHTML = zoneItems.map(item => `
-      <div class="mini-item-card">
-        <strong>${escapeHtml(item.title)}</strong>
-        <span style="font-size:0.75rem; color:#64748b; display:block; margin:4px 0;">ID: ${item.id} · ${item.date}</span>
-        <button class="btn btn-sm btn-outline" style="width:100%; margin-top:6px;" onclick="window.openClaimModal('${item.id}')">Claim</button>
-      </div>
-    `).join('');
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag] || tag));
   }
 
-  window.viewItemsAtSelectedLocation = function () {
-    window.switchTab('board');
-    const zoneSelect = document.getElementById('zoneSelect');
-    if (zoneSelect) {
-      zoneSelect.value = selectedMapLocation;
-      window.filterItems();
-    }
-  };
-
-  // =========================================================================
-  // Security Desk Kiosk Station Logic
-  // =========================================================================
-  function renderKioskStation() {
-    const binGrid = document.getElementById('kioskBinGrid');
-    if (!binGrid) return;
-
-    const bins = [
-      { id: 'Bin A-01', count: 2 },
-      { id: 'Bin A-02', count: 1 },
-      { id: 'Bin A-03', count: 0 },
-      { id: 'Bin B-01', count: 4 },
-      { id: 'Bin B-02', count: 3 },
-      { id: 'Bin B-03', count: 1 }
-    ];
-
-    binGrid.innerHTML = bins.map(b => `
-      <div class="bin-box ${b.count > 0 ? 'occupied' : ''}">
-        <div class="bin-number">${b.id}</div>
-        <div class="bin-count">${b.count > 0 ? b.count + ' Items stored' : 'Empty'}</div>
-      </div>
-    `).join('');
-
-    const totalDesk = document.getElementById('kioskTotalItemsInDesk');
-    if (totalDesk) {
-      totalDesk.innerText = items.filter(i => i.status === 'found-desk').length;
-    }
-  }
-
-  window.kioskLookupItem = function () {
-    const input = document.getElementById('kioskItemId');
-    const id = input ? input.value.trim().toUpperCase() : '';
-    const resultBox = document.getElementById('kioskItemDetailsBox');
-
-    if (!id) {
-      alert('Please enter an Item ID like LPU-8821');
-      return;
-    }
-
-    const item = items.find(i => i.id.toUpperCase() === id);
-    if (!item) {
-      resultBox.classList.remove('hidden');
-      resultBox.innerHTML = `<span style="color:#ef4444;">No item found with ID ${id}.</span>`;
-      return;
-    }
-
+  // Filter Event Handlers
+  window.setFilter = function (type, val, element) {
     playChime('click');
-    resultBox.classList.remove('hidden');
-    resultBox.innerHTML = `
-      <div style="font-weight:700; color:#1c1c1c; margin-bottom:4px;">${escapeHtml(item.title)}</div>
-      <div><strong>Status:</strong> ${item.status} | <strong>Assigned Storage:</strong> ${item.binTag || 'Not binned'}</div>
-      <div><strong>Verification Question:</strong> "${item.securityQ}"</div>
-      <div style="margin-top:6px; font-size:0.78rem; color:#64748b;">Expected Claim OTP: <strong>${item.handoverOtp || 'Not set'}</strong></div>
-    `;
+    activeFilters[type] = val;
 
-    if (item.rawRegNo) {
-      document.getElementById('kioskStudentReg').value = item.rawRegNo;
-    }
-  };
-
-  window.kioskCompleteHandover = function () {
-    const input = document.getElementById('kioskItemId');
-    const id = input ? input.value.trim().toUpperCase() : '';
-    const regNo = document.getElementById('kioskStudentReg').value.trim();
-    const otp = document.getElementById('kioskHandoverOtp').value.trim();
-
-    if (!id || !regNo || !otp) {
-      alert('Please complete all 3 verification fields.');
-      return;
+    if (type === 'status') {
+      document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active', 'lost-active', 'found-active', 'matched-active'));
+      if (element) {
+        element.classList.add('active');
+        if (val === 'lost') element.classList.add('lost-active');
+        if (val === 'found') element.classList.add('found-active');
+        if (val === 'matched') element.classList.add('matched-active');
+      }
+    } else if (type === 'category') {
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      if (element) element.classList.add('active');
     }
 
-    const item = items.find(i => i.id.toUpperCase() === id);
-    if (!item) {
-      alert('Item not found.');
-      return;
-    }
-
-    if (item.handoverOtp && item.handoverOtp !== otp) {
-      alert('❌ Invalid Handover OTP. Student must provide the 4-digit OTP shown in their claim screen.');
-      return;
-    }
-
-    // Mark as returned
-    item.status = 'returned';
-    item.claimStatus = 'returned';
-    saveState();
-    playChime('success');
-
-    showToast(`✅ Handover verified! Item ${item.id} released to student ${regNo}. Custody logged.`);
-
-    document.getElementById('kioskItemId').value = '';
-    document.getElementById('kioskStudentReg').value = '';
-    document.getElementById('kioskHandoverOtp').value = '';
-    document.getElementById('kioskItemDetailsBox').classList.add('hidden');
-
-    renderKioskStation();
     renderItems();
   };
 
-  window.kioskGeneratePhysicalTag = function () {
-    const binNo = 'BIN-' + Math.floor(10 + Math.random() * 90);
+  window.handleSearchInput = function (query) {
+    activeFilters.search = query;
+    renderItems();
+  };
+
+  window.handleLocationFilter = function (loc) {
+    activeFilters.location = loc;
+    renderItems();
+  };
+
+  window.handleSortChange = function (sortVal) {
+    activeFilters.sort = sortVal;
+    renderItems();
+  };
+
+  function syncFilterUI() {
+    document.querySelectorAll('.status-btn').forEach(btn => {
+      btn.classList.remove('active', 'lost-active', 'found-active', 'matched-active');
+      if (btn.textContent.trim().toLowerCase().includes('all items')) {
+        btn.classList.add('active');
+      }
+    });
+    document.querySelectorAll('.cat-chip').forEach(c => {
+      c.classList.remove('active');
+      if (c.textContent.trim().toLowerCase().includes('all categories')) {
+        c.classList.add('active');
+      }
+    });
+    const searchInput = document.querySelector('.search-input-box input');
+    if (searchInput) searchInput.value = '';
+    const locSelect = document.querySelector('.search-bar-row .filter-select');
+    if (locSelect) locSelect.value = 'all';
+  }
+
+  // =========================================================================
+  // Tab Switching Engine
+  // =========================================================================
+  window.switchTab = function (tabId) {
     playChime('click');
-    alert(`🏷️ Generated Printable QR Tag for ${binNo} at Block 34 Helpdesk. Ready for physical bin label sticker.`);
+    currentTab = tabId;
+
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-link').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.nav-link-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.drawer-link-btn').forEach(btn => btn.classList.remove('active'));
+
+    const targetPanel = document.getElementById(`tab-${tabId}`);
+    if (targetPanel) targetPanel.classList.add('active');
+
+    // Highlight desktop links
+    const desktopLink = document.querySelector(`.nav-link-btn[onclick*="'${tabId}'"]`);
+    if (desktopLink) desktopLink.classList.add('active');
+
+    // Highlight tabs bar
+    const tabBtn = document.querySelector(`.tab-link[onclick*="'${tabId}'"]`);
+    if (tabBtn) tabBtn.classList.add('active');
+
+    // Highlight mobile drawer links
+    const drawerLink = document.querySelector(`.drawer-link-btn[onclick*="'${tabId}'"]`);
+    if (drawerLink) drawerLink.classList.add('active');
+
+    window.closeMobileDrawer();
+
+    // Tab-specific initializations
+    if (tabId === 'map') {
+      setTimeout(initCampusMap, 150);
+    } else if (tabId === 'matches') {
+      renderMatchCenter();
+    } else if (tabId === 'student-dashboard') {
+      renderStudentDashboard();
+    } else if (tabId === 'admin-dashboard') {
+      renderAdminDashboard();
+    }
+
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   // =========================================================================
-  // Finder Karma & Rewards Tab Logic
+  // REAL INTERACTIVE LPU CAMPUS MAP (LEAFLET.JS ENGINE)
   // =========================================================================
-  function renderKarmaTab() {
-    const list = document.getElementById('leaderboardList');
-    if (!list) return;
+  const LPU_CENTER = [31.2554, 75.7050]; // Lovely Professional University Phagwara
 
-    list.innerHTML = LEADERBOARD_USERS.map((u, idx) => `
-      <div class="leader-row">
-        <div class="leader-left">
-          <div class="leader-rank">#${idx + 1}</div>
-          <div class="leader-avatar">${u.name.substring(0, 2).toUpperCase()}</div>
-          <div>
-            <div class="leader-name">${u.name}</div>
-            <div class="leader-badge">${u.branch} · ${u.badge}</div>
+  function initCampusMap() {
+    const mapContainer = document.getElementById('leafletCampusMap');
+    if (!mapContainer) return;
+
+    // Check if Leaflet is loaded from CDN
+    if (typeof L === 'undefined') {
+      console.warn('Leaflet.js CDN not available. Initializing high-fidelity fallback vector map.');
+      renderFallbackSvgMap();
+      return;
+    }
+
+    if (leafletMap) {
+      leafletMap.invalidateSize();
+      return;
+    }
+
+    try {
+      leafletMap = L.map('leafletCampusMap', {
+        center: LPU_CENTER,
+        zoom: 16,
+        minZoom: 14,
+        maxZoom: 19,
+        zoomControl: false
+      });
+
+      // OpenStreetMap Tiles
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> · Lovely Professional University',
+        maxZoom: 19
+      }).addTo(leafletMap);
+
+      // Add Zoom Control at bottom right
+      L.control.zoom({ position: 'bottomright' }).addTo(leafletMap);
+
+      markerGroup = L.layerGroup().addTo(leafletMap);
+      renderMapMarkers();
+      renderMapSidebar();
+      setupMapSearchAutocomplete();
+    } catch (err) {
+      console.error('Error initializing Leaflet map:', err);
+      renderFallbackSvgMap();
+    }
+  }
+
+  function getCategoryPinColor(cat) {
+    switch (cat) {
+      case 'Academic Blocks': return '#f37021'; // LPU Orange
+      case 'Central Library': return '#6366f1'; // Indigo
+      case 'Boys Hostels': return '#3b82f6'; // Blue
+      case 'Girls Hostels': return '#ec4899'; // Rose
+      case 'Food Courts': return '#10b981'; // Emerald
+      case 'Mess': return '#f59e0b'; // Amber
+      case 'Administration': return '#0f172a'; // Navy
+      case 'Sports Facilities': return '#06b6d4'; // Cyan
+      case 'Auditorium': return '#8b5cf6'; // Purple
+      case 'Medical Facilities': return '#ef4444'; // Red
+      case 'Main Gates': return '#64748b'; // Slate
+      case 'Parking': return '#7c3aed'; // Violet
+      default: return '#64748b';
+    }
+  }
+
+  function getCategoryPinIcon(cat) {
+    switch (cat) {
+      case 'Academic Blocks': return '🎓';
+      case 'Central Library': return '📚';
+      case 'Boys Hostels': return '🏢';
+      case 'Girls Hostels': return '🏡';
+      case 'Food Courts': return '🍽️';
+      case 'Mess': return '🍲';
+      case 'Administration': return '🏛️';
+      case 'Sports Facilities': return '⚽';
+      case 'Auditorium': return '🎭';
+      case 'Medical Facilities': return '🏥';
+      case 'Main Gates': return '🚪';
+      case 'Parking': return '🅿️';
+      default: return '📍';
+    }
+  }
+
+  function renderMapMarkers() {
+    if (!leafletMap || !markerGroup) return;
+    markerGroup.clearLayers();
+
+    buildings.forEach(bld => {
+      if (activeMapCategory !== 'all' && bld.category !== activeMapCategory) {
+        return;
+      }
+
+      // Check how many active lost/found items exist in this building
+      const activeItemsAtBuilding = items.filter(it => it.buildingId === bld.id && it.status !== 'returned');
+      const itemCount = activeItemsAtBuilding.length;
+      const hasActiveItems = itemCount > 0;
+      const pinColor = getCategoryPinColor(bld.category);
+      const iconSymbol = getCategoryPinIcon(bld.category);
+
+      const customIcon = L.divIcon({
+        className: 'custom-lpu-pin-wrapper',
+        html: `
+          <div class="custom-lpu-pin" title="${escapeHtml(bld.name)}">
+            ${hasActiveItems ? '<div class="pin-active-pulse"></div>' : ''}
+            <div class="pin-marker-body" style="background:${pinColor};">
+              <span class="pin-marker-icon">${iconSymbol}</span>
+            </div>
+            ${itemCount > 0 ? `<span class="pin-count-badge">${itemCount}</span>` : ''}
+          </div>
+        `,
+        iconSize: [36, 36],
+        iconAnchor: [18, 36],
+        popupAnchor: [0, -32]
+      });
+
+      const marker = L.marker([bld.lat, bld.lng], { icon: customIcon });
+
+      const popupHtml = `
+        <div class="building-popup-card">
+          <div class="popup-building-title">${escapeHtml(bld.name)}</div>
+          <span class="popup-verified-tag">✓ ${escapeHtml(bld.status || 'Verified Campus Landmark')}</span>
+          <p class="popup-desc">${escapeHtml(bld.description || 'Authentic campus location at Lovely Professional University.')}</p>
+          <div class="popup-items-count">📦 ${itemCount} Active Items Reported Here</div>
+          <div class="popup-btn-group">
+            <button class="popup-action-btn btn-popup-select" onclick="window.selectLocationForReport('${bld.id}')">
+              📍 Select for Report
+            </button>
+            <button class="popup-action-btn btn-popup-items" onclick="window.filterItemsByBuilding('${bld.id}')">
+              🔎 View Items Here
+            </button>
           </div>
         </div>
-        <div class="leader-points">${u.points} Karma pts</div>
+      `;
+
+      marker.bindPopup(popupHtml);
+      marker.on('click', () => {
+        playChime('click');
+        inspectBuilding(bld.id);
+      });
+
+      markerGroup.addLayer(marker);
+    });
+  }
+
+  window.filterMapCategory = function (cat, btnElement) {
+    playChime('click');
+    activeMapCategory = cat;
+
+    document.querySelectorAll('.map-cat-btn').forEach(btn => btn.classList.remove('active'));
+    if (btnElement) btnElement.classList.add('active');
+
+    renderMapMarkers();
+  };
+
+  window.resetCampusMap = function () {
+    playChime('click');
+    if (leafletMap) {
+      leafletMap.setView(LPU_CENTER, 16);
+      if (routePolyline) {
+        leafletMap.removeLayer(routePolyline);
+        routePolyline = null;
+      }
+      showToast('🗺️ Map Reset to LPU Campus Centre');
+    }
+  };
+
+  window.toggleMapFullscreen = function () {
+    playChime('click');
+    const container = document.getElementById('leafletCampusMap');
+    if (!container) return;
+
+    if (!document.fullscreenElement) {
+      container.requestFullscreen().catch(err => console.warn(err));
+    } else {
+      document.exitFullscreen().catch(err => console.warn(err));
+    }
+    setTimeout(() => {
+      if (leafletMap) leafletMap.invalidateSize();
+    }, 200);
+  };
+
+  window.toggleWalkingRoute = function () {
+    playChime('karma');
+    if (!leafletMap) return;
+
+    if (routePolyline) {
+      leafletMap.removeLayer(routePolyline);
+      routePolyline = null;
+      showToast('Walking route overlay cleared');
+      return;
+    }
+
+    // Walking path from Block 34 to Central Library (380m)
+    const routeCoords = [
+      [31.2562, 75.7046], // Block 34
+      [31.2558, 75.7050],
+      [31.2552, 75.7055],
+      [31.2550, 75.7058]  // Central Library
+    ];
+
+    routePolyline = L.polyline(routeCoords, {
+      color: '#f37021',
+      weight: 5,
+      opacity: 0.85,
+      dashArray: '8, 8'
+    }).addTo(leafletMap);
+
+    leafletMap.fitBounds(routePolyline.getBounds(), { padding: [50, 50] });
+    showToast('📍 Walking Route: Block 34 CSE ➔ Central Library (380m · ~4.5 mins)');
+  };
+
+  function setupMapSearchAutocomplete() {
+    const input = document.getElementById('mapSearchInput');
+    const popover = document.getElementById('mapSuggestionsPopover');
+    if (!input || !popover) return;
+
+    input.addEventListener('input', function () {
+      const q = this.value.toLowerCase().trim();
+      if (!q) {
+        popover.classList.remove('show');
+        return;
+      }
+
+      const matches = buildings.filter(b => 
+        b.name.toLowerCase().includes(q) ||
+        (b.block && b.block.toLowerCase().includes(q)) ||
+        b.category.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        popover.innerHTML = `<div style="padding:12px; font-size:0.8rem; color:var(--text-muted); text-align:center;">No campus building found</div>`;
+      } else {
+        popover.innerHTML = matches.map(m => `
+          <div class="suggestion-item" onclick="window.selectMapSuggestion('${m.id}')">
+            <div>
+              <strong>${escapeHtml(m.name)}</strong>
+              <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(m.category)} · ${escapeHtml(m.block || '')}</div>
+            </div>
+            <span style="font-size:0.75rem; color:var(--lpu-orange); font-weight:700;">Fly to ➔</span>
+          </div>
+        `).join('');
+      }
+      popover.classList.add('show');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.map-search-row')) {
+        popover.classList.remove('show');
+      }
+    });
+  }
+
+  window.selectMapSuggestion = function (buildingId) {
+    const bld = buildings.find(b => b.id === buildingId);
+    const popover = document.getElementById('mapSuggestionsPopover');
+    if (popover) popover.classList.remove('show');
+    if (!bld || !leafletMap) return;
+
+    playChime('click');
+    leafletMap.flyTo([bld.lat, bld.lng], 18, { duration: 1.2 });
+
+    // Open popup
+    if (markerGroup) {
+      markerGroup.eachLayer(layer => {
+        if (layer.getLatLng && layer.getLatLng().lat === bld.lat && layer.getLatLng().lng === bld.lng) {
+          layer.openPopup();
+        }
+      });
+    }
+
+    inspectBuilding(buildingId);
+    showToast(`📍 Focused on: ${bld.name}`);
+  };
+
+  function inspectBuilding(buildingId) {
+    const bld = buildings.find(b => b.id === buildingId);
+    const inspector = document.getElementById('buildingInspector');
+    if (!bld || !inspector) return;
+
+    const bldItems = items.filter(it => it.buildingId === bld.id);
+
+    inspector.innerHTML = `
+      <div class="inspector-name">${escapeHtml(bld.name)}</div>
+      <div class="inspector-block">${escapeHtml(bld.category)} · ${escapeHtml(bld.block || 'General')}</div>
+      <div class="inspector-details">
+        <p>${escapeHtml(bld.description)}</p>
+        <div style="margin-top:8px; font-size:0.75rem; color:#059669; font-weight:700;">
+          ✓ ${escapeHtml(bld.status)}
+        </div>
+        <div style="margin-top:4px; font-size:0.72rem; color:var(--text-muted);">
+          Coordinates: ${bld.lat.toFixed(4)}° N, ${bld.lng.toFixed(4)}° E
+        </div>
+      </div>
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-color);">
+        <strong style="font-size:0.8rem; color:var(--navy-heading);">Active Reports at this Desk (${bldItems.length}):</strong>
+        ${bldItems.length === 0 ? '<p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">No active lost or found items at this desk.</p>' : `
+          <ul style="margin-top:6px; padding-left:16px; font-size:0.75rem; color:var(--text-body);">
+            ${bldItems.map(it => `<li><strong>${escapeHtml(it.title)}</strong> (${it.status === 'lost' ? 'Lost' : 'Found'})</li>`).join('')}
+          </ul>
+        `}
+      </div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="popup-action-btn btn-popup-select" onclick="window.selectLocationForReport('${bld.id}')">
+          📍 Select for Report
+        </button>
+        <button class="popup-action-btn btn-popup-items" onclick="window.filterItemsByBuilding('${bld.id}')">
+          View Items
+        </button>
+      </div>
+    `;
+  }
+
+  function renderMapSidebar() {
+    const inspector = document.getElementById('buildingInspector');
+    if (inspector && buildings.length > 0) {
+      inspectBuilding('bld-04'); // Default to Block 34
+    }
+  }
+
+  window.selectLocationForReport = function (buildingId) {
+    selectedReportLocationId = buildingId;
+    playChime('click');
+    const bld = buildings.find(b => b.id === buildingId);
+    showToast(`📍 Selected ${bld ? bld.name : 'Campus Building'} for Report`);
+    window.openFoundModal(buildingId);
+  };
+
+  window.filterItemsByBuilding = function (buildingId) {
+    playChime('click');
+    activeFilters.location = buildingId;
+    window.switchTab('board');
+    renderItems();
+  };
+
+  // Fallback vector map in case Leaflet CDN is offline
+  function renderFallbackSvgMap() {
+    const container = document.getElementById('leafletCampusMap');
+    if (!container) return;
+    container.innerHTML = `
+      <div class="fallback-svg-map" style="padding: 24px; text-align: center; justify-content: center; align-items: center;">
+        <div style="font-size: 2.5rem; margin-bottom: 8px;">🗺️</div>
+        <h4 style="font-size: 1.2rem; font-weight: 800; color: var(--navy-heading);">LPU Campus Interactive Directory</h4>
+        <span style="display:inline-block; margin:6px 0 16px; padding:3px 10px; background:#ffedd5; color:#c2410c; border-radius:var(--radius-full); font-size:0.75rem; font-weight:700;">
+          Offline Vector Mode · OpenStreetMap Ready
+        </span>
+        <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 480px; margin-bottom: 16px;">
+          All 25 official LPU campus blocks and security drop-desks are verified and interactive below. Connect to the internet to stream real-time OpenStreetMap street tiles.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; max-height:280px; overflow-y:auto; width:100%; max-width:680px;">
+          ${buildings.map(b => `
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:10px 14px; text-align:left; cursor:pointer; flex: 1 1 200px;" onclick="window.selectMapSuggestion('${b.id}')">
+              <strong style="font-size:0.84rem; color:var(--navy-heading); display:block;">${escapeHtml(b.name)}</strong>
+              <span style="font-size:0.72rem; color:var(--lpu-orange); font-weight:700;">${escapeHtml(b.category)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    renderMapSidebar();
+  }
+
+  // =========================================================================
+  // MATCH CENTER TAB
+  // =========================================================================
+  function renderMatchCenter() {
+    const grid = document.getElementById('matchCenterGrid');
+    if (!grid) return;
+
+    const matches = calculatePossibleMatches();
+
+    if (matches.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1; text-align:center; padding:48px 20px; background:var(--bg-card); border-radius:var(--radius-xl); border:1px dashed var(--border-color);">
+          <div style="font-size:2.2rem; margin-bottom:10px;">⚡</div>
+          <h4 style="font-weight:700; color:var(--navy-heading);">No Automatic Potential Matches Detected</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); max-width:460px; margin:6px auto 16px;">The platform continuously correlates lost and found reports. New matches will appear automatically as items are reported across campus.</p>
+          <button class="btn btn-report-gradient" onclick="window.openLostModal()">Report Missing Item</button>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = matches.map(match => `
+      <div class="match-pair-card">
+        <div class="match-score-strip">
+          <span class="match-score-badge">⚡ ${match.score}% Correlation Score</span>
+          <span style="font-size:0.74rem; color:var(--text-muted);">Algorithmic Prediction</span>
+        </div>
+        <div class="side-by-side-compare">
+          <div class="compare-col">
+            <span class="col-tag lost-tag">🔴 Reported Missing</span>
+            <div class="col-item-title">${escapeHtml(match.lost.title)}</div>
+            <div class="col-meta">📍 ${escapeHtml(match.lost.location)}</div>
+            <div class="col-meta">🕒 ${escapeHtml(match.lost.date)}</div>
+          </div>
+          <div class="compare-col">
+            <span class="col-tag found-tag">🟢 Found & Waiting</span>
+            <div class="col-item-title">${escapeHtml(match.found.title)}</div>
+            <div class="col-meta">📍 ${escapeHtml(match.found.location)}</div>
+            <div class="col-meta">🕒 ${escapeHtml(match.found.date)}</div>
+          </div>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted); background:var(--bg-alt); padding:8px 12px; border-radius:var(--radius-sm);">
+          <strong>Match Factors:</strong> ${match.reasons.join(' · ')}
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-card-action btn-card-claim" onclick="window.openClaimModal('${match.found.id}')">
+            <span>Verify & Claim Found Item</span>
+          </button>
+          <button class="btn-card-action btn-card-view" onclick="window.viewItemDetails('${match.found.id}')">
+            <span>Inspect Details</span>
+          </button>
+        </div>
       </div>
     `).join('');
   }
 
-  window.claimVoucher = function (voucherName) {
-    if (myKarma < 60) {
-      alert('You need at least 60 Campus Karma points to redeem this incentive.');
+  // =========================================================================
+  // MULTI-STEP REPORTING MODALS (LOST & FOUND WORKFLOWS)
+  // =========================================================================
+  window.openLostModal = function () {
+    playChime('click');
+    window.lostFormStep = 1;
+    lostUploadedImage = null;
+    updateLostStepUI();
+    populateLocationDropdown('lostBlockSelect');
+    const modal = document.getElementById('reportLostModal');
+    if (modal) modal.classList.add('show');
+    setTimeout(() => {
+      const el = document.getElementById('lostTitle');
+      if (el) el.focus();
+    }, 150);
+  };
+
+  window.closeLostModal = function () {
+    const modal = document.getElementById('reportLostModal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.goToLostStep = function (step) {
+    if (step < 1 || step > 3) return;
+    if (step > 1) {
+      const title = document.getElementById('lostTitle') ? document.getElementById('lostTitle').value.trim() : '';
+      if (!title) {
+        showToast('⚠️ Please enter the item name first');
+        const el = document.getElementById('lostTitle');
+        if (el) el.focus();
+        return;
+      }
+    }
+    window.lostFormStep = step;
+    updateLostStepUI();
+    playChime('click');
+  };
+
+  window.nextLostStep = function () {
+    window.handleLostStepAction();
+  };
+
+  window.handleLostStepAction = function () {
+    if (window.lostFormStep === 1) {
+      const title = document.getElementById('lostTitle') ? document.getElementById('lostTitle').value.trim() : '';
+      if (!title) {
+        showToast('⚠️ Please enter the item name');
+        const el = document.getElementById('lostTitle');
+        if (el) el.focus();
+        return;
+      }
+      window.lostFormStep = 2;
+      updateLostStepUI();
+      playChime('click');
+    } else if (window.lostFormStep === 2) {
+      window.lostFormStep = 3;
+      updateLostStepUI();
+      playChime('click');
+    } else {
+      window.submitLostReport();
+    }
+  };
+
+  window.prevLostStep = function () {
+    window.lostFormStep = Math.max(1, window.lostFormStep - 1);
+    updateLostStepUI();
+    playChime('click');
+  };
+
+  function updateLostStepUI() {
+    for (let i = 1; i <= 3; i++) {
+      const stepContent = document.getElementById(`lostStepContent${i}`);
+      const indicator = document.getElementById(`lostStepInd${i}`);
+      if (stepContent) {
+        stepContent.classList.toggle('active', i === window.lostFormStep);
+      }
+      if (indicator) {
+        indicator.classList.toggle('active', i === window.lostFormStep);
+        indicator.classList.toggle('done', i < window.lostFormStep);
+      }
+    }
+
+    const prevBtn = document.getElementById('lostPrevBtn');
+    if (prevBtn) prevBtn.style.display = window.lostFormStep > 1 ? 'inline-flex' : 'none';
+
+    const nextBtnText = document.getElementById('lostNextBtnText');
+    if (nextBtnText) {
+      if (window.lostFormStep === 1) nextBtnText.textContent = 'Next: Campus Location ➔';
+      else if (window.lostFormStep === 2) nextBtnText.textContent = 'Next: Photo & Privacy ➔';
+      else nextBtnText.textContent = '🔴 Submit Lost Report Now';
+    }
+  }
+
+  window.submitLostReport = function () {
+    const titleInput = document.getElementById('lostTitle');
+    const title = titleInput ? titleInput.value.trim() : '';
+    const categoryEl = document.getElementById('lostCategory');
+    const category = categoryEl ? categoryEl.value : 'other';
+    const descEl = document.getElementById('lostDesc');
+    const desc = descEl ? descEl.value.trim() : '';
+    const blockEl = document.getElementById('lostBlockSelect');
+    const buildingId = blockEl ? blockEl.value : (buildings[0] ? buildings[0].id : 'bld-04');
+    const landmarkEl = document.getElementById('lostLandmark');
+    const landmark = landmarkEl ? landmarkEl.value.trim() : '';
+    const dateEl = document.getElementById('lostDate');
+    const date = (dateEl && dateEl.value) ? dateEl.value : 'Today';
+    const contactEl = document.getElementById('lostContact');
+    const contact = contactEl ? contactEl.value.trim() : '';
+
+    if (!title) {
+      showToast('⚠️ Please enter what you lost');
+      window.goToLostStep(1);
+      if (titleInput) titleInput.focus();
       return;
     }
-    myKarma -= 60;
+
+    const bld = buildings.find(b => b.id === buildingId) || buildings[0] || { id: 'bld-04', name: 'Block 34', category: 'Academic' };
+    const newId = `LPU-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const newItem = {
+      id: newId,
+      title,
+      category,
+      status: 'lost',
+      buildingId: bld.id,
+      location: `${bld.name} ${landmark ? `(${landmark})` : ''}`,
+      zone: bld.block || bld.category,
+      date: `Today, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
+      description: desc || 'Lost on campus. Please contact finder or security desk.',
+      finderName: `Reported Missing by ${contact ? contact.split('@')[0] : 'Student'}`,
+      finderType: 'student',
+      regNoMasked: contact && contact.includes('12') ? '1220****' : null,
+      rawRegNo: null,
+      binTag: null,
+      walkingDist: 'Campus Search Active',
+      securityQ: 'N/A (Missing Report)',
+      securityAns: null,
+      claimStatus: 'open',
+      handoverOtp: null,
+      image: lostUploadedImage
+    };
+
+    items.unshift(newItem);
+    saveItems();
+
+    // Reset form fields
+    if (titleInput) titleInput.value = '';
+    if (descEl) descEl.value = '';
+    if (landmarkEl) landmarkEl.value = '';
+    if (contactEl) contactEl.value = '';
+    if (dateEl) dateEl.value = '';
+    lostUploadedImage = null;
+    const preview = document.getElementById('lostImagePreview');
+    if (preview) preview.style.display = 'none';
+
+    window.closeLostModal();
+    logActivity(`📢 New missing report filed: ${title} at ${bld.name}`);
+
+    // Reset filters to guarantee item appears in feed
+    activeFilters.status = 'all';
+    activeFilters.category = 'all';
+    activeFilters.search = '';
+    activeFilters.location = 'all';
+    syncFilterUI();
+
+    // Switch to board tab
+    window.switchTab('board');
+    renderItems();
+    renderStudentDashboard();
+
+    playChime('celebrate');
+    showSuccessCelebration(
+      'Lost Item Successfully Reported!',
+      `Tracking Reference: <strong>${newId}</strong><br>Category: <strong>${newItem.category}</strong><br>Location: <strong>${newItem.location}</strong><br><br>Our smart match algorithm is continuously monitoring all security desk deposits across the 600-acre campus.`
+    );
+    showToast(`✅ Reported "${title}" successfully!`);
+  };
+
+  // Report Found Item Modal
+  window.openFoundModal = function (preselectedBuildingId) {
+    playChime('click');
+    window.foundFormStep = 1;
+    foundUploadedImage = null;
+    updateFoundStepUI();
+    populateLocationDropdown('foundBlockSelect', preselectedBuildingId);
+    const modal = document.getElementById('reportFoundModal');
+    if (modal) modal.classList.add('show');
+    setTimeout(() => {
+      const el = document.getElementById('foundTitle');
+      if (el) el.focus();
+    }, 150);
+  };
+
+  window.closeFoundModal = function () {
+    const modal = document.getElementById('reportFoundModal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.goToFoundStep = function (step) {
+    if (step < 1 || step > 3) return;
+    if (step > 1) {
+      const title = document.getElementById('foundTitle') ? document.getElementById('foundTitle').value.trim() : '';
+      if (!title) {
+        showToast('⚠️ Please enter the item name first');
+        const el = document.getElementById('foundTitle');
+        if (el) el.focus();
+        return;
+      }
+    }
+    window.foundFormStep = step;
+    updateFoundStepUI();
+    playChime('click');
+  };
+
+  window.nextFoundStep = function () {
+    window.handleFoundStepAction();
+  };
+
+  window.handleFoundStepAction = function () {
+    if (window.foundFormStep === 1) {
+      const title = document.getElementById('foundTitle') ? document.getElementById('foundTitle').value.trim() : '';
+      if (!title) {
+        showToast('⚠️ Please enter the item name');
+        const el = document.getElementById('foundTitle');
+        if (el) el.focus();
+        return;
+      }
+      window.foundFormStep = 2;
+      updateFoundStepUI();
+      playChime('click');
+    } else if (window.foundFormStep === 2) {
+      window.foundFormStep = 3;
+      updateFoundStepUI();
+      playChime('click');
+    } else {
+      window.submitFoundReport();
+    }
+  };
+
+  window.prevFoundStep = function () {
+    window.foundFormStep = Math.max(1, window.foundFormStep - 1);
+    updateFoundStepUI();
+    playChime('click');
+  };
+
+  function updateFoundStepUI() {
+    for (let i = 1; i <= 3; i++) {
+      const stepContent = document.getElementById(`foundStepContent${i}`);
+      const indicator = document.getElementById(`foundStepInd${i}`);
+      if (stepContent) {
+        stepContent.classList.toggle('active', i === window.foundFormStep);
+      }
+      if (indicator) {
+        indicator.classList.toggle('active', i === window.foundFormStep);
+        indicator.classList.toggle('done', i < window.foundFormStep);
+      }
+    }
+
+    const prevBtn = document.getElementById('foundPrevBtn');
+    if (prevBtn) prevBtn.style.display = window.foundFormStep > 1 ? 'inline-flex' : 'none';
+
+    const nextBtnText = document.getElementById('foundNextBtnText');
+    if (nextBtnText) {
+      if (window.foundFormStep === 1) nextBtnText.textContent = 'Next: Campus Location ➔';
+      else if (window.foundFormStep === 2) nextBtnText.textContent = 'Next: Custody & Karma ➔';
+      else nextBtnText.textContent = '🟢 Submit & Earn +50 Karma ➔';
+    }
+  }
+
+  window.submitFoundReport = function () {
+    const titleInput = document.getElementById('foundTitle');
+    const title = titleInput ? titleInput.value.trim() : '';
+    const categoryEl = document.getElementById('foundCategory');
+    const category = categoryEl ? categoryEl.value : 'other';
+    const descEl = document.getElementById('foundDesc');
+    const desc = descEl ? descEl.value.trim() : '';
+    const blockEl = document.getElementById('foundBlockSelect');
+    const buildingId = blockEl ? blockEl.value : (buildings[0] ? buildings[0].id : 'bld-04');
+    const custodyEl = document.getElementById('foundCustodySelect');
+    const custody = custodyEl ? custodyEl.value : 'desk';
+    const secQEl = document.getElementById('foundSecurityQ');
+    const securityQ = secQEl ? secQEl.value.trim() : '';
+    const secAnsEl = document.getElementById('foundSecurityAns');
+    const securityAns = secAnsEl ? secAnsEl.value.trim() : '';
+    const regEl = document.getElementById('foundStudentReg');
+    const regNo = regEl ? regEl.value.trim() : '';
+
+    if (!title) {
+      showToast('⚠️ Please enter what item was found');
+      window.goToFoundStep(1);
+      if (titleInput) titleInput.focus();
+      return;
+    }
+
+    const bld = buildings.find(b => b.id === buildingId) || buildings[0] || { id: 'bld-04', name: 'Block 34', category: 'Academic' };
+    const newId = `LPU-${Math.floor(1000 + Math.random() * 9000)}`;
+    const randomBin = `Bin ${['A', 'B', 'C', 'D'][Math.floor(Math.random() * 4)]}-0${Math.floor(1 + Math.random() * 8)}`;
+    const randomOtp = `${Math.floor(1000 + Math.random() * 9000)}`;
+
+    let maskedReg = null;
+    if (regNo) {
+      maskedReg = regNo.length >= 8 ? `${regNo.substring(0, 4)}****` : 'Masked ID';
+    }
+
+    const newItem = {
+      id: newId,
+      title,
+      category,
+      status: custody === 'desk' ? 'found-desk' : 'found-finder',
+      buildingId: bld.id,
+      location: custody === 'desk' ? `${bld.name} · Helpdesk` : `Holding with Finder (${bld.block || 'Campus'})`,
+      zone: bld.block || bld.category,
+      date: `Today, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
+      description: desc || 'Found on campus. Claim via verified security question or desk inspection.',
+      finderName: custody === 'desk' ? `${bld.name} Officer` : 'Aman Sharma (Student Finder)',
+      finderType: custody === 'desk' ? 'security' : 'student',
+      regNoMasked: maskedReg,
+      rawRegNo: regNo || null,
+      binTag: custody === 'desk' ? randomBin : null,
+      walkingDist: 'Available at Desk',
+      securityQ: securityQ || 'What color or distinguishing mark does the item have?',
+      securityAns: securityAns || null,
+      claimStatus: 'open',
+      handoverOtp: randomOtp,
+      image: foundUploadedImage
+    };
+
+    items.unshift(newItem);
+    saveItems();
+
+    // Reset form fields
+    if (titleInput) titleInput.value = '';
+    if (descEl) descEl.value = '';
+    if (secQEl) secQEl.value = '';
+    if (secAnsEl) secAnsEl.value = '';
+    if (regEl) regEl.value = '';
+    foundUploadedImage = null;
+    const preview = document.getElementById('foundImagePreview');
+    if (preview) preview.style.display = 'none';
+
+    window.closeFoundModal();
+    logActivity(`🎁 Found item registered: ${title} at ${bld.name} (+50 Karma Points)`);
+
+    // Reset filters to guarantee item appears in feed
+    activeFilters.status = 'all';
+    activeFilters.category = 'all';
+    activeFilters.search = '';
+    activeFilters.location = 'all';
+    syncFilterUI();
+
+    // Switch to board tab
+    window.switchTab('board');
+    renderItems();
+    renderStudentDashboard();
+
     playChime('karma');
-    const karmaDisplay = document.getElementById('myKarmaScore');
-    if (karmaDisplay) karmaDisplay.innerText = myKarma;
-    showToast(`🎉 Redeemed ${voucherName}! Digital coupon code #LPU-CAFE-${Math.floor(1000 + Math.random() * 9000)} issued.`);
+    showSuccessCelebration(
+      'Found Item Successfully Registered!',
+      `Tracking ID: <strong>${newId}</strong><br>Category: <strong>${newItem.category}</strong><br>Storage Tag: <strong>${newItem.binTag || 'Holding with Finder'}</strong><br><br>🎉 <strong>+50 Campus Karma Points</strong> awarded to your student account! Redeemable at UniMall Nescafe.`
+    );
+    showToast(`🎁 Found item "${title}" recorded! +50 Karma awarded.`);
+  };
+
+  function populateLocationDropdown(selectId, selectedId) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    sel.innerHTML = buildings.map(b => `
+      <option value="${b.id}" ${b.id === selectedId ? 'selected' : ''}>
+        ${escapeHtml(b.name)} (${escapeHtml(b.category)})
+      </option>
+    `).join('');
+  }
+
+  // File Upload Handlers (Pure Vanilla JS FileReader)
+  window.handleImageUpload = function (event, type) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      if (type === 'lost') {
+        lostUploadedImage = e.target.result;
+        const preview = document.getElementById('lostImagePreview');
+        const img = document.getElementById('lostPreviewImg');
+        if (preview && img) {
+          img.src = lostUploadedImage;
+          preview.style.display = 'block';
+        }
+      } else if (type === 'found') {
+        foundUploadedImage = e.target.result;
+        const preview = document.getElementById('foundImagePreview');
+        const img = document.getElementById('foundPreviewImg');
+        if (preview && img) {
+          img.src = foundUploadedImage;
+          preview.style.display = 'block';
+        }
+      }
+      playChime('click');
+      showToast('📷 Photo attached successfully');
+    };
+    reader.readAsDataURL(file);
   };
 
   // =========================================================================
-  // Notifications Dropdown
+  // ITEM DETAIL MODAL
+  // =========================================================================
+  window.viewItemDetails = function (itemId) {
+    playChime('click');
+    const item = items.find(it => it.id === itemId);
+    if (!item) return;
+
+    const modal = document.getElementById('itemDetailModal');
+    const content = document.getElementById('itemDetailContent');
+    if (!modal || !content) return;
+
+    const bld = buildings.find(b => b.id === item.buildingId);
+
+    content.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+          <div>
+            <span class="status-badge-pill ${item.status === 'lost' ? 'badge-lost' : (item.status === 'returned' ? 'badge-returned' : 'badge-found-desk')}">
+              ${item.status === 'lost' ? 'Reported Lost' : (item.status === 'returned' ? 'Returned' : 'Found & In Custody')}
+            </span>
+            <h3 style="font-size:1.3rem; font-weight:800; color:var(--navy-heading); margin-top:6px;">${escapeHtml(item.title)}</h3>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Ref: ${item.id} · Category: ${escapeHtml(item.category)}</span>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-page); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:16px;">
+          <h5 style="font-size:0.85rem; font-weight:700; color:var(--navy-heading); margin-bottom:6px;">Item Description</h5>
+          <p style="font-size:0.85rem; color:var(--text-body);">${escapeHtml(item.description || 'No detailed description.')}</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.8rem;">
+          <div style="background:var(--bg-alt); padding:10px 14px; border-radius:var(--radius-md);">
+            <strong>📍 Location:</strong><br>${escapeHtml(item.location)}
+          </div>
+          <div style="background:var(--bg-alt); padding:10px 14px; border-radius:var(--radius-md);">
+            <strong>🕒 Date & Time:</strong><br>${escapeHtml(item.date)}
+          </div>
+          <div style="background:var(--bg-alt); padding:10px 14px; border-radius:var(--radius-md);">
+            <strong>🛡️ Custody / Desk:</strong><br>${escapeHtml(item.binTag || item.finderName)}
+          </div>
+          <div style="background:var(--bg-alt); padding:10px 14px; border-radius:var(--radius-md);">
+            <strong>🚶 Walking Distance:</strong><br>${escapeHtml(item.walkingDist || '5 mins walk')}
+          </div>
+        </div>
+
+        ${item.securityQ ? `
+          <div style="background:#fef3c7; border:1px solid #fde68a; border-radius:var(--radius-md); padding:12px 14px; font-size:0.8rem; color:#92400e;">
+            <strong>🔒 Anti-Fraud Verification Challenge:</strong><br>
+            "${escapeHtml(item.securityQ)}"<br>
+            <span style="font-size:0.72rem; color:#b45309;">(Claimants must verify this detail with security staff prior to handover release)</span>
+          </div>
+        ` : ''}
+
+        <div style="display:flex; gap:10px; margin-top:8px;">
+          ${item.status !== 'returned' && item.status !== 'lost' ? `
+            <button class="btn btn-report-gradient" style="flex:1;" onclick="window.closeItemDetailModal(); window.openClaimModal('${item.id}');">
+              Claim This Item
+            </button>
+          ` : ''}
+          <button class="btn-card-action btn-card-view" style="flex:1;" onclick="window.closeItemDetailModal()">
+            Close
+          </button>
+        </div>
+      </div>
+    `;
+
+    modal.classList.add('show');
+  };
+
+  window.closeItemDetailModal = function () {
+    const modal = document.getElementById('itemDetailModal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  // =========================================================================
+  // SECURE CLAIM WORKFLOW
+  // =========================================================================
+  let activeClaimItemId = null;
+
+  window.openClaimModal = function (itemId) {
+    playChime('click');
+    activeClaimItemId = itemId;
+    const item = items.find(it => it.id === itemId);
+    if (!item) return;
+
+    const modal = document.getElementById('claimItemModal');
+    const titleEl = document.getElementById('claimItemTitle');
+    const challengeEl = document.getElementById('claimSecurityQPrompt');
+    if (titleEl) titleEl.textContent = item.title;
+    if (challengeEl) {
+      challengeEl.textContent = item.securityQ || 'What private detail or mark identifies this as yours?';
+    }
+
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeClaimModal = function () {
+    const modal = document.getElementById('claimItemModal');
+    if (modal) modal.classList.remove('show');
+    activeClaimItemId = null;
+  };
+
+  window.submitClaim = function () {
+    const item = items.find(it => it.id === activeClaimItemId);
+    if (!item) return;
+
+    const name = document.getElementById('claimantName').value.trim();
+    const regNo = document.getElementById('claimantReg').value.trim();
+    const contact = document.getElementById('claimantContact').value.trim();
+    const proof = document.getElementById('claimProofText').value.trim();
+    const ans = document.getElementById('claimSecurityAns').value.trim();
+
+    if (!name || !regNo) {
+      showToast('⚠️ Please enter your Full Name and LPU Registration Number');
+      return;
+    }
+
+    const claimId = `CLM-${Math.floor(100 + Math.random() * 900)}`;
+
+    const newClaim = {
+      id: claimId,
+      itemId: item.id,
+      itemTitle: item.title,
+      claimantName: name,
+      claimantReg: regNo,
+      contact: contact || `${regNo}@lpu.in`,
+      ownershipExplanation: proof,
+      secretDetail: proof,
+      securityAnswer: ans,
+      status: 'pending', // 'pending' | 'under-review' | 'approved' | 'rejected' | 'returned'
+      submittedAt: 'Just now',
+      reviewNote: ''
+    };
+
+    claims.unshift(newClaim);
+    saveClaims();
+    window.closeClaimModal();
+
+    logActivity(`📝 New ownership claim submitted: ${claimId} for ${item.title}`);
+    playChime('celebrate');
+    showSuccessCelebration(
+      'Claim Successfully Submitted!',
+      `Claim ID: <strong>${claimId}</strong><br>Security Officers at ${item.location} are reviewing your ownership explanation and security response. You can track status on your Student Dashboard.`
+    );
+  };
+
+  // =========================================================================
+  // STUDENT DASHBOARD
+  // =========================================================================
+  function renderStudentDashboard() {
+    const myLostContainer = document.getElementById('studentLostReports');
+    const myFoundContainer = document.getElementById('studentFoundReports');
+    const myClaimsContainer = document.getElementById('studentClaimsList');
+
+    const myLost = items.filter(it => it.status === 'lost');
+    const myFound = items.filter(it => it.finderType === 'student' || it.status === 'found-finder');
+
+    if (myLostContainer) {
+      myLostContainer.innerHTML = myLost.length === 0 ? '<p style="font-size:0.85rem; color:var(--text-muted);">No active lost item reports filed by you.</p>' : myLost.map(it => `
+        <div style="background:var(--bg-page); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong>${escapeHtml(it.title)}</strong>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(it.location)} · ${escapeHtml(it.date)}</div>
+          </div>
+          <span class="status-badge-pill badge-lost">Searching</span>
+        </div>
+      `).join('');
+    }
+
+    if (myFoundContainer) {
+      myFoundContainer.innerHTML = myFound.length === 0 ? '<p style="font-size:0.85rem; color:var(--text-muted);">No found items reported yet.</p>' : myFound.map(it => `
+        <div style="background:var(--bg-page); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong>${escapeHtml(it.title)}</strong>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(it.location)} · +50 Karma Points</div>
+          </div>
+          <span class="status-badge-pill badge-found-finder">In Custody</span>
+        </div>
+      `).join('');
+    }
+
+    if (myClaimsContainer) {
+      myClaimsContainer.innerHTML = claims.length === 0 ? '<p style="font-size:0.85rem; color:var(--text-muted);">No active claims filed.</p>' : claims.map(cl => `
+        <div style="background:var(--bg-page); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong>${escapeHtml(cl.itemTitle)}</strong>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Claim: ${cl.id} · Submitted: ${cl.submittedAt}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="status-badge-pill ${cl.status === 'approved' ? 'badge-found-desk' : (cl.status === 'rejected' ? 'badge-lost' : 'badge-under-review')}">
+              ${cl.status === 'approved' ? '✓ Approved for Pickup' : (cl.status === 'rejected' ? '✗ Rejected' : 'Under Review')}
+            </span>
+            ${cl.status === 'approved' ? `
+              <button class="action-btn-pill btn-approve" onclick="window.viewHandoverPass('${cl.itemId}')">
+                Show OTP Pass
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  window.switchStudentSubTab = function (subTabId, element) {
+    playChime('click');
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => btn.classList.remove('active'));
+    if (element) element.classList.add('active');
+
+    document.querySelectorAll('.student-sub-content').forEach(c => c.style.display = 'none');
+    const target = document.getElementById(`subTab-${subTabId}`);
+    if (target) target.style.display = 'block';
+  };
+
+  // =========================================================================
+  // ADMIN DASHBOARD & SECURITY KIOSK
+  // =========================================================================
+  function renderAdminDashboard() {
+    renderAdminReportsTable();
+    renderAdminClaimsTable();
+    renderBuildingDirectoryTable();
+    renderActivityLog();
+  }
+
+  function renderAdminReportsTable() {
+    const tbody = document.getElementById('adminReportsTableBody');
+    if (!tbody) return;
+
+    tbody.innerHTML = items.map(it => `
+      <tr>
+        <td><strong>${it.id}</strong></td>
+        <td>${escapeHtml(it.title)}</td>
+        <td><span style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(it.category)}</span></td>
+        <td>${escapeHtml(it.location)}</td>
+        <td><span class="status-badge-pill ${it.status === 'lost' ? 'badge-lost' : (it.status === 'returned' ? 'badge-returned' : 'badge-found-desk')}">${it.status}</span></td>
+        <td>${escapeHtml(it.binTag || '—')}</td>
+        <td>
+          <div style="display:flex; gap:6px;">
+            ${it.status !== 'returned' ? `
+              <button class="action-btn-pill btn-approve" onclick="window.markItemReturned('${it.id}')" title="Mark Returned">✓ Return</button>
+            ` : ''}
+            <button class="action-btn-pill btn-delete" onclick="window.confirmDeleteItem('${it.id}')" title="Delete Report">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function renderAdminClaimsTable() {
+    const tbody = document.getElementById('adminClaimsTableBody');
+    if (!tbody) return;
+
+    tbody.innerHTML = claims.length === 0 ? `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No claims pending review.</td></tr>` : claims.map(cl => `
+      <tr>
+        <td><strong>${cl.id}</strong></td>
+        <td>${escapeHtml(cl.itemTitle)}</td>
+        <td><strong>${escapeHtml(cl.claimantName)}</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(cl.claimantReg)}</span></td>
+        <td><span style="font-size:0.78rem;">${escapeHtml(cl.ownershipExplanation || 'No note')}</span></td>
+        <td><span class="status-badge-pill ${cl.status === 'approved' ? 'badge-found-desk' : (cl.status === 'rejected' ? 'badge-lost' : 'badge-under-review')}">${cl.status}</span></td>
+        <td>
+          ${cl.status === 'pending' || cl.status === 'under-review' ? `
+            <div style="display:flex; gap:6px;">
+              <button class="action-btn-pill btn-approve" onclick="window.approveClaim('${cl.id}')">Approve</button>
+              <button class="action-btn-pill btn-reject" onclick="window.rejectClaim('${cl.id}')">Reject</button>
+            </div>
+          ` : `
+            <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Processed</span>
+          `}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  window.approveClaim = function (claimId) {
+    const cl = claims.find(c => c.id === claimId);
+    if (!cl) return;
+
+    cl.status = 'approved';
+    const item = items.find(it => it.id === cl.itemId);
+    if (item) {
+      item.claimStatus = 'approved';
+      if (!item.handoverOtp) {
+        item.handoverOtp = `${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+      saveItems();
+    }
+    saveClaims();
+    logActivity(`🛡️ Claim ${claimId} approved by Chief Security Officer for ${cl.itemTitle}`);
+    playChime('success');
+    showToast(`✓ Claim ${claimId} Approved! 4-digit Handover OTP generated for student pickup.`);
+    renderAdminClaimsTable();
+  };
+
+  window.rejectClaim = function (claimId) {
+    const cl = claims.find(c => c.id === claimId);
+    if (!cl) return;
+    cl.status = 'rejected';
+    saveClaims();
+    logActivity(`⚠️ Claim ${claimId} rejected by Chief Security Officer`);
+    playChime('click');
+    showToast(`Claim ${claimId} Rejected.`);
+    renderAdminClaimsTable();
+  };
+
+  window.markItemReturned = function (itemId) {
+    const it = items.find(i => i.id === itemId);
+    if (!it) return;
+    it.status = 'returned';
+    it.claimStatus = 'returned';
+    saveItems();
+    logActivity(`🤝 Item ${itemId} (${it.title}) handed over and marked as Returned.`);
+    playChime('karma');
+    showToast(`Item ${itemId} marked as successfully Returned.`);
+    renderAdminReportsTable();
+    updateStatisticsCounters();
+  };
+
+  window.confirmDeleteItem = function (itemId) {
+    playChime('alert');
+    if (confirm(`Are you sure you want to delete report ${itemId}? This action is irreversible.`)) {
+      items = items.filter(it => it.id !== itemId);
+      saveItems();
+      logActivity(`🗑️ Admin deleted report ${itemId}`);
+      showToast(`Report ${itemId} deleted.`);
+      renderAdminReportsTable();
+      renderItems();
+    }
+  };
+
+  window.verifyKioskOtp = function () {
+    const d1 = document.getElementById('otpD1').value;
+    const d2 = document.getElementById('otpD2').value;
+    const d3 = document.getElementById('otpD3').value;
+    const d4 = document.getElementById('otpD4').value;
+    const enteredOtp = `${d1}${d2}${d3}${d4}`;
+
+    if (enteredOtp.length < 4) {
+      showToast('⚠️ Please enter the complete 4-digit Handover OTP');
+      return;
+    }
+
+    const matchedItem = items.find(it => it.handoverOtp === enteredOtp && it.status !== 'returned');
+
+    if (matchedItem) {
+      matchedItem.status = 'returned';
+      matchedItem.claimStatus = 'returned';
+      saveItems();
+      logActivity(`🛡️ Security Officer verified OTP (${enteredOtp}) and released ${matchedItem.title} to student.`);
+      playChime('celebrate');
+      showSuccessCelebration(
+        'Handover Verification Confirmed!',
+        `OTP Verified: <strong>${enteredOtp}</strong><br>Item: <strong>${matchedItem.title}</strong><br>Handover logged in university security archives. Thank you for securing our campus!`
+      );
+      // Clear inputs
+      document.getElementById('otpD1').value = '';
+      document.getElementById('otpD2').value = '';
+      document.getElementById('otpD3').value = '';
+      document.getElementById('otpD4').value = '';
+      renderAdminReportsTable();
+    } else {
+      playChime('alert');
+      showToast('❌ Invalid Handover OTP or item already collected. Please verify student pass.');
+    }
+  };
+
+  // =========================================================================
+  // CAMPUS DIRECTORY MANAGEMENT (ADMIN PANEL)
+  // =========================================================================
+  function renderBuildingDirectoryTable() {
+    const tbody = document.getElementById('adminBuildingsTableBody');
+    if (!tbody) return;
+
+    tbody.innerHTML = buildings.map(b => `
+      <tr>
+        <td><strong>${b.id}</strong></td>
+        <td><strong>${escapeHtml(b.name)}</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(b.description || '')}</span></td>
+        <td><span style="font-size:0.75rem; color:var(--lpu-orange); font-weight:700;">${escapeHtml(b.category)}</span></td>
+        <td><code>${b.lat.toFixed(4)}, ${b.lng.toFixed(4)}</code></td>
+        <td>
+          <span class="popup-verified-tag" style="background:${b.verified ? '#d1fae5' : '#fee2e2'}; color:${b.verified ? '#065f46' : '#991b1b'};">
+            ${b.verified ? '✓ Verified' : '⚠️ Needs Survey'}
+          </span>
+        </td>
+        <td>
+          <div style="display:flex; gap:6px;">
+            <button class="action-btn-pill btn-edit" onclick="window.toggleBuildingVerification('${b.id}')">
+              ${b.verified ? 'Unverify' : 'Verify'}
+            </button>
+            <button class="action-btn-pill btn-delete" onclick="window.deleteBuilding('${b.id}')">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  window.toggleBuildingVerification = function (bldId) {
+    const bld = buildings.find(b => b.id === bldId);
+    if (!bld) return;
+    bld.verified = !bld.verified;
+    bld.status = bld.verified ? 'Verified Campus Landmark' : 'Location Needs Verification';
+    saveBuildings();
+    playChime('click');
+    showToast(`Building ${bld.name} verification status updated.`);
+    renderBuildingDirectoryTable();
+    renderMapMarkers();
+  };
+
+  window.deleteBuilding = function (bldId) {
+    playChime('alert');
+    if (confirm(`Remove campus building ${bldId} from map directory?`)) {
+      buildings = buildings.filter(b => b.id !== bldId);
+      saveBuildings();
+      showToast(`Building ${bldId} removed.`);
+      renderBuildingDirectoryTable();
+      renderMapMarkers();
+    }
+  };
+
+  window.openAddBuildingModal = function () {
+    playChime('click');
+    const modal = document.getElementById('addBuildingModal');
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeAddBuildingModal = function () {
+    const modal = document.getElementById('addBuildingModal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.submitNewBuilding = function () {
+    const name = document.getElementById('newBldName').value.trim();
+    const block = document.getElementById('newBldBlock').value.trim();
+    const cat = document.getElementById('newBldCategory').value;
+    const lat = parseFloat(document.getElementById('newBldLat').value);
+    const lng = parseFloat(document.getElementById('newBldLng').value);
+    const desc = document.getElementById('newBldDesc').value.trim();
+
+    if (!name || isNaN(lat) || isNaN(lng)) {
+      showToast('⚠️ Please enter Building Name and valid Latitude/Longitude coordinates.');
+      return;
+    }
+
+    // Duplicate coordinate check!
+    const duplicate = buildings.find(b => Math.abs(b.lat - lat) < 0.0001 && Math.abs(b.lng - lng) < 0.0001);
+    if (duplicate) {
+      playChime('alert');
+      alert(`⚠️ Coordinate Conflict Detected: Coordinates (${lat}, ${lng}) are nearly identical to existing building: "${duplicate.name}". Please provide distinct campus coordinates.`);
+      return;
+    }
+
+    const newBld = {
+      id: `bld-${buildings.length + 1 < 10 ? '0' : ''}${buildings.length + 1}`,
+      name,
+      block: block || name,
+      lat,
+      lng,
+      category: cat,
+      verified: true,
+      status: 'Verified Campus Landmark',
+      description: desc || 'Newly mapped LPU campus facility.',
+      source: 'Admin Geo-Survey'
+    };
+
+    buildings.push(newBld);
+    saveBuildings();
+    window.closeAddBuildingModal();
+    logActivity(`🗺️ Admin added new campus landmark: ${name} (${cat})`);
+    playChime('success');
+    showToast(`✓ Campus Landmark "${name}" added to map directory!`);
+    renderBuildingDirectoryTable();
+    renderMapMarkers();
+  };
+
+  // Export & Import Directory as JSON / GeoJSON
+  window.exportCampusDirectoryJson = function () {
+    playChime('click');
+    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(buildings, null, 2));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute('href', dataStr);
+    dlAnchor.setAttribute('download', 'lpu-campus-directory.json');
+    dlAnchor.click();
+    showToast('💾 Campus Building Directory JSON exported');
+  };
+
+  window.exportCampusDirectoryGeoJson = function () {
+    playChime('click');
+    const geoJson = {
+      type: 'FeatureCollection',
+      features: buildings.map(b => ({
+        type: 'Feature',
+        properties: {
+          id: b.id,
+          name: b.name,
+          block: b.block,
+          category: b.category,
+          status: b.status,
+          description: b.description
+        },
+        geometry: {
+          type: 'Point',
+          coordinates: [b.lng, b.lat]
+        }
+      }))
+    };
+    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(geoJson, null, 2));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute('href', dataStr);
+    dlAnchor.setAttribute('download', 'lpu-campus-map.geojson');
+    dlAnchor.click();
+    showToast('🗺️ Campus Map GeoJSON exported');
+  };
+
+  // =========================================================================
+  // HANDOVER DIGITAL PASS & QR CODE MODAL
+  // =========================================================================
+  window.viewHandoverPass = function (itemId) {
+    playChime('click');
+    const item = items.find(it => it.id === itemId);
+    if (!item) return;
+
+    const modal = document.getElementById('handoverPassModal');
+    const titleEl = document.getElementById('passItemTitle');
+    const otpEl = document.getElementById('passOtpValue');
+    const deskEl = document.getElementById('passDeskLocation');
+    const binEl = document.getElementById('passDeskBin');
+
+    if (titleEl) titleEl.textContent = item.title;
+    if (otpEl) otpEl.textContent = item.handoverOtp || '8492';
+    if (deskEl) deskEl.textContent = item.location;
+    if (binEl) binEl.textContent = item.binTag || 'Security Safe Box';
+
+    generateQrOnCanvas('handoverPassQrCanvas', `LPU-PASS:${item.id}:${item.handoverOtp || '8492'}`);
+
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeHandoverPassModal = function () {
+    const modal = document.getElementById('handoverPassModal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.printHandoverPass = function () {
+    window.print();
+  };
+
+  // =========================================================================
+  // SUCCESS CELEBRATION MODAL
+  // =========================================================================
+  function showSuccessCelebration(title, messageHtml) {
+    const modal = document.getElementById('successCelebrationModal');
+    const titleEl = document.getElementById('successModalTitle');
+    const msgEl = document.getElementById('successModalMessage');
+    if (titleEl) titleEl.textContent = title;
+    if (msgEl) msgEl.innerHTML = messageHtml;
+    if (modal) modal.classList.add('show');
+  }
+
+  window.closeSuccessModal = function () {
+    const modal = document.getElementById('successCelebrationModal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  // =========================================================================
+  // NOTIFICATIONS, LIVE TICKER & TOAST SYSTEM
   // =========================================================================
   window.toggleNotifications = function () {
     playChime('click');
-    const dropdown = document.getElementById('notifDropdown');
-    if (dropdown) dropdown.classList.toggle('show');
-    renderNotifications();
+    const drop = document.getElementById('notifDropdown');
+    if (drop) {
+      drop.classList.toggle('show');
+      renderNotifications();
+    }
   };
 
   function renderNotifications() {
     const list = document.getElementById('notifList');
-    const badge = document.getElementById('notifCount');
+    const countEl = document.getElementById('notifCount');
     if (!list) return;
 
-    const unreadCount = notifications.filter(n => n.unread).length;
-    if (badge) {
-      badge.innerText = unreadCount;
-      badge.style.display = unreadCount > 0 ? 'inline-block' : 'none';
-    }
+    const unread = notifications.filter(n => n.unread).length;
+    if (countEl) countEl.textContent = unread;
 
     list.innerHTML = notifications.map(n => `
-      <div class="notif-item ${n.unread ? 'unread' : ''}">
-        <strong style="display:block; color:#1c1c1c;">${escapeHtml(n.title)}</strong>
-        <p style="color:#4b5563; margin-top:2px;">${escapeHtml(n.text)}</p>
-        <div class="notif-time">${n.time}</div>
+      <div class="notif-item ${n.unread ? 'unread' : ''}" onclick="window.markNotifRead(${n.id})">
+        <div class="notif-icon">🔔</div>
+        <div class="notif-body">
+          <div class="notif-title">${escapeHtml(n.title)}</div>
+          <div style="font-size:0.75rem; color:var(--text-body);">${escapeHtml(n.desc)}</div>
+          <div class="notif-time">${escapeHtml(n.time)}</div>
+        </div>
       </div>
     `).join('');
   }
 
-  function addNotification(title, text) {
-    notifications.unshift({
-      id: Date.now(),
-      title: title,
-      text: text,
-      time: 'Just now',
-      unread: true
-    });
+  window.markNotifRead = function (id) {
+    const n = notifications.find(notif => notif.id === id);
+    if (n) n.unread = false;
     renderNotifications();
-  }
+  };
 
   window.clearNotifications = function () {
     notifications.forEach(n => n.unread = false);
@@ -1330,96 +2363,122 @@
     showToast('All notifications marked as read.');
   };
 
-  // =========================================================================
-  // Print Report (INT335 Dossier)
-  // =========================================================================
-  window.printReport = function () {
-    window.switchTab('case-study');
+  function renderActivityLog() {
+    const container = document.getElementById('adminActivityLog');
+    if (!container) return;
+
+    container.innerHTML = activityLog.map(act => `
+      <div style="padding:10px 14px; border-bottom:1px solid var(--border-color); font-size:0.82rem; display:flex; gap:12px;">
+        <span style="color:var(--lpu-orange); font-weight:700; white-space:nowrap;">${escapeHtml(act.time)}</span>
+        <span style="color:var(--text-main);">${escapeHtml(act.text)}</span>
+      </div>
+    `).join('');
+  }
+
+  function updateLiveTicker() {
+    const ticker = document.getElementById('liveTickerText');
+    if (!ticker || activityLog.length === 0) return;
+    const latestItems = activityLog.slice(0, 3).map(a => `<span>${escapeHtml(a.text)}</span>`).join(' · ');
+    ticker.innerHTML = latestItems;
+  }
+
+  // Toast System
+  function showToast(message) {
+    let container = document.querySelector('.toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.className = 'toast-container';
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = 'lpu-toast';
+    toast.innerHTML = `<span>${message}</span>`;
+    container.appendChild(toast);
+
     setTimeout(() => {
-      window.print();
-    }, 300);
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(100%)';
+      toast.style.transition = 'all 0.3s ease-out';
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  }
+  window.showToast = showToast;
+
+  // Mobile Drawer Navigation
+  window.openMobileDrawer = function () {
+    playChime('click');
+    const drawer = document.getElementById('mobileNavDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    if (drawer) drawer.classList.add('open');
+    if (backdrop) backdrop.classList.add('show');
+  };
+
+  window.closeMobileDrawer = function () {
+    const drawer = document.getElementById('mobileNavDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    if (drawer) drawer.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('show');
+  };
+
+  // Header Report Dropdown Popover
+  window.toggleReportDropdown = function () {
+    playChime('click');
+    const pop = document.getElementById('reportMenuPopover');
+    if (pop) pop.classList.toggle('show');
+  };
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.report-item-dropdown')) {
+      const pop = document.getElementById('reportMenuPopover');
+      if (pop) pop.classList.remove('show');
+    }
+    if (!e.target.closest('#notifBtn') && !e.target.closest('#notifDropdown')) {
+      const drop = document.getElementById('notifDropdown');
+      if (drop) drop.classList.remove('show');
+    }
+  });
+
+  // Switch Active User Persona / Role
+  window.switchRole = function (role) {
+    playChime('click');
+    currentRole = role;
+    localStorage.setItem(STORAGE_KEYS.ROLE, role);
+    if (role === 'security' || role === 'faculty') {
+      window.switchTab('admin-dashboard');
+      showToast('🛡️ Switched to Chief Security Officer / Admin Station');
+    } else {
+      window.switchTab('student-dashboard');
+      showToast('🎓 Switched to Student Persona (Aman Sharma)');
+    }
+  };
+
+  // Print INT335 Project Academic Dossier
+  window.printAcademicReport = function () {
+    playChime('click');
+    window.print();
   };
 
   // =========================================================================
-  // Toast Helper
-  // =========================================================================
-  function showToast(message) {
-    const container = document.getElementById('toastContainer');
-    if (!container) return;
-
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.innerHTML = `
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f37021" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-      <span>${escapeHtml(message)}</span>
-    `;
-
-    container.appendChild(toast);
-    setTimeout(() => {
-      toast.style.opacity = '0';
-      toast.style.transition = 'opacity 0.3s';
-      setTimeout(() => toast.remove(), 300);
-    }, 4000);
-  }
-
-  function escapeHtml(str) {
-    if (!str) return '';
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
-  }
-
-  // =========================================================================
-  // Initialization & Live Rotator
+  // INITIALIZATION ON DOM READY
   // =========================================================================
   document.addEventListener('DOMContentLoaded', function () {
     loadState();
+    applyTheme();
+    updateAudioButtonUI();
+    updateStatisticsCounters();
     renderItems();
     renderNotifications();
-    setupMapTooltips();
+    updateLiveTicker();
 
-    // Live Campus Pulse ticker auto-rotator
-    const tickerMessages = [
-      "⚡ <strong>Just now:</strong> Aman Sharma verified claim for LPU ID Card at Block 34 Helpdesk",
-      "📦 <strong>12m ago:</strong> Casio Calculator deposited at BH-2 Room 314 by Rohan Mehra",
-      "☕ <strong>24m ago:</strong> Simran Kaur redeemed 60 Karma points for UniMall Nescafe voucher",
-      "🛡️ <strong>38m ago:</strong> Officer Subhash Kumar audited physical storage Bin B-02 at Block 34 Desk",
-      "🎯 <strong>52m ago:</strong> Automated Matchmaker matched Dell Type-C charger with missing report",
-      "🌟 <strong>1h ago:</strong> 3 keys with Deadpool keychain safely logged at BH-3 Security Gate"
-    ];
-    let tickerIdx = 0;
+    // Setup periodic pulse on ticker
     setInterval(() => {
-      tickerIdx = (tickerIdx + 1) % tickerMessages.length;
-      const el = document.getElementById('liveTickerText');
-      if (el) {
-        el.style.opacity = '0';
-        setTimeout(() => {
-          el.innerHTML = tickerMessages[tickerIdx];
-          el.style.opacity = '1';
-        }, 200);
+      const ticker = document.getElementById('liveTickerText');
+      if (ticker && activityLog.length > 0) {
+        const randomAct = activityLog[Math.floor(Math.random() * activityLog.length)];
+        ticker.innerHTML = `<span>${escapeHtml(randomAct.text)}</span>`;
       }
-    }, 4500);
-
-    // Close modals on escape key or clicking backdrop
-    window.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        window.closeFinderModal();
-        window.closeLostModal();
-        window.closeClaimModal();
-        window.closeClaimSuccessModal();
-      }
-    });
-
-    document.querySelectorAll('.modal-overlay').forEach(overlay => {
-      overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) {
-          overlay.classList.remove('show');
-        }
-      });
-    });
+    }, 8000);
   });
 
 })();
