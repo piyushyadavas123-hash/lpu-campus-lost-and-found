@@ -267,7 +267,7 @@
 
       <!-- Right Visual Stack: Floating Example Cards -->
       <div class="hero-right-visual">
-        <div class="floating-campus-card">
+        <div class="floating-campus-card" onclick="window.scrollToItem('LPU-8821')" title="Click to view this item on recovery board">
           <div class="card-icon-pill id-pill">🆔</div>
           <div class="card-info">
             <span class="card-tag found-tag">Just Deposited at Helpdesk</span>
@@ -275,7 +275,7 @@
             <div class="card-meta">📍 Block 34 Main Desk · Safe Bin B-02 · 11:20 AM</div>
           </div>
         </div>
-        <div class="floating-campus-card">
+        <div class="floating-campus-card" onclick="window.scrollToItem('LPU-8822')" title="Click to view this item on recovery board">
           <div class="card-icon-pill calc-pill">📚</div>
           <div class="card-info">
             <span class="card-tag lost-tag">Reported Missing by Student</span>
@@ -283,7 +283,7 @@
             <div class="card-meta">📍 Block 36 Room 302 · White sticker on back cover</div>
           </div>
         </div>
-        <div class="floating-campus-card">
+        <div class="floating-campus-card" onclick="window.scrollToItem('LPU-8823')" title="Click to view this item on recovery board">
           <div class="card-icon-pill charger-pill">🔌</div>
           <div class="card-info">
             <span class="card-tag returned-tag">Successfully Reconnected</span>
@@ -298,28 +298,28 @@
   <!-- DYNAMIC STATISTICS CARDS BAR (LIVE FROM STORAGE WITH DEMO TAG) -->
   <section class="stats-banner-section">
     <div class="stats-container">
-      <div class="stat-metric-card card-total">
+      <div class="stat-metric-card card-total" onclick="window.setFilter('status', 'all'); window.switchTab('board');" title="Click to view All Reports">
         <div class="stat-icon-wrapper">📊</div>
         <div class="stat-number-box">
           <span class="stat-value" id="statTotalReports">10</span>
           <span class="stat-label">Total Reports</span>
         </div>
       </div>
-      <div class="stat-metric-card card-found">
+      <div class="stat-metric-card card-found" onclick="window.setFilter('status', 'found'); window.switchTab('board');" title="Click to view Found Items">
         <div class="stat-icon-wrapper">🎁</div>
         <div class="stat-number-box">
           <span class="stat-value" id="statItemsFound">7</span>
           <span class="stat-label">Items Found</span>
         </div>
       </div>
-      <div class="stat-metric-card card-returned">
+      <div class="stat-metric-card card-returned" onclick="window.setFilter('status', 'returned'); window.switchTab('board');" title="Click to view Reclaimed & Returned">
         <div class="stat-icon-wrapper">🤝</div>
         <div class="stat-number-box">
           <span class="stat-value" id="statItemsReturned">2</span>
           <span class="stat-label">Items Returned</span>
         </div>
       </div>
-      <div class="stat-metric-card card-active">
+      <div class="stat-metric-card card-active" onclick="window.setFilter('status', 'lost'); window.switchTab('board');" title="Click to view Active Lost Reports">
         <div class="stat-icon-wrapper">⏳</div>
         <div class="stat-number-box">
           <span class="stat-value" id="statActiveReports">8</span>

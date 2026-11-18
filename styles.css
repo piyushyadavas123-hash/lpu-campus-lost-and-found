@@ -1082,10 +1082,27 @@ body.dark-mode .stat-metric-card {
 .stat-metric-card.card-returned::before { background: var(--accent-blue); }
 .stat-metric-card.card-active::before { background: var(--lpu-red); }
 
+.stat-metric-card {
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-fast);
+}
 .stat-metric-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--lpu-orange-border);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(243, 112, 33, 0.18);
+  border-color: var(--lpu-orange);
+}
+
+@keyframes pulseCardGlow {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 112, 33, 0.7); }
+  50% { transform: scale(1.03); box-shadow: 0 0 0 16px rgba(243, 112, 33, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 112, 33, 0); }
+}
+
+.pulse-highlight-card {
+  animation: pulseCardGlow 1.2s ease-in-out 2;
+  border-color: var(--lpu-orange) !important;
+  box-shadow: 0 0 20px rgba(243, 112, 33, 0.5) !important;
 }
 
 .stat-icon-wrapper {

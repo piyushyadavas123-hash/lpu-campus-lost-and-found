@@ -813,7 +813,7 @@
       const possibleMatch = !isLost && !isReturned ? getMatchForFoundItem(item.id) : null;
 
       return `
-        <div class="item-card" data-item-id="${item.id}">
+        <div class="item-card" data-item-id="${item.id}" id="item-card-${item.id}">
           <div class="item-card-top">
             <div class="category-icon-badge cat-${item.category}">${icon}</div>
             <span class="status-badge-pill ${statusBadgeClass}">${statusText}</span>
@@ -905,6 +905,18 @@
     }
 
     renderItems();
+
+    // Responsive auto-scroll: if user is on board, smoothly position search/grid into viewport
+    if (currentTab === 'board') {
+      const searchHero = document.querySelector('.search-hero');
+      if (searchHero) {
+        const rect = searchHero.getBoundingClientRect();
+        if (rect.top < 65 || rect.top > window.innerHeight - 150) {
+          const topPos = searchHero.getBoundingClientRect().top + window.pageYOffset - 110;
+          window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+        }
+      }
+    }
   };
 
   window.handleSearchInput = function (query) {
@@ -942,9 +954,9 @@
   }
 
   // =========================================================================
-  // Tab Switching Engine
+  // Tab Switching Engine (Intelligent Viewport Auto-Scroll)
   // =========================================================================
-  window.switchTab = function (tabId) {
+  window.switchTab = function (tabId, shouldScroll = true) {
     playChime('click');
     currentTab = tabId;
 
@@ -982,9 +994,51 @@
       renderAdminDashboard();
     }
 
-    if (typeof window.scrollTo === 'function') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Responsive auto-scroll: smoothly scroll directly into the selected feature
+    if (shouldScroll && typeof window.scrollTo === 'function') {
+      if (tabId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (tabId === 'board') {
+        const boardEl = document.getElementById('tab-board');
+        if (boardEl) {
+          const topPos = boardEl.getBoundingClientRect().top + window.pageYOffset - 110;
+          window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+        }
+      } else {
+        const tabsNav = document.querySelector('.main-tabs-nav');
+        if (tabsNav) {
+          const navTop = tabsNav.getBoundingClientRect().top + window.pageYOffset - 72;
+          window.scrollTo({ top: Math.max(0, navTop), behavior: 'smooth' });
+        } else if (targetPanel) {
+          targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
     }
+  };
+
+  // Jump and Smooth-Scroll to specific item card on board
+  window.scrollToItem = function (itemId) {
+    playChime('click');
+    window.switchTab('board', false);
+
+    // Reset filters to guarantee item is visible
+    activeFilters.status = 'all';
+    activeFilters.category = 'all';
+    activeFilters.search = '';
+    activeFilters.location = 'all';
+    syncFilterUI();
+    renderItems();
+
+    setTimeout(() => {
+      const card = document.getElementById(`item-card-${itemId}`) || document.querySelector(`.item-card[data-item-id="${itemId}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('pulse-highlight-card');
+        setTimeout(() => card.classList.remove('pulse-highlight-card'), 2800);
+      } else {
+        window.viewItemDetails(itemId);
+      }
+    }, 120);
   };
 
   // =========================================================================
