@@ -301,9 +301,40 @@
     NOTIFS: 'lpu_campus_connect_notifs_v3',
     ROLE: 'lpu_campus_connect_role_v3',
     AUDIO: 'lpu_campus_connect_audio_v3',
-    THEME: 'lpu_campus_connect_theme_v3'
+    THEME: 'lpu_campus_connect_theme_v3',
+    USERS: 'lpu_campus_connect_users_v1',
+    CURRENT_USER: 'lpu_campus_connect_current_user_v1'
   };
 
+  const INITIAL_USERS = [
+    {
+      id: 'USR-1001',
+      name: 'Piyush Kumar',
+      email: 'piyushyadavas123@gmail.com',
+      phone: '9876543210',
+      regNo: '12204918',
+      role: 'student',
+      password: 'password123',
+      karma: 150,
+      avatar: '👨‍🎓',
+      createdAt: '2026-11-14'
+    },
+    {
+      id: 'USR-9001',
+      name: 'Subhash Kumar',
+      email: 'admin@lpu.in',
+      phone: '9818245170',
+      regNo: 'STAFF-SEC-34',
+      role: 'admin',
+      password: 'admin123',
+      designation: 'Chief Security Officer (Block 34 Central Desk)',
+      avatar: '🛡️',
+      createdAt: '2026-11-14'
+    }
+  ];
+
+  let users = [];
+  let currentUser = null;
   let items = [];
   let buildings = [];
   let claims = [];
@@ -441,6 +472,13 @@
   // =========================================================================
   function loadState() {
     try {
+      const storedUsers = localStorage.getItem(STORAGE_KEYS.USERS);
+      users = storedUsers ? JSON.parse(storedUsers) : INITIAL_USERS;
+
+      const storedUser = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+      currentUser = storedUser ? JSON.parse(storedUser) : users[0];
+      currentRole = currentUser ? currentUser.role : 'student';
+
       const storedItems = localStorage.getItem(STORAGE_KEYS.ITEMS);
       items = storedItems ? JSON.parse(storedItems) : INITIAL_ITEMS;
 
@@ -453,9 +491,6 @@
       const storedActivity = localStorage.getItem(STORAGE_KEYS.ACTIVITY);
       activityLog = storedActivity ? JSON.parse(storedActivity) : INITIAL_ACTIVITY;
 
-      const storedRole = localStorage.getItem(STORAGE_KEYS.ROLE);
-      if (storedRole) currentRole = storedRole;
-
       const storedAudio = localStorage.getItem(STORAGE_KEYS.AUDIO);
       if (storedAudio !== null) audioEnabled = JSON.parse(storedAudio);
 
@@ -463,10 +498,26 @@
       if (storedTheme !== null) darkMode = JSON.parse(storedTheme);
     } catch (e) {
       console.error('Error loading LocalStorage state:', e);
+      users = INITIAL_USERS;
+      currentUser = INITIAL_USERS[0];
+      currentRole = 'student';
       items = INITIAL_ITEMS;
       buildings = INITIAL_BUILDINGS;
       claims = INITIAL_CLAIMS;
       activityLog = INITIAL_ACTIVITY;
+    }
+  }
+
+  function saveUsers() {
+    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+  }
+
+  function saveCurrentUser() {
+    if (currentUser) {
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+      localStorage.setItem(STORAGE_KEYS.ROLE, currentUser.role);
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
     }
   }
 
@@ -927,6 +978,7 @@
     } else if (tabId === 'student-dashboard') {
       renderStudentDashboard();
     } else if (tabId === 'admin-dashboard') {
+      updateAuthUI();
       renderAdminDashboard();
     }
 
@@ -2504,16 +2556,498 @@
   // Switch Active User Persona / Role
   window.switchRole = function (role) {
     playChime('click');
-    currentRole = role;
-    localStorage.setItem(STORAGE_KEYS.ROLE, role);
-    if (role === 'security' || role === 'faculty') {
-      window.switchTab('admin-dashboard');
-      showToast('🛡️ Switched to Chief Security Officer / Admin Station');
+    if (role === 'security' || role === 'admin' || role === 'faculty') {
+      window.quickFillLogin('admin');
     } else {
-      window.switchTab('student-dashboard');
-      showToast('🎓 Switched to Student Persona (Aman Sharma)');
+      window.quickFillLogin('student');
     }
   };
+
+  // =========================================================================
+  // REAL AUTHENTICATION & ROLE-BASED ACCESS CONTROL (STUDENT VS ADMIN)
+  // =========================================================================
+  window.handleAuthTriggerClick = function () {
+    playChime('click');
+    if (currentUser) {
+      const pop = document.getElementById('userProfileMenuPopover');
+      if (pop) pop.classList.toggle('show');
+    } else {
+      window.openAuthModal('signin');
+    }
+  };
+
+  window.closeUserMenuPopover = function () {
+    const pop = document.getElementById('userProfileMenuPopover');
+    if (pop) pop.classList.remove('show');
+  };
+
+  window.openAuthModal = function (tab = 'signin') {
+    playChime('click');
+    window.switchAuthTab(tab);
+    const modal = document.getElementById('authModal');
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeAuthModal = function () {
+    const modal = document.getElementById('authModal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.switchAuthTab = function (tab) {
+    const btnIn = document.getElementById('tabSignInBtn');
+    const btnUp = document.getElementById('tabSignUpBtn');
+    const pnlIn = document.getElementById('authSignInPanel');
+    const pnlUp = document.getElementById('authSignUpPanel');
+    const heading = document.getElementById('authModalHeading');
+
+    if (tab === 'signin') {
+      if (btnIn) btnIn.classList.add('active');
+      if (btnUp) btnUp.classList.remove('active');
+      if (pnlIn) pnlIn.style.display = 'block';
+      if (pnlUp) pnlUp.style.display = 'none';
+      if (heading) heading.textContent = '🔐 Campus Account Sign In';
+    } else {
+      if (btnIn) btnIn.classList.remove('active');
+      if (btnUp) btnUp.classList.add('active');
+      if (pnlIn) pnlIn.style.display = 'none';
+      if (pnlUp) pnlUp.style.display = 'block';
+      if (heading) heading.textContent = '📝 Create Campus Connect Account';
+    }
+  };
+
+  window.handleRoleRadioChange = function (role) {
+    const cardStudent = document.getElementById('roleCardStudent');
+    const cardAdmin = document.getElementById('roleCardAdmin');
+    const keyGroup = document.getElementById('adminSecretKeyGroup');
+
+    if (role === 'admin') {
+      if (cardStudent) cardStudent.classList.remove('active');
+      if (cardAdmin) cardAdmin.classList.add('active');
+      if (keyGroup) keyGroup.style.display = 'block';
+    } else {
+      if (cardStudent) cardStudent.classList.add('active');
+      if (cardAdmin) cardAdmin.classList.remove('active');
+      if (keyGroup) keyGroup.style.display = 'none';
+    }
+  };
+
+  window.handleGoogleLogin = function () {
+    playChime('celebrate');
+    // Authentic Google account connected in user profile: piyushyadavas123@gmail.com
+    let user = users.find(u => u.email === 'piyushyadavas123@gmail.com');
+    if (!user) {
+      user = {
+        id: `USR-${Math.floor(1000 + Math.random() * 9000)}`,
+        name: 'Piyush Kumar',
+        email: 'piyushyadavas123@gmail.com',
+        phone: '9876543210',
+        regNo: '12204918',
+        role: 'student',
+        karma: 150,
+        avatar: '👨‍🎓',
+        createdAt: new Date().toISOString().split('T')[0]
+      };
+      users.push(user);
+      saveUsers();
+    }
+
+    currentUser = user;
+    currentRole = user.role;
+    saveCurrentUser();
+    window.closeAuthModal();
+    updateAuthUI();
+
+    showSuccessCelebration(
+      'Signed In with Google!',
+      `Welcome, <strong>${user.name}</strong>!<br>Signed in via <strong>${user.email}</strong>.<br>Account Role: <strong>🎓 Student / Campus Resident</strong>.`
+    );
+    showToast(`✅ Welcome back, ${user.name}!`);
+  };
+
+  window.handleUserSignIn = function () {
+    const idEl = document.getElementById('loginIdentifier');
+    const passEl = document.getElementById('loginPassword');
+    const identifier = idEl ? idEl.value.trim() : '';
+    const password = passEl ? passEl.value : '';
+
+    if (!identifier) {
+      showToast('⚠️ Please enter your Gmail, LPU Email or Mobile Number');
+      if (idEl) idEl.focus();
+      return;
+    }
+
+    const user = users.find(u => 
+      (u.email.toLowerCase() === identifier.toLowerCase() || u.phone === identifier || u.regNo === identifier)
+    );
+
+    if (!user || (user.password && password && user.password !== password)) {
+      showToast('⚠️ Invalid credentials. Use demo evaluation logins or check password.');
+      return;
+    }
+
+    playChime('celebrate');
+    currentUser = user;
+    currentRole = user.role;
+    saveCurrentUser();
+    window.closeAuthModal();
+    updateAuthUI();
+
+    if (idEl) idEl.value = '';
+    if (passEl) passEl.value = '';
+
+    showToast(`✅ Signed in as ${user.name} (${user.role === 'admin' ? '🛡️ Campus Admin' : '🎓 Student'})`);
+
+    if (user.role === 'admin') {
+      window.switchTab('admin-dashboard');
+    } else {
+      window.switchTab('student-dashboard');
+    }
+  };
+
+  window.handleUserSignUp = function () {
+    const nameEl = document.getElementById('regFullName');
+    const idEl = document.getElementById('regIdentifier');
+    const regNoEl = document.getElementById('regStudentReg');
+    const passEl = document.getElementById('regPassword');
+    const adminKeyEl = document.getElementById('regAdminKey');
+
+    const name = nameEl ? nameEl.value.trim() : '';
+    const identifier = idEl ? idEl.value.trim() : '';
+    const regNo = regNoEl ? regNoEl.value.trim() : '';
+    const password = passEl ? passEl.value : '';
+    const roleRadio = document.querySelector('input[name="accountRoleType"]:checked');
+    const role = roleRadio ? roleRadio.value : 'student';
+
+    if (!name || !identifier) {
+      showToast('⚠️ Full Name and Email/Mobile are required');
+      return;
+    }
+
+    if (role === 'admin') {
+      const adminKey = adminKeyEl ? adminKeyEl.value.trim() : '';
+      if (adminKey !== 'LPUADMIN2026') {
+        showToast('⚠️ Incorrect Admin Key! Evaluation key is: LPUADMIN2026');
+        return;
+      }
+    }
+
+    const isEmail = identifier.includes('@');
+    const newUser = {
+      id: `USR-${Math.floor(1000 + Math.random() * 9000)}`,
+      name,
+      email: isEmail ? identifier : `${identifier}@lpu-sms.in`,
+      phone: !isEmail ? identifier : '9876543210',
+      regNo: regNo || (role === 'admin' ? 'STAFF-SEC' : '12204918'),
+      role,
+      password: password || 'password123',
+      karma: role === 'admin' ? 500 : 50,
+      avatar: role === 'admin' ? '🛡️' : '👨‍🎓',
+      createdAt: new Date().toISOString().split('T')[0]
+    };
+
+    users.push(newUser);
+    saveUsers();
+
+    currentUser = newUser;
+    currentRole = newUser.role;
+    saveCurrentUser();
+    window.closeAuthModal();
+    updateAuthUI();
+
+    playChime('celebrate');
+    showSuccessCelebration(
+      'Account Created Successfully!',
+      `Welcome to LPU Campus Connect, <strong>${newUser.name}</strong>!<br>Account ID: <strong>${newUser.id}</strong><br>Role: <strong>${role === 'admin' ? '🛡️ Campus Security Admin' : '🎓 Student'}</strong>.`
+    );
+    showToast(`🎉 Account created! Welcome, ${newUser.name}.`);
+
+    if (role === 'admin') {
+      window.switchTab('admin-dashboard');
+    } else {
+      window.switchTab('student-dashboard');
+    }
+  };
+
+  window.quickFillLogin = function (role) {
+    playChime('click');
+    let user = users.find(u => u.role === role);
+    if (!user) {
+      user = role === 'admin' ? INITIAL_USERS[1] : INITIAL_USERS[0];
+    }
+    currentUser = user;
+    currentRole = user.role;
+    saveCurrentUser();
+    window.closeAuthModal();
+    updateAuthUI();
+
+    showToast(`⚡ Switched to ${user.name} (${user.role === 'admin' ? '🛡️ Security Officer' : '🎓 Student'})`);
+
+    if (role === 'admin') {
+      window.switchTab('admin-dashboard');
+    } else {
+      window.switchTab('student-dashboard');
+    }
+  };
+
+  window.logoutUser = function () {
+    playChime('click');
+    const oldName = currentUser ? currentUser.name : 'User';
+    currentUser = null;
+    currentRole = 'student';
+    saveCurrentUser();
+    window.closeUserMenuPopover();
+    updateAuthUI();
+    window.switchTab('board');
+    showToast(`👋 Signed out successfully. See you soon, ${oldName}!`);
+  };
+
+  window.handleForgotPassword = function () {
+    showToast('📩 Password reset instructions sent to your registered Gmail / Phone number.');
+  };
+
+  function updateAuthUI() {
+    const displayNameEl = document.getElementById('userDisplayName');
+    const avatarEl = document.getElementById('userAvatarIcon');
+    const badgeEl = document.getElementById('userRoleBadge');
+    const popoverName = document.getElementById('popoverUserName');
+    const popoverMeta = document.getElementById('popoverUserMeta');
+    const popoverAdminBtn = document.getElementById('popoverAdminBtn');
+    const adminGatekeeper = document.getElementById('adminGatekeeperNotice');
+    const adminWrap = document.getElementById('adminDashboardWrap');
+
+    if (currentUser) {
+      if (displayNameEl) displayNameEl.textContent = currentUser.name.split(' ')[0];
+      if (avatarEl) avatarEl.textContent = currentUser.avatar || (currentUser.role === 'admin' ? '🛡️' : '👨‍🎓');
+      if (badgeEl) {
+        badgeEl.style.display = 'inline-block';
+        badgeEl.textContent = currentUser.role === 'admin' ? 'Admin' : 'Student';
+        badgeEl.className = `user-badge-role ${currentUser.role}`;
+      }
+      if (popoverName) popoverName.textContent = currentUser.name;
+      if (popoverMeta) popoverMeta.textContent = `${currentUser.email} · ${currentUser.regNo || ''}`;
+      if (popoverAdminBtn) popoverAdminBtn.style.display = currentUser.role === 'admin' ? 'flex' : 'none';
+
+      // Update Student Dashboard Banner if present
+      renderStudentDashboard();
+
+      // Update Admin tab visibility based on role
+      if (currentUser.role === 'admin') {
+        if (adminGatekeeper) adminGatekeeper.style.display = 'none';
+        if (adminWrap) adminWrap.style.display = 'block';
+      } else {
+        if (adminGatekeeper) adminGatekeeper.style.display = 'block';
+        if (adminWrap) adminWrap.style.display = 'none';
+      }
+    } else {
+      if (displayNameEl) displayNameEl.textContent = 'Sign In';
+      if (avatarEl) avatarEl.textContent = '👤';
+      if (badgeEl) badgeEl.style.display = 'none';
+      if (adminGatekeeper) adminGatekeeper.style.display = 'block';
+      if (adminWrap) adminWrap.style.display = 'none';
+    }
+  }
+
+  // Close profile menu popover when clicking outside
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#userProfileWidget')) {
+      window.closeUserMenuPopover();
+    }
+  });
+
+  // =========================================================================
+  // AI CAMPUS RECOVERY CHATBOT ASSISTANT
+  // =========================================================================
+  window.toggleAiChat = function () {
+    playChime('click');
+    const win = document.getElementById('aiChatWindow');
+    if (win) {
+      win.classList.toggle('open');
+      if (win.classList.contains('open')) {
+        setTimeout(() => {
+          const input = document.getElementById('aiChatInput');
+          if (input && input.focus) input.focus();
+        }, 150);
+      }
+    }
+  };
+
+  window.handleQuickChip = function (chipText) {
+    const input = document.getElementById('aiChatInput');
+    if (input) input.value = chipText;
+    window.sendAiChatMessage();
+  };
+
+  window.sendAiChatMessage = function () {
+    const input = document.getElementById('aiChatInput');
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    appendChatMessage('user', escapeHtml(text));
+    playChime('click');
+
+    // Simulate AI thinking and reply
+    setTimeout(() => {
+      const reply = generateAiCampusResponse(text);
+      appendChatMessage('bot', reply.html);
+      playChime('karma');
+    }, 450);
+  };
+
+  function appendChatMessage(sender, htmlContent) {
+    const container = document.getElementById('aiChatMessages');
+    if (!container) return;
+
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `chat-msg ${sender}`;
+    msgDiv.innerHTML = `
+      <div class="chat-bubble">${htmlContent}</div>
+      <span class="chat-msg-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+    `;
+
+    container.appendChild(msgDiv);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function generateAiCampusResponse(query) {
+    const q = query.toLowerCase();
+
+    // 1. ID Cards
+    if (q.includes('id card') || q.includes('identity card') || q.includes('id')) {
+      const foundCards = items.filter(it => it.category === 'id-card' && it.status !== 'returned');
+      return {
+        html: `
+          🆔 <strong>Student ID Card Inquiries:</strong><br><br>
+          Student ID cards found across LPU are routed immediately to the <strong>Block 34 CSE Helpdesk</strong> or <strong>Central Library Level 1 Desk</strong>.
+          <br><br>
+          ${foundCards.length > 0 ? `Currently, <strong>${foundCards.length} ID Card(s)</strong> are waiting in campus safe bins.` : 'No uncollected ID cards in this moment.'}
+          <div class="chat-action-btn-row">
+            <button class="btn-chat-action" onclick="window.setFilter('category','id-card'); window.switchTab('board'); window.toggleAiChat();">🔍 View ID Cards on Board</button>
+            <button class="btn-chat-action" onclick="window.openLostModal(); window.toggleAiChat();">🔴 Report Lost ID</button>
+          </div>
+        `
+      };
+    }
+
+    // 2. Calculator / Casio / Books
+    if (q.includes('calculator') || q.includes('casio') || q.includes('book') || q.includes('classwiz')) {
+      const matches = items.filter(it => it.category === 'books' || it.title.toLowerCase().includes('calculator'));
+      return {
+        html: `
+          📚 <strong>Calculators & Academic Supplies:</strong><br><br>
+          Scientific calculators (like the Casio fx-991CW) are frequently deposited by students near <strong>Block 34</strong>, <strong>Block 36 lecture rooms</strong>, or <strong>BH Hostels</strong>.
+          <br><br>
+          ${matches.length > 0 ? `We currently have <strong>${matches[0].title}</strong> recorded at <em>${matches[0].location}</em>!` : 'Search our real-time database.'}
+          <div class="chat-action-btn-row">
+            <button class="btn-chat-action" onclick="window.handleSearchInput('calculator'); window.switchTab('board'); window.toggleAiChat();">🔍 Search Calculators</button>
+            <button class="btn-chat-action" onclick="window.openLostModal(); window.toggleAiChat();">🔴 File Missing Report</button>
+          </div>
+        `
+      };
+    }
+
+    // 3. Laptop, Charger, Earbuds
+    if (q.includes('laptop') || q.includes('charger') || q.includes('dell') || q.includes('earbuds') || q.includes('phone') || q.includes('mobile')) {
+      return {
+        html: `
+          💻 <strong>Electronics & Accessories:</strong><br><br>
+          High-value electronics are secured inside locked physical Safe Bins at official security desks. Claimants must answer the <strong>Anti-Fraud Security Challenge</strong> (e.g. wallpaper description, serial mark, or stickers) to receive their 4-digit Handover OTP gatepass.
+          <div class="chat-action-btn-row">
+            <button class="btn-chat-action" onclick="window.switchTab('board'); window.toggleAiChat();">📦 Browse Recovery Board</button>
+            <button class="btn-chat-action" onclick="window.openLostModal(); window.toggleAiChat();">🔴 Report Lost Device</button>
+          </div>
+        `
+      };
+    }
+
+    // 4. Campus Desks, Locations & Navigation
+    if (q.includes('block') || q.includes('desk') || q.includes('helpdesk') || q.includes('security') || q.includes('library') || q.includes('location') || q.includes('map') || q.includes('unimall')) {
+      return {
+        html: `
+          📍 <strong>24/7 Verified Campus Drop Stations:</strong><br><br>
+          • <strong>Block 34 CSE Helpdesk:</strong> Ground floor entrance under Officer Subhash Kumar.<br>
+          • <strong>Central Library Helpdesk:</strong> Dr. APJ Abdul Kalam Library Level 1 silent study desk.<br>
+          • <strong>UniMall Central Helpdesk:</strong> Opposite food court entrance.<br>
+          • <strong>Main Gate 1 Kiosk:</strong> GT Road entrance checkpoint.
+          <div class="chat-action-btn-row">
+            <button class="btn-chat-action" onclick="window.switchTab('map'); window.toggleAiChat();">🗺️ Open 600-Acre Map</button>
+          </div>
+        `
+      };
+    }
+
+    // 5. Campus Karma & Rewards
+    if (q.includes('karma') || q.includes('reward') || q.includes('points') || q.includes('nescafe')) {
+      return {
+        html: `
+          🎁 <strong>Campus Karma Reward Program:</strong><br><br>
+          Students who discover missing items and report them receive <strong>+50 Campus Karma Points</strong> credited to their student profile instantly upon submission.
+          <br><br>
+          Karma points can be redeemed at campus food partners including <strong>UniMall Nescafe</strong> and university tuck shops!
+          <div class="chat-action-btn-row">
+            <button class="btn-chat-action" onclick="window.openFoundModal(); window.toggleAiChat();">🟢 Report Found Item (+50 Karma)</button>
+          </div>
+        `
+      };
+    }
+
+    // 6. INT335 Course & Design Thinking
+    if (q.includes('int335') || q.includes('design thinking') || q.includes('checkpoint') || q.includes('marks') || q.includes('stage')) {
+      return {
+        html: `
+          📘 <strong>INT335 Design Thinking Project Guide:</strong><br><br>
+          This project implements <strong>Problem P04: Smart Lost & Found Recovery</strong> across 5 human-centred stages:
+          <br>
+          1️⃣ <strong>Empathize:</strong> 12 student & guard interviews at Block 34.<br>
+          2️⃣ <strong>Define:</strong> Problem statement on lost belongings.<br>
+          3️⃣ <strong>Ideate:</strong> Digital Safe Bins + OTP Gatepass.<br>
+          4️⃣ <strong>Prototype:</strong> Full Leaflet map & match algorithms.<br>
+          5️⃣ <strong>Test:</strong> Checkpoint 6 live campus testing.
+          <div class="chat-action-btn-row">
+            <button class="btn-chat-action" onclick="window.switchTab('case-study'); window.toggleAiChat();">📑 View Design Thinking Dossier</button>
+          </div>
+        `
+      };
+    }
+
+    // 7. Dynamic Database Search Check
+    const matchedItems = items.filter(it => 
+      it.title.toLowerCase().includes(q) || 
+      it.location.toLowerCase().includes(q) || 
+      it.category.toLowerCase().includes(q)
+    );
+
+    if (matchedItems.length > 0) {
+      const topMatch = matchedItems[0];
+      return {
+        html: `
+          🔎 <strong>Match Found in Campus Database:</strong><br><br>
+          Found item matching "<strong>${escapeHtml(query)}</strong>":<br>
+          📦 <strong>${escapeHtml(topMatch.title)}</strong><br>
+          📍 ${escapeHtml(topMatch.location)} (${escapeHtml(topMatch.status === 'lost' ? 'Reported Lost' : 'In Custody')})
+          <div class="chat-action-btn-row">
+            <button class="btn-chat-action" onclick="window.viewItemDetails('${topMatch.id}'); window.toggleAiChat();">🔍 View Dossier</button>
+            <button class="btn-chat-action" onclick="window.handleSearchInput('${escapeHtml(query)}'); window.switchTab('board'); window.toggleAiChat();">Browse All Matches</button>
+          </div>
+        `
+      };
+    }
+
+    // Default Fallback
+    return {
+      html: `
+        🤖 I'm here to assist you with anything related to <strong>LPU Campus Connect</strong>!
+        <br><br>
+        You can ask me to search for lost items, find campus security desk locations, explain how to claim belongings with your 4-digit OTP, or view INT335 Design Thinking rubrics.
+        <div class="chat-action-btn-row">
+          <button class="btn-chat-action" onclick="window.openLostModal(); window.toggleAiChat();">🔴 Report Lost Item</button>
+          <button class="btn-chat-action" onclick="window.openFoundModal(); window.toggleAiChat();">🟢 Report Found Item</button>
+          <button class="btn-chat-action" onclick="window.switchTab('map'); window.toggleAiChat();">🗺️ Campus Map</button>
+        </div>
+      `
+    };
+  }
 
   // Print INT335 Project Academic Dossier
   window.printAcademicReport = function () {
@@ -2526,6 +3060,7 @@
   // =========================================================================
   document.addEventListener('DOMContentLoaded', function () {
     loadState();
+    updateAuthUI();
     applyTheme();
     updateAudioButtonUI();
     updateStatisticsCounters();

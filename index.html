@@ -106,14 +106,31 @@
 
       <!-- Right Header Actions -->
       <div class="header-actions">
-        <!-- Persona Quick Switcher -->
-        <div class="role-switcher-pill">
-          <label for="roleSelect" style="color:var(--text-muted); font-size:0.75rem;">Role:</label>
-          <select id="roleSelect" class="role-select" onchange="window.switchRole(this.value)">
-            <option value="student">🎓 Student (Aman Sharma)</option>
-            <option value="security">🛡️ Security Desk Officer (Subhash Kumar)</option>
-            <option value="faculty">👨‍🏫 Evaluator / Faculty View</option>
-          </select>
+        <!-- User Account / Profile Trigger & Popover -->
+        <div class="user-profile-widget" id="userProfileWidget">
+          <button class="btn-auth-trigger" id="authTriggerBtn" onclick="window.handleAuthTriggerClick()">
+            <span id="userAvatarIcon" style="font-size:1.1rem;">👤</span>
+            <span id="userDisplayName">Sign In</span>
+            <span id="userRoleBadge" class="user-badge-role student" style="display:none;">Student</span>
+          </button>
+          <div class="user-profile-menu-popover" id="userProfileMenuPopover">
+            <div class="profile-popover-header">
+              <div class="profile-popover-name" id="popoverUserName">Piyush Kumar</div>
+              <div class="profile-popover-meta" id="popoverUserMeta">piyushyadavas123@gmail.com · Reg: 12204918</div>
+            </div>
+            <button class="profile-menu-item" onclick="window.switchTab('student-dashboard'); window.closeUserMenuPopover();">
+              <span>🎓 My Student Portal</span>
+            </button>
+            <button class="profile-menu-item" id="popoverAdminBtn" onclick="window.switchTab('admin-dashboard'); window.closeUserMenuPopover();" style="display:none;">
+              <span>🛡️ Admin Station</span>
+            </button>
+            <button class="profile-menu-item" onclick="window.openAuthModal(); window.closeUserMenuPopover();">
+              <span>🔄 Switch / Manage Account</span>
+            </button>
+            <button class="profile-menu-item logout" onclick="window.logoutUser()">
+              <span>🚪 Sign Out</span>
+            </button>
+          </div>
         </div>
 
         <!-- Dark/Light Theme Toggle -->
@@ -548,16 +565,16 @@
         <!-- Student Profile Summary -->
         <div class="profile-summary-header">
           <div class="student-avatar-group">
-            <div class="student-avatar-circle">AS</div>
+            <div class="student-avatar-circle" id="studentDashAvatar">PK</div>
             <div class="student-meta-box">
-              <h3>Aman Sharma</h3>
-              <p>Registration No: <strong>12204918</strong> · B.Tech CSE (Full Stack Development) · Section K22AA</p>
+              <h3 id="studentDashName">Piyush Kumar</h3>
+              <p id="studentDashMeta">Registration No: <strong id="studentDashReg">12204918</strong> · B.Tech CSE (Full Stack Development) · Section K22AA</p>
             </div>
           </div>
           <div style="display:flex; gap:16px; align-items:center;">
             <div style="text-align:right;">
               <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Campus Karma</span>
-              <div style="font-size:1.4rem; font-weight:800; color:var(--lpu-orange);">150 Points</div>
+              <div id="studentDashKarma" style="font-size:1.4rem; font-weight:800; color:var(--lpu-orange);">150 Points</div>
               <span style="font-size:0.72rem; color:#10b981; font-weight:600;">☕ Redeemable at UniMall Nescafe</span>
             </div>
           </div>
@@ -616,7 +633,22 @@
          TAB 5: ADMIN DASHBOARD & SECURITY KIOSK
          ==================================================================== -->
     <section id="tab-admin-dashboard" class="tab-panel">
-      <div class="admin-dashboard-wrap">
+      <!-- Admin Gatekeeper Notice (Displayed when Student is logged in) -->
+      <div id="adminGatekeeperNotice" class="admin-lock-banner" style="display:none;">
+        <div style="font-size:3.2rem; margin-bottom:12px;">🛡️</div>
+        <h3>Restricted: Campus Security & Faculty Access</h3>
+        <p>This station manages physical safe bins, claims approval, building registry, and OTP gatepass verifications. Only authorized <strong>Security Desk Officers</strong> and <strong>INT335 Faculty Evaluators</strong> are permitted.</p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="btn btn-report-gradient" onclick="window.quickFillLogin('admin')">
+            <span>⚡ Unlock as Security Admin (Subhash Kumar)</span>
+          </button>
+          <button type="button" class="btn-card-action btn-card-view" onclick="window.openAuthModal('signin')">
+            <span>Sign In with Admin Account</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-dashboard-wrap" id="adminDashboardWrap">
         <!-- Admin Banner -->
         <div class="admin-banner-card">
           <div class="admin-banner-left">
@@ -1414,6 +1446,180 @@
           <span>Done</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- 8. AUTHENTICATION & ACCOUNT MODAL (STUDENT VS ADMIN) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 id="authModalHeading">🔐 Campus Account Access</h3>
+        <button class="modal-close-btn" onclick="window.closeAuthModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:20px;">
+        <!-- Auth Tabs: Sign In vs Create Account -->
+        <div class="auth-tabs-nav">
+          <button class="auth-tab-btn active" id="tabSignInBtn" onclick="window.switchAuthTab('signin')">Sign In</button>
+          <button class="auth-tab-btn" id="tabSignUpBtn" onclick="window.switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <!-- 1-Click Google Login -->
+        <button type="button" class="btn-google-login" onclick="window.handleGoogleLogin()">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.03h3.88c2.27-2.09 3.66-5.17 3.66-9.12z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.03c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.13C3.27 21.43 7.35 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.13z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.35 0 3.27 2.57 1.25 6.58l4.03 3.13c.95-2.83 3.6-4.96 6.72-4.96z"/></svg>
+          <span>Continue with Google (piyushyadavas123@gmail.com)</span>
+        </button>
+
+        <div class="auth-divider-line">
+          <span>Or with credentials</span>
+        </div>
+
+        <!-- Sign In Form Panel -->
+        <div id="authSignInPanel">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label">Gmail, LPU Email or Mobile Number *</label>
+            <input type="text" id="loginIdentifier" class="form-input" placeholder="e.g. 12204918@lpu.in, piyush@gmail.com, or 9876543210" onkeydown="if(event.key==='Enter') window.handleUserSignIn()">
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label">Password *</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter password" onkeydown="if(event.key==='Enter') window.handleUserSignIn()">
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <label style="font-size:0.78rem; color:var(--text-muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="rememberMeCheckbox" checked> Remember me
+            </label>
+            <a href="javascript:void(0)" onclick="window.handleForgotPassword()" style="font-size:0.75rem; color:var(--lpu-orange); font-weight:600; text-decoration:none;">Forgot password?</a>
+          </div>
+
+          <button type="button" class="btn btn-report-gradient" style="width:100%; justify-content:center; margin-bottom:14px;" onclick="window.handleUserSignIn()">
+            <span>Sign In to Campus Connect</span>
+          </button>
+
+          <!-- Quick Demo Accounts -->
+          <div style="background:var(--bg-alt); padding:10px; border-radius:var(--radius-md); font-size:0.75rem;">
+            <div style="font-weight:700; color:var(--navy-heading); margin-bottom:6px;">⚡ Quick 1-Click Evaluation Logins:</div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-card-action btn-card-view" style="flex:1; font-size:0.72rem; padding:6px 8px;" onclick="window.quickFillLogin('student')">
+                🎓 Student View
+              </button>
+              <button type="button" class="btn-card-action btn-card-view" style="flex:1; font-size:0.72rem; padding:6px 8px; border-color:#fca5a5; color:#dc2626;" onclick="window.quickFillLogin('admin')">
+                🛡️ Admin / Security View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Create Account Form Panel -->
+        <div id="authSignUpPanel" style="display:none;">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="regFullName" class="form-input" placeholder="e.g. Piyush Kumar">
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label">Gmail, LPU Email or 10-Digit Mobile *</label>
+            <input type="text" id="regIdentifier" class="form-input" placeholder="e.g. piyush@gmail.com or 9876543210">
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label">LPU Registration Number (Optional for staff)</label>
+            <input type="text" id="regStudentReg" class="form-input" placeholder="e.g. 12204918">
+          </div>
+
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label">Account Role Type *</label>
+            <div class="role-radio-group">
+              <label class="role-radio-card active" id="roleCardStudent">
+                <input type="radio" name="accountRoleType" value="student" checked onchange="window.handleRoleRadioChange('student')">
+                <div>
+                  <strong style="font-size:0.8rem; display:block;">🎓 Student / Hosteller</strong>
+                  <span style="font-size:0.7rem; color:var(--text-muted);">Report, claim, track items & earn Karma points</span>
+                </div>
+              </label>
+              <label class="role-radio-card" id="roleCardAdmin">
+                <input type="radio" name="accountRoleType" value="admin" onchange="window.handleRoleRadioChange('admin')">
+                <div>
+                  <strong style="font-size:0.8rem; display:block; color:#dc2626;">🛡️ Campus Admin</strong>
+                  <span style="font-size:0.7rem; color:var(--text-muted);">Security Helpdesk, verify claims & bins</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Admin Passcode prompt if Admin selected -->
+          <div class="form-group" id="adminSecretKeyGroup" style="display:none; margin-bottom:10px; background:#fef2f2; border:1px solid #fecaca; padding:10px; border-radius:var(--radius-md);">
+            <label class="form-label" style="color:#b91c1c;">Security Admin Verification Key *</label>
+            <input type="password" id="regAdminKey" class="form-input" placeholder="Enter key (Evaluation: LPUADMIN2026)">
+            <span style="font-size:0.7rem; color:#b91c1c;">* Passcode is required to create authorized campus admin accounts</span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label">Create Password *</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Minimum 6 characters">
+          </div>
+
+          <button type="button" class="btn btn-report-gradient" style="width:100%; justify-content:center;" onclick="window.handleUserSignUp()">
+            <span>Create Account & Start</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. AI CAMPUS RECOVERY CHATBOT WIDGET -->
+  <div class="ai-chatbot-launcher" id="aiChatLauncher">
+    <div class="ai-launcher-label-pill" onclick="window.toggleAiChat()">
+      <span>🤖</span>
+      <span>Ask Campus AI</span>
+    </div>
+    <button class="ai-chat-btn-pulse" onclick="window.toggleAiChat()" title="Open LPU Campus Recovery AI Assistant">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+  </div>
+
+  <!-- AI Chat Window Modal -->
+  <div class="ai-chat-window-modal" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <div class="ai-chat-header-title">
+        <div class="ai-bot-avatar">🤖</div>
+        <div class="ai-bot-status-wrap">
+          <strong>LPU Campus AI Assistant</strong>
+          <div class="ai-status-indicator">
+            <span class="ai-status-dot"></span>
+            <span>Online · 24/7 Smart Campus Helper</span>
+          </div>
+        </div>
+      </div>
+      <button class="ai-chat-close-btn" onclick="window.toggleAiChat()" title="Close Chat">&times;</button>
+    </div>
+
+    <!-- Message History -->
+    <div class="ai-chat-body" id="aiChatMessages">
+      <div class="chat-msg bot">
+        <div class="chat-bubble">
+          👋 Hi there! I'm your <strong>LPU Campus Connect AI</strong>.
+          <br><br>
+          I can help you search found belongings, locate campus security desks, explain claim verification, or assist with INT335 Design Thinking requirements.
+          <br><br>
+          What can I help you find today?
+        </div>
+        <span class="chat-msg-time">Just now</span>
+      </div>
+    </div>
+
+    <!-- Quick Question Chips -->
+    <div class="ai-chat-quick-chips">
+      <button class="ai-quick-chip" onclick="window.handleQuickChip('Lost my Student ID Card')">🆔 Lost ID Card</button>
+      <button class="ai-quick-chip" onclick="window.handleQuickChip('Where is Block 34 Helpdesk?')">📍 Block 34 Helpdesk</button>
+      <button class="ai-quick-chip" onclick="window.handleQuickChip('Find Casio Calculator')">🔍 Find Calculator</button>
+      <button class="ai-quick-chip" onclick="window.handleQuickChip('How to earn Karma Points?')">🎁 Campus Karma</button>
+      <button class="ai-quick-chip" onclick="window.handleQuickChip('INT335 Design Thinking Stages')">📘 INT335 Stages</button>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="ai-chat-input-row">
+      <input type="text" id="aiChatInput" placeholder="Ask anything about campus lost & found..." onkeydown="if(event.key==='Enter') window.sendAiChatMessage()">
+      <button class="ai-chat-send-btn" onclick="window.sendAiChatMessage()" title="Send Message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
     </div>
   </div>
 
