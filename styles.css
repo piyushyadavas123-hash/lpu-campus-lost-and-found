@@ -3686,3 +3686,201 @@ body.dark-mode .ai-chat-input-row input:focus {
 .ai-chat-send-btn:hover {
   transform: scale(1.08);
 }
+
+
+/* ==========================================================================
+   UNIVERSAL MOBILE & MULTI-DEVICE RESPONSIVE OVERHAUL
+   ========================================================================== */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .main-tabs-nav {
+    top: 62px;
+  }
+  .tabs-container {
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .tab-link {
+    padding: 11px 12px;
+    font-size: 0.82rem;
+  }
+  .match-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .items-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .admin-banner-card,
+  .student-hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+  }
+  .admin-sub-nav {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+  .admin-tab-btn {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Clean 1-line top bar */
+  .top-academic-bar {
+    padding: 6px 12px;
+  }
+  .top-academic-bar .academic-sub {
+    display: none;
+  }
+  .academic-bar-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .checkpoint-indicator {
+    font-size: 0.72rem;
+  }
+
+  /* Clean, uncluttered mobile header */
+  .header-container {
+    padding: 10px 12px;
+    min-height: 60px;
+    gap: 8px;
+  }
+  .lpu-crest-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.78rem;
+  }
+  .brand-main-title {
+    font-size: 0.98rem;
+  }
+  .brand-tagline {
+    display: none;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .report-item-dropdown {
+    display: none;
+  }
+  .btn-auth-trigger {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+  .btn-auth-trigger .user-badge-role {
+    display: none !important;
+  }
+  .icon-action-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .mobile-hamburger-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Keep popovers inside viewport */
+  .notif-dropdown,
+  .user-profile-menu-popover {
+    max-width: calc(100vw - 24px);
+    right: 0;
+  }
+
+  /* Compact Hero & 2x2 Stats Grid */
+  .hero-section {
+    padding: 24px 14px;
+  }
+  .hero-main-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .hero-subtitle {
+    font-size: 0.92rem;
+  }
+  .hero-right-visual {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+  }
+  .floating-campus-card {
+    min-width: 245px;
+    scroll-snap-align: start;
+    padding: 14px;
+  }
+  .stats-section {
+    padding: 18px 12px;
+  }
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .stat-metric-card {
+    padding: 14px 12px;
+  }
+  .stat-metric-number {
+    font-size: 1.45rem;
+  }
+  .stat-metric-label {
+    font-size: 0.76rem;
+  }
+
+  /* Single-column cards & clean spacing */
+  .tab-panel {
+    padding: 18px 12px;
+  }
+  .items-card-grid,
+  .match-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .checkpoint-steps-track {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .checkpoint-node {
+    min-width: 72px;
+  }
+
+  /* Modals fit mobile screens cleanly */
+  .modal-dialog {
+    width: calc(100vw - 20px);
+    max-height: 90vh;
+    margin: 10px;
+  }
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 14px 16px;
+  }
+  .role-radio-group {
+    grid-template-columns: 1fr;
+  }
+
+  /* AI Chat Assistant mobile bottom-sheet */
+  .ai-chat-fab-wrap {
+    bottom: 14px;
+    right: 14px;
+  }
+  .ai-chat-fab-label {
+    display: none;
+  }
+  .ai-chat-window-modal {
+    left: 10px;
+    right: 10px;
+    bottom: 76px;
+    width: auto;
+    max-width: none;
+    height: 70vh;
+    max-height: calc(100vh - 96px);
+  }
+}
