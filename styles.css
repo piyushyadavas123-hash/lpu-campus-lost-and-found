@@ -3689,14 +3689,20 @@ body.dark-mode .ai-chat-input-row input:focus {
 
 
 /* ==========================================================================
-   UNIVERSAL MOBILE & MULTI-DEVICE RESPONSIVE OVERHAUL
+   UNIVERSAL MOBILE & MULTI-DEVICE RESPONSIVE OVERHAUL — v2
    ========================================================================== */
+
+/* ── Global overflow guard ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 html, body {
   overflow-x: hidden;
-  max-width: 100%;
+  max-width: 100vw;
+  width: 100%;
 }
 
-/* Prevent any CSS Grid / Flex child from overflowing its parent box */
+/* Prevent any grid/flex child from blowing out its parent */
 .search-bar-row > *,
 .hero-container > *,
 .map-grid-layout > *,
@@ -3710,19 +3716,28 @@ html, body {
   max-width: 100%;
 }
 
+/* Search box base constraints */
+.search-hero,
+.search-bar-row,
 .search-input-box,
 .search-input-box input,
-.filter-select {
+.filter-select,
+.status-tabs-row,
+.status-pill-group,
+.category-chips-scroll {
   min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
 }
 
+/* Admin table safe scroll */
 .admin-table-responsive {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
 }
 
+/* ── 768px breakpoint: tablet adjustments ── */
 @media (max-width: 768px) {
   .main-tabs-nav {
     top: 62px;
@@ -3739,7 +3754,7 @@ html, body {
     grid-template-columns: 1fr;
   }
   .items-card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   }
   .admin-banner-card,
   .student-hero-card {
@@ -3759,10 +3774,20 @@ html, body {
   }
 }
 
+/* ── 480px breakpoint: small phone adjustments ── */
+@media (max-width: 480px) {
+  .items-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 640px breakpoint: main mobile overhaul ── */
 @media (max-width: 640px) {
-  /* Clean 1-line top bar */
+
+  /* ── Top bar ── */
   .top-academic-bar {
     padding: 6px 12px;
+    overflow: hidden;
   }
   .top-academic-bar .academic-sub {
     display: none;
@@ -3772,30 +3797,42 @@ html, body {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    width: 100%;
+    overflow: hidden;
   }
   .checkpoint-indicator {
     font-size: 0.72rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  /* Clean, uncluttered mobile header */
+  /* ── Header ── */
   .header-container {
     padding: 10px 12px;
     min-height: 60px;
     gap: 8px;
+    width: 100%;
+    overflow: hidden;
   }
   .lpu-crest-icon {
     width: 36px;
     height: 36px;
     font-size: 0.78rem;
+    flex-shrink: 0;
   }
   .brand-main-title {
-    font-size: 0.98rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-tagline {
     display: none;
   }
   .header-actions {
     gap: 6px;
+    flex-shrink: 0;
   }
   .report-item-dropdown {
     display: none;
@@ -3804,6 +3841,7 @@ html, body {
     padding: 6px 10px;
     font-size: 0.76rem;
     gap: 5px;
+    white-space: nowrap;
   }
   .btn-auth-trigger .user-badge-role {
     display: none !important;
@@ -3811,42 +3849,49 @@ html, body {
   .icon-action-btn {
     width: 34px;
     height: 34px;
+    flex-shrink: 0;
   }
   .mobile-hamburger-btn {
     width: 36px;
     height: 36px;
+    flex-shrink: 0;
   }
 
-  /* Keep popovers inside viewport */
+  /* Popovers stay inside viewport */
   .notif-dropdown,
   .user-profile-menu-popover {
     max-width: calc(100vw - 24px);
     right: 0;
   }
 
-  /* Compact Hero & 2x2 Stats Grid */
+  /* ── Hero section ── */
   .hero-section {
-    padding: 22px 12px;
+    padding: 20px 12px;
   }
   .hero-main-title {
-    font-size: 1.7rem;
-    line-height: 1.2;
+    font-size: 1.55rem;
+    line-height: 1.25;
   }
   .hero-subtitle {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
   .hero-right-visual {
+    overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     gap: 12px;
     max-width: 100%;
+    padding-bottom: 8px;
   }
   .floating-campus-card {
-    min-width: 240px;
-    max-width: 82vw;
+    min-width: 230px;
+    max-width: 80vw;
     scroll-snap-align: start;
     padding: 14px;
+    flex-shrink: 0;
   }
+
+  /* ── Stats grid 2×2 ── */
   .stats-section {
     padding: 16px 12px;
   }
@@ -3858,56 +3903,78 @@ html, body {
     padding: 14px 10px;
   }
   .stat-metric-number {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
   }
   .stat-metric-label {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
   }
 
-  /* Fix Search Hero & Filter Bar Overflow */
+  /* ── Tab panel padding ── */
   .tab-panel {
-    padding: 16px 12px;
-    max-width: 100%;
+    padding: 14px 10px;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    box-sizing: border-box;
   }
+
+  /* ── Search hero box — THE KEY FIX ── */
   .search-hero {
-    padding: 14px;
-    margin-bottom: 16px;
-    border-radius: 14px;
+    padding: 12px 10px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    width: 100%;
     max-width: 100%;
     overflow: hidden;
+    box-sizing: border-box;
   }
+
+  /* Search bar: single-column stack */
   .search-bar-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
     width: 100%;
+    box-sizing: border-box;
   }
   .search-input-box {
     width: 100%;
-    padding: 9px 12px;
+    padding: 9px 10px;
     gap: 8px;
+    box-sizing: border-box;
+  }
+  .search-input-box svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
   }
   .search-input-box input {
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     width: 100%;
     min-width: 0;
+    box-sizing: border-box;
   }
   .filter-select {
     width: 100%;
-    padding: 9px 12px;
-    font-size: 0.84rem;
+    padding: 9px 10px;
+    font-size: 0.83rem;
     text-overflow: ellipsis;
+    box-sizing: border-box;
   }
 
-  /* Horizontal swipeable status pills instead of vertical stack */
+  /* ── Status pills: horizontal swipe row ── */
   .status-tabs-row {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-    padding-top: 12px;
+    gap: 8px;
+    padding-top: 10px;
     width: 100%;
+    overflow: hidden;
   }
   .status-pill-group {
+    display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -3915,6 +3982,7 @@ html, body {
     width: 100%;
     padding-bottom: 4px;
     gap: 6px;
+    box-sizing: border-box;
   }
   .status-pill-group::-webkit-scrollbar {
     display: none;
@@ -3922,12 +3990,21 @@ html, body {
   .status-btn {
     white-space: nowrap;
     flex-shrink: 0;
-    padding: 6px 12px;
-    font-size: 0.78rem;
+    padding: 6px 11px;
+    font-size: 0.77rem;
   }
+
+  /* ── Category chips: horizontal swipe row ── */
   .category-chips-scroll {
-    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    width: 100%;
+    padding: 6px 0 4px;
+    gap: 6px;
+    box-sizing: border-box;
   }
   .category-chips-scroll::-webkit-scrollbar {
     display: none;
@@ -3935,13 +4012,15 @@ html, body {
   .cat-chip {
     white-space: nowrap;
     flex-shrink: 0;
+    padding: 5px 10px;
+    font-size: 0.76rem;
   }
 
-  /* Single-column cards & clean spacing */
+  /* ── Cards: single column ── */
   .items-card-grid,
   .match-cards-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .item-card,
   .match-pair-card,
@@ -3949,52 +4028,90 @@ html, body {
   .checkpoint-progress-card {
     max-width: 100%;
     overflow: hidden;
+    box-sizing: border-box;
   }
   .checkpoint-steps-track {
+    overflow-x: auto;
     justify-content: flex-start;
     gap: 8px;
+    -webkit-overflow-scrolling: touch;
   }
   .checkpoint-node {
     min-width: 72px;
+    flex-shrink: 0;
   }
 
-  /* Map height on phone */
+  /* ── Map ── */
   #campusMap,
-  .leaflet-container {
-    height: 320px !important;
-    max-width: 100%;
+  .leaflet-container,
+  #leafletCampusMap {
+    height: 300px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .map-search-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .map-cat-btn {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    white-space: nowrap;
   }
 
-  /* Modals fit mobile screens cleanly */
+  /* ── Modals ── */
   .modal-dialog {
-    width: calc(100vw - 20px);
-    max-height: 90vh;
-    margin: 10px;
+    width: calc(100vw - 16px);
+    max-height: 92vh;
+    margin: 8px;
+    box-sizing: border-box;
   }
   .modal-header,
   .modal-body,
   .modal-footer {
-    padding: 14px 16px;
+    padding: 12px 14px;
   }
   .role-radio-group {
     grid-template-columns: 1fr;
   }
 
-  /* AI Chat Assistant positioned cleanly above Netlify badge */
+  /* ── Footer ── */
+  .footer-container {
+    padding: 20px 12px;
+  }
+
+  /* ── AI Chat FAB — above Netlify badge ── */
   .ai-chat-fab-wrap {
-    bottom: 66px;
-    right: 14px;
+    bottom: 70px;
+    right: 12px;
   }
   .ai-chat-fab-label {
     display: none !important;
   }
   .ai-chat-window-modal {
-    left: 10px;
-    right: 10px;
-    bottom: 128px;
+    left: 8px;
+    right: 8px;
+    bottom: 132px;
     width: auto;
     max-width: none;
-    height: 62vh;
-    max-height: calc(100vh - 148px);
+    height: 60vh;
+    max-height: calc(100vh - 150px);
+  }
+
+  /* ── Miscellaneous overflow guards ── */
+  .hiw-dual-grid,
+  .map-grid-layout,
+  .dt-stages-grid,
+  .admin-stats-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+  .admin-stats-row {
+    flex-direction: column;
+  }
+  pre, code {
+    overflow-x: auto;
+    max-width: 100%;
+    word-break: break-all;
   }
 }
